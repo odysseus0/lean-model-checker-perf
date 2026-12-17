@@ -1,0 +1,21 @@
+receipt: one_field_raw
+claim: St.setPc compiles to a function of three uint64_t to a uint64_t, with no object
+toolchain: Lean (version 4.38.0-nightly-2026-12-15, x86_64-unknown-linux-gnu, commit b39a7016bb6c2435f10d81686009ca94f11d9e0e, Release)
+source: lean/Layout.lean sha256 0f44e33623abedc1c013b7f6cfeaa30caab4aaf470847a680621f67fb538be7d
+command: lake build +Layout:c (in lean; Lake release build)
+selected: lp_bench_St_setPc
+LEAN_EXPORT uint64_t lp_bench_St_setPc(uint64_t v_s_1_, uint64_t v_i_2_, uint64_t v_v_3_){
+_start:
+{
+uint64_t v___x_4_; uint64_t v___x_5_; uint64_t v___x_6_; uint64_t v___x_7_; uint64_t v___x_8_; uint64_t v___x_9_; uint64_t v___x_10_; uint64_t v___x_11_; 
+v___x_4_ = 3ULL;
+v___x_5_ = 5ULL;
+v___x_6_ = lean_uint64_mul(v___x_5_, v_i_2_);
+v___x_7_ = lean_uint64_shift_left(v___x_4_, v___x_6_);
+v___x_8_ = lean_uint64_complement(v___x_7_);
+v___x_9_ = lean_uint64_land(v_s_1_, v___x_8_);
+v___x_10_ = lean_uint64_shift_left(v_v_3_, v___x_6_);
+v___x_11_ = lean_uint64_lor(v___x_9_, v___x_10_);
+return v___x_11_;
+}
+}

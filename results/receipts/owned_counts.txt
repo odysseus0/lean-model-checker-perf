@@ -1,0 +1,90 @@
+receipt: owned_counts
+claim: The owned loop increments and decrements the table's count; the borrowed one never touches it
+toolchain: Lean (version 4.38.0-nightly-2026-12-15, x86_64-unknown-linux-gnu, commit b39a7016bb6c2435f10d81686009ca94f11d9e0e, Release)
+source: lean/SharedRead.lean sha256 28ac9f5bfbf8e1b99f7e904e0f22e88325887d72bfddfa5abb0d9f4e845e24c0
+command: lake env lean -Dtrace.compiler.ir.result=true SharedRead.lean (in lean)
+selected: loopOwned, stepOwned, loopBorrow, stepBorrow
+    def stepOwned (x_1 : obj) (x_2 : u64) (x_3 : u64) : u64 :=
+      let x_4 : u64 := UInt64.add x_3 x_2;
+      let x_5 : u64 := 11400714819323198485;
+      let x_6 : u64 := UInt64.mul x_4 x_5;
+      let x_7 : u64 := 29;
+      let x_8 : u64 := UInt64.shiftRight x_6 x_7;
+      let x_9 : u64 := UInt64.xor x_6 x_8;
+      let x_10 : usize := UInt64.toUSize x_9;
+      let x_11 : usize := ByteArray.usize x_1;
+      let x_12 : usize := 3;
+      let x_13 : usize := USize.shiftRight x_11 x_12;
+      let x_14 : usize := 1;
+      let x_15 : usize := USize.sub x_13 x_14;
+      let x_16 : usize := USize.land x_10 x_15;
+      let x_17 : usize := USize.shiftLeft x_16 x_12;
+      let x_18 : tobj := USize.toNat x_17;
+      let x_19 : tagged := 8;
+      let x_20 : tobj := Nat.add x_18 x_19;
+      dec x_18;
+      let x_21 : tagged := ByteArray.size x_1;
+      let x_22 : u8 := Nat.decLe x_20 x_21;
+      dec x_20;
+      case x_22 : u8 of
+      Bool.false →
+        dec x_1;
+        ret x_2
+      Bool.true →
+        let x_23 : u64 := ByteArray.ugetUInt64LE x_1 x_17 ◾;
+        dec x_1;
+        let x_24 : u64 := UInt64.xor x_2 x_23;
+        ret x_24
+    def loopOwned (x_1 : obj) (x_2 : u64) (x_3 : u64) (x_4 : u64) : u64 :=
+      let x_5 : u8 := UInt64.decEq x_3 x_4;
+      case x_5 : u8 of
+      Bool.false →
+        inc x_1;
+        let x_6 : u64 := stepOwned x_1 x_2 x_3;
+        let x_7 : u64 := 1;
+        let x_8 : u64 := UInt64.add x_3 x_7;
+        let x_9 : u64 := loopOwned x_1 x_6 x_8 x_4;
+        ret x_9
+      Bool.true →
+        dec x_1;
+        ret x_2
+    def stepBorrow (x_1 : @& obj) (x_2 : u64) (x_3 : u64) : u64 :=
+      let x_4 : u64 := UInt64.add x_3 x_2;
+      let x_5 : u64 := 11400714819323198485;
+      let x_6 : u64 := UInt64.mul x_4 x_5;
+      let x_7 : u64 := 29;
+      let x_8 : u64 := UInt64.shiftRight x_6 x_7;
+      let x_9 : u64 := UInt64.xor x_6 x_8;
+      let x_10 : usize := UInt64.toUSize x_9;
+      let x_11 : usize := ByteArray.usize x_1;
+      let x_12 : usize := 3;
+      let x_13 : usize := USize.shiftRight x_11 x_12;
+      let x_14 : usize := 1;
+      let x_15 : usize := USize.sub x_13 x_14;
+      let x_16 : usize := USize.land x_10 x_15;
+      let x_17 : usize := USize.shiftLeft x_16 x_12;
+      let x_18 : tobj := USize.toNat x_17;
+      let x_19 : tagged := 8;
+      let x_20 : tobj := Nat.add x_18 x_19;
+      dec x_18;
+      let x_21 : tagged := ByteArray.size x_1;
+      let x_22 : u8 := Nat.decLe x_20 x_21;
+      dec x_20;
+      case x_22 : u8 of
+      Bool.false →
+        ret x_2
+      Bool.true →
+        let x_23 : u64 := ByteArray.ugetUInt64LE x_1 x_17 ◾;
+        let x_24 : u64 := UInt64.xor x_2 x_23;
+        ret x_24
+    def loopBorrow (x_1 : @& obj) (x_2 : u64) (x_3 : u64) (x_4 : u64) : u64 :=
+      let x_5 : u8 := UInt64.decEq x_3 x_4;
+      case x_5 : u8 of
+      Bool.false →
+        let x_6 : u64 := stepBorrow x_1 x_2 x_3;
+        let x_7 : u64 := 1;
+        let x_8 : u64 := UInt64.add x_3 x_7;
+        let x_9 : u64 := loopBorrow x_1 x_6 x_8 x_4;
+        ret x_9
+      Bool.true →
+        ret x_2

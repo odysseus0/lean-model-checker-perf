@@ -1,0 +1,16 @@
+receipt: exclusive_rule
+claim: lean_is_exclusive is true only for a single-threaded object with count 1
+toolchain: Lean (version 4.38.0-nightly-2026-12-15, x86_64-unknown-linux-gnu, commit b39a7016bb6c2435f10d81686009ca94f11d9e0e, Release)
+source: include/lean/lean.h sha256 4ae8ca15c2b67b5562fe0745e0f5ba9c9b64a8e3a783453e034fb3dabdaced2c
+command: <lean --print-prefix>/include/lean/lean.h
+selected: static inline bool lean_is_exclusive\(, static inline bool lean_is_st\(
+static inline bool lean_is_exclusive(lean_object * o) {
+    if (LEAN_LIKELY(lean_is_st(o))) {
+        return lean_internal_get_rc(o) == 1;
+    } else {
+        return false;
+    }
+}
+static inline bool lean_is_st(lean_object * o) {
+    return lean_internal_get_rc(o) > 0;
+}

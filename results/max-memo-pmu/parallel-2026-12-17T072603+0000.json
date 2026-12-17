@@ -1,0 +1,3525 @@
+{
+ "experiment": "parallel",
+ "started": "2026-12-17T07:26:03+00:00",
+ "machine": {
+  "name": "max-memo-pmu",
+  "cpu": "AMD EPYC-v4 Processor",
+  "cores": 4,
+  "kernel": "6.12.8",
+  "toolchains": {
+   "lean": "Lean (version 4.38.0-nightly-2026-12-15, x86_64-unknown-linux-gnu, commit b39a7016bb6c2435f10d81686009ca94f11d9e0e, Release)",
+   "leanc": "clang version 23.1.3 (https://github.com/llvm/llvm-project 0d261d1ca552c95a8f007e061c787ac7132fbcbc)",
+   "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+   "cc": "clang version 21.1.8",
+   "perf": "perf version 7.3.6",
+   "python": "3.14.10"
+  }
+ },
+ "seed": 20261217,
+ "orders": [
+  [
+   "owned k1",
+   "Rust k4",
+   "Rust k1",
+   "owned k2",
+   "owned climb k4",
+   "owned k4",
+   "Rust ported, read-ahead",
+   "Rust ported k1",
+   "Rust",
+   "task k1",
+   "PackedU64",
+   "owned climb k1",
+   "Rust k2",
+   "seq k2",
+   "task k4",
+   "task k2",
+   "owned climb k2",
+   "Rust ported k2",
+   "climb 2",
+   "seq k4",
+   "seq k1",
+   "Rust ported k4"
+  ],
+  [
+   "Rust k2",
+   "owned k4",
+   "climb 2",
+   "owned climb k1",
+   "owned climb k2",
+   "owned climb k4",
+   "task k2",
+   "Rust",
+   "Rust ported k1",
+   "seq k1",
+   "task k4",
+   "Rust ported k4",
+   "Rust k4",
+   "owned k1",
+   "Rust ported, read-ahead",
+   "owned k2",
+   "seq k4",
+   "PackedU64",
+   "task k1",
+   "Rust k1",
+   "Rust ported k2",
+   "seq k2"
+  ],
+  [
+   "climb 2",
+   "seq k4",
+   "Rust ported k4",
+   "Rust",
+   "task k1",
+   "seq k1",
+   "task k2",
+   "owned climb k1",
+   "Rust ported k2",
+   "PackedU64",
+   "owned k2",
+   "Rust k2",
+   "owned k4",
+   "Rust k4",
+   "Rust k1",
+   "seq k2",
+   "owned climb k4",
+   "Rust ported k1",
+   "owned climb k2",
+   "task k4",
+   "owned k1",
+   "Rust ported, read-ahead"
+  ],
+  [
+   "task k2",
+   "task k4",
+   "Rust ported, read-ahead",
+   "Rust k1",
+   "owned k1",
+   "PackedU64",
+   "seq k2",
+   "climb 2",
+   "owned k2",
+   "Rust",
+   "seq k4",
+   "owned k4",
+   "seq k1",
+   "owned climb k2",
+   "owned climb k4",
+   "task k1",
+   "Rust ported k1",
+   "owned climb k1",
+   "Rust ported k4",
+   "Rust k2",
+   "Rust k4",
+   "Rust ported k2"
+  ],
+  [
+   "seq k2",
+   "Rust ported k1",
+   "Rust k1",
+   "task k4",
+   "Rust k2",
+   "Rust",
+   "seq k1",
+   "Rust ported k4",
+   "task k2",
+   "task k1",
+   "Rust ported k2",
+   "Rust ported, read-ahead",
+   "PackedU64",
+   "seq k4",
+   "owned climb k4",
+   "climb 2",
+   "owned climb k1",
+   "owned k4",
+   "owned k2",
+   "owned k1",
+   "Rust k4",
+   "owned climb k2"
+  ]
+ ],
+ "runs": [
+  {
+   "round": 1,
+   "label": "owned k1",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "1",
+    "mode": "owned",
+    "time": "0.345999",
+    "ns_per_state": "189.283936"
+   },
+   "counters": {
+    "instructions:u": 3530087952.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 1762655651.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 4686930.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 19525722.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.4581093080014398,
+    "cputime": 0.3749,
+    "memory": 106287104.0,
+    "pressure-cpu-some": 0.023607
+   }
+  },
+  {
+   "round": 1,
+   "label": "Rust k4",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "4",
+    "time": "0.080",
+    "ns_per_state": "43.9"
+   },
+   "counters": {
+    "instructions:u": 1032860552.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 854470565.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 5944076.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 12538325.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.09379615399848262,
+    "cputime": 0.273565,
+    "memory": 46886912.0,
+    "pressure-cpu-some": 0.00149
+   }
+  },
+  {
+   "round": 1,
+   "label": "Rust k1",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "1",
+    "time": "0.160",
+    "ns_per_state": "87.7"
+   },
+   "counters": {
+    "instructions:u": 1018285838.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 726527912.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 4363595.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 8560773.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.1729186930006108,
+    "cputime": 0.171724,
+    "memory": 44740608.0,
+    "pressure-cpu-some": 0.00342
+   }
+  },
+  {
+   "round": 1,
+   "label": "owned k2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "2",
+    "mode": "owned",
+    "time": "0.212656",
+    "ns_per_state": "116.336750"
+   },
+   "counters": {
+    "instructions:u": 3520548302.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 1755195276.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 6816356.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 19968882.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.22589114000038535,
+    "cputime": 0.364151,
+    "memory": 105975808.0,
+    "pressure-cpu-some": 0.021881
+   }
+  },
+  {
+   "round": 1,
+   "label": "owned climb k4",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "4",
+    "mode": "climb",
+    "time": "0.065885",
+    "ns_per_state": "36.043428"
+   },
+   "counters": {
+    "instructions:u": 2538712417.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 763656357.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 5731566.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 15874009.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.10309639900151524,
+    "cputime": 0.187173,
+    "memory": 102682624.0,
+    "pressure-cpu-some": 0.004429
+   }
+  },
+  {
+   "round": 1,
+   "label": "owned k4",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "4",
+    "mode": "owned",
+    "time": "0.135851",
+    "ns_per_state": "74.319353"
+   },
+   "counters": {
+    "instructions:u": 3519757193.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 1679740732.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 6773336.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 20455687.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.14914978700107895,
+    "cputime": 0.36619,
+    "memory": 100491264.0,
+    "pressure-cpu-some": 0.010376
+   }
+  },
+  {
+   "round": 1,
+   "label": "Rust ported, read-ahead",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.097",
+    "ns_per_state": "52.9"
+   },
+   "counters": {
+    "instructions:u": 1212592143.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 500445914.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 3478567.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 5647741.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.10921576799955801,
+    "cputime": 0.108551,
+    "memory": 40214528.0,
+    "pressure-cpu-some": 0.000391
+   }
+  },
+  {
+   "round": 1,
+   "label": "Rust ported k1",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "1",
+    "time": "0.124",
+    "ns_per_state": "68.0"
+   },
+   "counters": {
+    "instructions:u": 1360087658.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 595093216.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 3749212.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 7917838.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.13678721700125607,
+    "cputime": 0.135904,
+    "memory": 45314048.0,
+    "pressure-cpu-some": 0.006468
+   }
+  },
+  {
+   "round": 1,
+   "label": "Rust",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.161",
+    "ns_per_state": "88.1"
+   },
+   "counters": {
+    "instructions:u": 826919742.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 836465422.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 4209464.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 6335884.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.174144812999657,
+    "cputime": 0.173185,
+    "memory": 40144896.0,
+    "pressure-cpu-some": 0.000598
+   }
+  },
+  {
+   "round": 1,
+   "label": "task k1",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "1",
+    "mode": "task",
+    "time": "0.601170",
+    "ns_per_state": "328.879021"
+   },
+   "counters": {
+    "instructions:u": 4196347766.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 2848943139.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 28230402.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 85084172.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.6143671280005947,
+    "cputime": 0.613443,
+    "memory": 148881408.0,
+    "pressure-cpu-some": 0.05395
+   }
+  },
+  {
+   "round": 1,
+   "label": "PackedU64",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.251419",
+    "ns_per_state": "137.542614"
+   },
+   "counters": {
+    "instructions:u": 2184996397.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 1358097150.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 4376380.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 11057239.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.2641646230003971,
+    "cputime": 0.263222,
+    "memory": 87097344.0,
+    "pressure-cpu-some": 0.006219
+   }
+  },
+  {
+   "round": 1,
+   "label": "owned climb k1",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "1",
+    "mode": "climb",
+    "time": "0.151245",
+    "ns_per_state": "82.740598"
+   },
+   "counters": {
+    "instructions:u": 2529264194.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 740190265.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 4737097.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 14311904.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.1643076509990351,
+    "cputime": 0.163589,
+    "memory": 85155840.0,
+    "pressure-cpu-some": 0.013764
+   }
+  },
+  {
+   "round": 1,
+   "label": "Rust k2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "2",
+    "time": "0.125",
+    "ns_per_state": "68.6"
+   },
+   "counters": {
+    "instructions:u": 1026414918.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 813557548.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 6262411.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 11677205.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.13894902299944079,
+    "cputime": 0.249167,
+    "memory": 46436352.0,
+    "pressure-cpu-some": 0.00293
+   }
+  },
+  {
+   "round": 1,
+   "label": "seq k2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "2",
+    "mode": "seq",
+    "time": "0.365201",
+    "ns_per_state": "199.788602"
+   },
+   "counters": {
+    "instructions:u": 3576176795.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 1935413193.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 20097474.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 44821814.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.37820431100044516,
+    "cputime": 0.377701,
+    "memory": 74485760.0,
+    "pressure-cpu-some": 0.000517
+   }
+  },
+  {
+   "round": 1,
+   "label": "task k4",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "4",
+    "mode": "task",
+    "time": "0.411814",
+    "ns_per_state": "225.289248"
+   },
+   "counters": {
+    "instructions:u": 4474544862.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 4499623005.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 51494618.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 91553792.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.4287671269994462,
+    "cputime": 0.93879,
+    "memory": 198934528.0,
+    "pressure-cpu-some": 0.027609
+   }
+  },
+  {
+   "round": 1,
+   "label": "task k2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "2",
+    "mode": "task",
+    "time": "0.702295",
+    "ns_per_state": "384.201025"
+   },
+   "counters": {
+    "instructions:u": 4393049965.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 3650238830.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 40358226.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 87904373.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.7195540089996939,
+    "cputime": 0.865894,
+    "memory": 164433920.0,
+    "pressure-cpu-some": 0.163515
+   }
+  },
+  {
+   "round": 1,
+   "label": "owned climb k2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "2",
+    "mode": "climb",
+    "time": "0.130139",
+    "ns_per_state": "71.194772"
+   },
+   "counters": {
+    "instructions:u": 2533171679.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 805864894.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 6113481.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 15676750.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.1440878919984243,
+    "cputime": 0.19522,
+    "memory": 104202240.0,
+    "pressure-cpu-some": 0.023254
+   }
+  },
+  {
+   "round": 1,
+   "label": "Rust ported k2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "2",
+    "time": "0.094",
+    "ns_per_state": "51.3"
+   },
+   "counters": {
+    "instructions:u": 1366361011.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 658795569.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 5500840.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 10744161.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.10642199799985974,
+    "cputime": 0.175698,
+    "memory": 46215168.0,
+    "pressure-cpu-some": 0.003753
+   }
+  },
+  {
+   "round": 1,
+   "label": "climb 2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.088931",
+    "ns_per_state": "48.651276"
+   },
+   "counters": {
+    "instructions:u": 1252644842.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 482476632.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 3665762.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 7191465.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.10269086900007096,
+    "cputime": 0.101973,
+    "memory": 55873536.0,
+    "pressure-cpu-some": 0.000672
+   }
+  },
+  {
+   "round": 1,
+   "label": "seq k4",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "4",
+    "mode": "seq",
+    "time": "0.349298",
+    "ns_per_state": "191.088565"
+   },
+   "counters": {
+    "instructions:u": 3575874794.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 1869565518.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 21052176.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 46719392.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.36226406000059796,
+    "cputime": 0.361829,
+    "memory": 76963840.0,
+    "pressure-cpu-some": 0.00022
+   }
+  },
+  {
+   "round": 1,
+   "label": "seq k1",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "1",
+    "mode": "seq",
+    "time": "0.333382",
+    "ns_per_state": "182.381857"
+   },
+   "counters": {
+    "instructions:u": 3581367073.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 1788771123.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 13581731.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 43648635.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.3459141900002578,
+    "cputime": 0.345231,
+    "memory": 104017920.0,
+    "pressure-cpu-some": 0.006237
+   }
+  },
+  {
+   "round": 1,
+   "label": "Rust ported k4",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "4",
+    "time": "0.060",
+    "ns_per_state": "32.7"
+   },
+   "counters": {
+    "instructions:u": 1375164345.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 645746244.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 5262517.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 12643385.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.07290914399891335,
+    "cputime": 0.179541,
+    "memory": 49274880.0,
+    "pressure-cpu-some": 0.001869
+   }
+  },
+  {
+   "round": 2,
+   "label": "Rust k2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "2",
+    "time": "0.124",
+    "ns_per_state": "68.0"
+   },
+   "counters": {
+    "instructions:u": 1026462577.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 833952049.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 6178344.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 11692708.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.15862360900064232,
+    "cputime": 0.252453,
+    "memory": 46870528.0,
+    "pressure-cpu-some": 0.002097
+   }
+  },
+  {
+   "round": 2,
+   "label": "owned k4",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "4",
+    "mode": "owned",
+    "time": "0.137898",
+    "ns_per_state": "75.439420"
+   },
+   "counters": {
+    "instructions:u": 3519762968.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 1762297290.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 7319943.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 20882732.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.15060814399839728,
+    "cputime": 0.377564,
+    "memory": 100663296.0,
+    "pressure-cpu-some": 0.009741
+   }
+  },
+  {
+   "round": 2,
+   "label": "climb 2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.093546",
+    "ns_per_state": "51.175886"
+   },
+   "counters": {
+    "instructions:u": 1252644849.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 496966588.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 3687682.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 7145021.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.10695594900062133,
+    "cputime": 0.105966,
+    "memory": 55697408.0,
+    "pressure-cpu-some": 0.000963
+   }
+  },
+  {
+   "round": 2,
+   "label": "owned climb k1",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "1",
+    "mode": "climb",
+    "time": "0.153354",
+    "ns_per_state": "83.894799"
+   },
+   "counters": {
+    "instructions:u": 2529274739.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 750769018.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 4620753.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 14238145.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.16635904899885645,
+    "cputime": 0.165643,
+    "memory": 85413888.0,
+    "pressure-cpu-some": 0.013139
+   }
+  },
+  {
+   "round": 2,
+   "label": "owned climb k2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "2",
+    "mode": "climb",
+    "time": "0.097967",
+    "ns_per_state": "53.594260"
+   },
+   "counters": {
+    "instructions:u": 2533132852.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 761457366.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 6169023.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 15674606.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.11062041300101555,
+    "cputime": 0.168007,
+    "memory": 95813632.0,
+    "pressure-cpu-some": 0.010536
+   }
+  },
+  {
+   "round": 2,
+   "label": "owned climb k4",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "4",
+    "mode": "climb",
+    "time": "0.054214",
+    "ns_per_state": "29.658376"
+   },
+   "counters": {
+    "instructions:u": 2538271441.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 751213137.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 5767830.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 15952760.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.06696322000061627,
+    "cputime": 0.180044,
+    "memory": 104816640.0,
+    "pressure-cpu-some": 0.001828
+   }
+  },
+  {
+   "round": 2,
+   "label": "task k2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "2",
+    "mode": "task",
+    "time": "0.583145",
+    "ns_per_state": "319.018166"
+   },
+   "counters": {
+    "instructions:u": 4364875256.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 3354147360.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 41350719.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 87753085.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.6021666420001566,
+    "cputime": 0.754764,
+    "memory": 177143808.0,
+    "pressure-cpu-some": 0.124698
+   }
+  },
+  {
+   "round": 2,
+   "label": "Rust",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.182",
+    "ns_per_state": "99.6"
+   },
+   "counters": {
+    "instructions:u": 826920227.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 956694710.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 4108601.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 6230662.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.2231180589988071,
+    "cputime": 0.199398,
+    "memory": 40136704.0,
+    "pressure-cpu-some": 0.000314
+   }
+  },
+  {
+   "round": 2,
+   "label": "Rust ported k1",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "1",
+    "time": "0.125",
+    "ns_per_state": "68.6"
+   },
+   "counters": {
+    "instructions:u": 1359946073.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 599000293.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 3745179.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 7878529.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.1392061249989638,
+    "cputime": 0.138205,
+    "memory": 44888064.0,
+    "pressure-cpu-some": 0.003017
+   }
+  },
+  {
+   "round": 2,
+   "label": "seq k1",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "1",
+    "mode": "seq",
+    "time": "0.338327",
+    "ns_per_state": "185.086994"
+   },
+   "counters": {
+    "instructions:u": 3581370098.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 1817501395.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 13198318.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 43546368.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.350783104000584,
+    "cputime": 0.350018,
+    "memory": 104095744.0,
+    "pressure-cpu-some": 0.007597
+   }
+  },
+  {
+   "round": 2,
+   "label": "task k4",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "4",
+    "mode": "task",
+    "time": "0.422821",
+    "ns_per_state": "231.310748"
+   },
+   "counters": {
+    "instructions:u": 4510377527.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 4683926230.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 51861160.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 92137835.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.4383636580005259,
+    "cputime": 0.936953,
+    "memory": 190509056.0,
+    "pressure-cpu-some": 0.021209
+   }
+  },
+  {
+   "round": 2,
+   "label": "Rust ported k4",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "4",
+    "time": "0.061",
+    "ns_per_state": "33.4"
+   },
+   "counters": {
+    "instructions:u": 1375496296.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 647060098.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 5528059.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 12864968.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.07490134100044088,
+    "cputime": 0.181721,
+    "memory": 48914432.0,
+    "pressure-cpu-some": 0.001848
+   }
+  },
+  {
+   "round": 2,
+   "label": "Rust k4",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "4",
+    "time": "0.079",
+    "ns_per_state": "43.3"
+   },
+   "counters": {
+    "instructions:u": 1032832640.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 811172466.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 5768554.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 12526270.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.09262500800105045,
+    "cputime": 0.271252,
+    "memory": 46895104.0,
+    "pressure-cpu-some": 0.001582
+   }
+  },
+  {
+   "round": 2,
+   "label": "owned k1",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "1",
+    "mode": "owned",
+    "time": "0.344397",
+    "ns_per_state": "188.407403"
+   },
+   "counters": {
+    "instructions:u": 3529870124.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 1700760834.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 4808902.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 19948475.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.3580993169998692,
+    "cputime": 0.357172,
+    "memory": 106180608.0,
+    "pressure-cpu-some": 0.011489
+   }
+  },
+  {
+   "round": 2,
+   "label": "Rust ported, read-ahead",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.099",
+    "ns_per_state": "54.3"
+   },
+   "counters": {
+    "instructions:u": 1212591869.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 504173651.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 3535029.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 5707225.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.13629875100014033,
+    "cputime": 0.116916,
+    "memory": 40157184.0,
+    "pressure-cpu-some": 0.00617
+   }
+  },
+  {
+   "round": 2,
+   "label": "owned k2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "2",
+    "mode": "owned",
+    "time": "0.201378",
+    "ns_per_state": "110.166805"
+   },
+   "counters": {
+    "instructions:u": 3520570400.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 1674064030.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 6644672.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 19945937.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.21432682699924044,
+    "cputime": 0.343811,
+    "memory": 110161920.0,
+    "pressure-cpu-some": 0.024425
+   }
+  },
+  {
+   "round": 2,
+   "label": "seq k4",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "4",
+    "mode": "seq",
+    "time": "0.340432",
+    "ns_per_state": "186.238329"
+   },
+   "counters": {
+    "instructions:u": 3575874887.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 1842770311.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 20948447.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 46671096.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.35408933500002604,
+    "cputime": 0.353926,
+    "memory": 79040512.0,
+    "pressure-cpu-some": 0.000123
+   }
+  },
+  {
+   "round": 2,
+   "label": "PackedU64",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.236526",
+    "ns_per_state": "129.395307"
+   },
+   "counters": {
+    "instructions:u": 2185040667.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 1278191885.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 4413115.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 11126389.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.24914345700017293,
+    "cputime": 0.248295,
+    "memory": 87334912.0,
+    "pressure-cpu-some": 0.006103
+   }
+  },
+  {
+   "round": 2,
+   "label": "task k1",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "1",
+    "mode": "task",
+    "time": "0.596967",
+    "ns_per_state": "326.579666"
+   },
+   "counters": {
+    "instructions:u": 4196348091.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 2797684264.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 27981811.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 84956026.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.6105590240003949,
+    "cputime": 0.609487,
+    "memory": 148897792.0,
+    "pressure-cpu-some": 0.055011
+   }
+  },
+  {
+   "round": 2,
+   "label": "Rust k1",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "1",
+    "time": "0.151",
+    "ns_per_state": "82.4"
+   },
+   "counters": {
+    "instructions:u": 1018286458.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 716676417.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 4349887.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 8535624.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.16360659499878238,
+    "cputime": 0.16269,
+    "memory": 44818432.0,
+    "pressure-cpu-some": 0.002989
+   }
+  },
+  {
+   "round": 2,
+   "label": "Rust ported k2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "2",
+    "time": "0.092",
+    "ns_per_state": "50.1"
+   },
+   "counters": {
+    "instructions:u": 1367355983.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 653429297.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 5446076.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 10946783.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.11058797199984838,
+    "cputime": 0.177898,
+    "memory": 46870528.0,
+    "pressure-cpu-some": 0.003341
+   }
+  },
+  {
+   "round": 2,
+   "label": "seq k2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "2",
+    "mode": "seq",
+    "time": "0.354500",
+    "ns_per_state": "193.934451"
+   },
+   "counters": {
+    "instructions:u": 3576175679.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 1883745663.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 20137953.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 44975750.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.3678500690002693,
+    "cputime": 0.367484,
+    "memory": 74973184.0,
+    "pressure-cpu-some": 0.000244
+   }
+  },
+  {
+   "round": 3,
+   "label": "climb 2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.082294",
+    "ns_per_state": "45.020356"
+   },
+   "counters": {
+    "instructions:u": 1252640632.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 445672905.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 3778630.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 7316804.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.11989226500008954,
+    "cputime": 0.105678,
+    "memory": 55853056.0,
+    "pressure-cpu-some": 0.005299
+   }
+  },
+  {
+   "round": 3,
+   "label": "seq k4",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "4",
+    "mode": "seq",
+    "time": "0.349731",
+    "ns_per_state": "191.325818"
+   },
+   "counters": {
+    "instructions:u": 3575871401.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 1892321132.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 21194094.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 46632269.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.36259216500002367,
+    "cputime": 0.362243,
+    "memory": 79118336.0,
+    "pressure-cpu-some": 0.000213
+   }
+  },
+  {
+   "round": 3,
+   "label": "Rust ported k4",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "4",
+    "time": "0.064",
+    "ns_per_state": "34.8"
+   },
+   "counters": {
+    "instructions:u": 1374489318.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 665235244.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 5400113.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 12690302.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.07646953200128337,
+    "cputime": 0.185888,
+    "memory": 48926720.0,
+    "pressure-cpu-some": 0.001732
+   }
+  },
+  {
+   "round": 3,
+   "label": "Rust",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.155",
+    "ns_per_state": "84.9"
+   },
+   "counters": {
+    "instructions:u": 826920205.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 795077318.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 4226412.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 6395336.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.16782047000015154,
+    "cputime": 0.167144,
+    "memory": 40124416.0,
+    "pressure-cpu-some": 0.000409
+   }
+  },
+  {
+   "round": 3,
+   "label": "task k1",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "1",
+    "mode": "task",
+    "time": "0.602315",
+    "ns_per_state": "329.505333"
+   },
+   "counters": {
+    "instructions:u": 4196344605.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 2840039580.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 28066103.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 85007385.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.6397795680004492,
+    "cputime": 0.620612,
+    "memory": 148873216.0,
+    "pressure-cpu-some": 0.057177
+   }
+  },
+  {
+   "round": 3,
+   "label": "seq k1",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "1",
+    "mode": "seq",
+    "time": "0.355876",
+    "ns_per_state": "194.687362"
+   },
+   "counters": {
+    "instructions:u": 3581367441.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 1820396253.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 13682968.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 43647593.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.36857136099933996,
+    "cputime": 0.367583,
+    "memory": 104140800.0,
+    "pressure-cpu-some": 0.006293
+   }
+  },
+  {
+   "round": 3,
+   "label": "task k2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "2",
+    "mode": "task",
+    "time": "0.577635",
+    "ns_per_state": "316.003807"
+   },
+   "counters": {
+    "instructions:u": 4329754885.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 3471856207.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 43561429.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 87684506.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.5970794900003966,
+    "cputime": 0.767806,
+    "memory": 174981120.0,
+    "pressure-cpu-some": 0.112304
+   }
+  },
+  {
+   "round": 3,
+   "label": "owned climb k1",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "1",
+    "mode": "climb",
+    "time": "0.152468",
+    "ns_per_state": "83.409830"
+   },
+   "counters": {
+    "instructions:u": 2529262230.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 745615778.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 4810762.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 14322757.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.1656677219998528,
+    "cputime": 0.164877,
+    "memory": 85372928.0,
+    "pressure-cpu-some": 0.015089
+   }
+  },
+  {
+   "round": 3,
+   "label": "Rust ported k2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "2",
+    "time": "0.089",
+    "ns_per_state": "48.4"
+   },
+   "counters": {
+    "instructions:u": 1365728815.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 653006279.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 5421876.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 10488625.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.10080193599969789,
+    "cputime": 0.168763,
+    "memory": 46215168.0,
+    "pressure-cpu-some": 0.00201
+   }
+  },
+  {
+   "round": 3,
+   "label": "PackedU64",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.249624",
+    "ns_per_state": "136.560436"
+   },
+   "counters": {
+    "instructions:u": 2185037441.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 1345344970.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 4391145.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 11165124.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.26242640300006315,
+    "cputime": 0.261609,
+    "memory": 87273472.0,
+    "pressure-cpu-some": 0.006231
+   }
+  },
+  {
+   "round": 3,
+   "label": "owned k2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "2",
+    "mode": "owned",
+    "time": "0.192224",
+    "ns_per_state": "105.158827"
+   },
+   "counters": {
+    "instructions:u": 3520667438.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 1674433782.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 6752739.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 19900725.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.22927438499937125,
+    "cputime": 0.348972,
+    "memory": 108011520.0,
+    "pressure-cpu-some": 0.014819
+   }
+  },
+  {
+   "round": 3,
+   "label": "Rust k2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "2",
+    "time": "0.120",
+    "ns_per_state": "65.7"
+   },
+   "counters": {
+    "instructions:u": 1026538726.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 802980438.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 6093313.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 11548942.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.13389326899959997,
+    "cputime": 0.239709,
+    "memory": 46706688.0,
+    "pressure-cpu-some": 0.002303
+   }
+  },
+  {
+   "round": 3,
+   "label": "owned k4",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "4",
+    "mode": "owned",
+    "time": "0.111955",
+    "ns_per_state": "61.246881"
+   },
+   "counters": {
+    "instructions:u": 3519763052.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 1587044316.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 6883624.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 20478221.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.12542383199979668,
+    "cputime": 0.33936,
+    "memory": 100626432.0,
+    "pressure-cpu-some": 0.006338
+   }
+  },
+  {
+   "round": 3,
+   "label": "Rust k4",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "4",
+    "time": "0.074",
+    "ns_per_state": "40.6"
+   },
+   "counters": {
+    "instructions:u": 1032740415.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 809221317.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 5669611.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 12430218.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.08751498200035712,
+    "cputime": 0.25742,
+    "memory": 46800896.0,
+    "pressure-cpu-some": 0.001504
+   }
+  },
+  {
+   "round": 3,
+   "label": "Rust k1",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "1",
+    "time": "0.152",
+    "ns_per_state": "83.2"
+   },
+   "counters": {
+    "instructions:u": 1018286187.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 722900234.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 4347485.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 8520413.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.16500471800100058,
+    "cputime": 0.164061,
+    "memory": 44625920.0,
+    "pressure-cpu-some": 0.003121
+   }
+  },
+  {
+   "round": 3,
+   "label": "seq k2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "2",
+    "mode": "seq",
+    "time": "0.339699",
+    "ns_per_state": "185.837333"
+   },
+   "counters": {
+    "instructions:u": 3576172683.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 1838546943.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 20162682.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 44824166.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.358349766000174,
+    "cputime": 0.35801,
+    "memory": 74854400.0,
+    "pressure-cpu-some": 0.000201
+   }
+  },
+  {
+   "round": 3,
+   "label": "owned climb k4",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "4",
+    "mode": "climb",
+    "time": "0.062367",
+    "ns_per_state": "34.119039"
+   },
+   "counters": {
+    "instructions:u": 2538555703.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 763764866.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 5626797.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 16723949.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.07620736100034264,
+    "cputime": 0.178567,
+    "memory": 102486016.0,
+    "pressure-cpu-some": 0.005342
+   }
+  },
+  {
+   "round": 3,
+   "label": "Rust ported k1",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "1",
+    "time": "0.124",
+    "ns_per_state": "67.8"
+   },
+   "counters": {
+    "instructions:u": 1360088012.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 592994612.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 3737213.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 7918413.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.13669565599957423,
+    "cputime": 0.135801,
+    "memory": 45166592.0,
+    "pressure-cpu-some": 0.002955
+   }
+  },
+  {
+   "round": 3,
+   "label": "owned climb k2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "2",
+    "mode": "climb",
+    "time": "0.108385",
+    "ns_per_state": "59.293701"
+   },
+   "counters": {
+    "instructions:u": 2533106641.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 761770933.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 6066728.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 15565001.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.14436120500067773,
+    "cputime": 0.171698,
+    "memory": 93691904.0,
+    "pressure-cpu-some": 0.016724
+   }
+  },
+  {
+   "round": 3,
+   "label": "task k4",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "4",
+    "mode": "task",
+    "time": "0.351865",
+    "ns_per_state": "192.492884"
+   },
+   "counters": {
+    "instructions:u": 4522332192.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 4140378493.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 51503584.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 90664862.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.3664147260005848,
+    "cputime": 0.849103,
+    "memory": 198926336.0,
+    "pressure-cpu-some": 0.01856
+   }
+  },
+  {
+   "round": 3,
+   "label": "owned k1",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "1",
+    "mode": "owned",
+    "time": "0.351166",
+    "ns_per_state": "192.110726"
+   },
+   "counters": {
+    "instructions:u": 3530015139.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 1789167187.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 5200055.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 20092957.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.3646167240003706,
+    "cputime": 0.363914,
+    "memory": 106233856.0,
+    "pressure-cpu-some": 0.01163
+   }
+  },
+  {
+   "round": 3,
+   "label": "Rust ported, read-ahead",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.103",
+    "ns_per_state": "56.2"
+   },
+   "counters": {
+    "instructions:u": 1212591831.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 511546311.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 3544714.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 5714266.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.13168652899912558,
+    "cputime": 0.116115,
+    "memory": 40333312.0,
+    "pressure-cpu-some": 0.000445
+   }
+  },
+  {
+   "round": 4,
+   "label": "task k2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "2",
+    "mode": "task",
+    "time": "0.591525",
+    "ns_per_state": "323.602659"
+   },
+   "counters": {
+    "instructions:u": 4380575265.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 3500503539.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 40219565.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 87957625.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.6455330099997809,
+    "cputime": 0.77671,
+    "memory": 166481920.0,
+    "pressure-cpu-some": 0.112738
+   }
+  },
+  {
+   "round": 4,
+   "label": "task k4",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "4",
+    "mode": "task",
+    "time": "0.384498",
+    "ns_per_state": "210.345289"
+   },
+   "counters": {
+    "instructions:u": 4532830423.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 4228541641.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 51852149.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 91179348.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.4022700139994413,
+    "cputime": 0.861847,
+    "memory": 205295616.0,
+    "pressure-cpu-some": 0.022548
+   }
+  },
+  {
+   "round": 4,
+   "label": "Rust ported, read-ahead",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.100",
+    "ns_per_state": "54.6"
+   },
+   "counters": {
+    "instructions:u": 1212592365.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 515258154.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 3494620.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 5643438.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.11226974700002756,
+    "cputime": 0.111661,
+    "memory": 40398848.0,
+    "pressure-cpu-some": 0.003328
+   }
+  },
+  {
+   "round": 4,
+   "label": "Rust k1",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "1",
+    "time": "0.147",
+    "ns_per_state": "80.6"
+   },
+   "counters": {
+    "instructions:u": 1018286103.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 696554737.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 4302851.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 8544216.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.16029772900037642,
+    "cputime": 0.159384,
+    "memory": 44834816.0,
+    "pressure-cpu-some": 0.003064
+   }
+  },
+  {
+   "round": 4,
+   "label": "owned k1",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "1",
+    "mode": "owned",
+    "time": "0.313985",
+    "ns_per_state": "171.770246"
+   },
+   "counters": {
+    "instructions:u": 3529540475.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 1621858127.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 4673675.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 19664974.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.32670318400050746,
+    "cputime": 0.325955,
+    "memory": 106254336.0,
+    "pressure-cpu-some": 0.015778
+   }
+  },
+  {
+   "round": 4,
+   "label": "PackedU64",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.243470",
+    "ns_per_state": "133.193828"
+   },
+   "counters": {
+    "instructions:u": 2185043372.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 1316212012.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 4390895.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 11112592.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.25598491900018416,
+    "cputime": 0.255287,
+    "memory": 87113728.0,
+    "pressure-cpu-some": 0.006139
+   }
+  },
+  {
+   "round": 4,
+   "label": "seq k2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "2",
+    "mode": "seq",
+    "time": "0.354859",
+    "ns_per_state": "194.131173"
+   },
+   "counters": {
+    "instructions:u": 3576179166.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 1921821208.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 19878025.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 44832705.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.3671947490001912,
+    "cputime": 0.366744,
+    "memory": 74592256.0,
+    "pressure-cpu-some": 0.000277
+   }
+  },
+  {
+   "round": 4,
+   "label": "climb 2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.090062",
+    "ns_per_state": "49.269800"
+   },
+   "counters": {
+    "instructions:u": 1252641902.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 488478071.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 3618971.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 7118580.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.10267152199958218,
+    "cputime": 0.101926,
+    "memory": 55795712.0,
+    "pressure-cpu-some": 0.001796
+   }
+  },
+  {
+   "round": 4,
+   "label": "owned k2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "2",
+    "mode": "owned",
+    "time": "0.212434",
+    "ns_per_state": "116.215347"
+   },
+   "counters": {
+    "instructions:u": 3520273620.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 1746500138.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 6651481.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 19939015.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.22463231800065842,
+    "cputime": 0.353395,
+    "memory": 110120960.0,
+    "pressure-cpu-some": 0.031609
+   }
+  },
+  {
+   "round": 4,
+   "label": "Rust",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.185",
+    "ns_per_state": "101.5"
+   },
+   "counters": {
+    "instructions:u": 826921202.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 974613339.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 4146883.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 6304669.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.19823251700108813,
+    "cputime": 0.197267,
+    "memory": 40013824.0,
+    "pressure-cpu-some": 0.000741
+   }
+  },
+  {
+   "round": 4,
+   "label": "seq k4",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "4",
+    "mode": "seq",
+    "time": "0.345374",
+    "ns_per_state": "188.942128"
+   },
+   "counters": {
+    "instructions:u": 3575871452.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 1870919691.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 21171105.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 46672326.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.3828527709993068,
+    "cputime": 0.36369,
+    "memory": 79020032.0,
+    "pressure-cpu-some": 0.000014
+   }
+  },
+  {
+   "round": 4,
+   "label": "owned k4",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "4",
+    "mode": "owned",
+    "time": "0.122577",
+    "ns_per_state": "67.057797"
+   },
+   "counters": {
+    "instructions:u": 3519736409.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 1617384503.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 7149775.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 20731033.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.1348695710003085,
+    "cputime": 0.345931,
+    "memory": 100646912.0,
+    "pressure-cpu-some": 0.008501
+   }
+  },
+  {
+   "round": 4,
+   "label": "seq k1",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "1",
+    "mode": "seq",
+    "time": "0.338892",
+    "ns_per_state": "185.396233"
+   },
+   "counters": {
+    "instructions:u": 3581367117.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 1820891286.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 13598076.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 43906781.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.35230840499934857,
+    "cputime": 0.351606,
+    "memory": 103981056.0,
+    "pressure-cpu-some": 0.001785
+   }
+  },
+  {
+   "round": 4,
+   "label": "owned climb k2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "2",
+    "mode": "climb",
+    "time": "0.110089",
+    "ns_per_state": "60.225607"
+   },
+   "counters": {
+    "instructions:u": 2533206508.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 765213555.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 6410732.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 15859970.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.12355771200054733,
+    "cputime": 0.173562,
+    "memory": 96006144.0,
+    "pressure-cpu-some": 0.015106
+   }
+  },
+  {
+   "round": 4,
+   "label": "owned climb k4",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "4",
+    "mode": "climb",
+    "time": "0.069751",
+    "ns_per_state": "38.158371"
+   },
+   "counters": {
+    "instructions:u": 2538599966.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 756822426.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 5663860.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 15799491.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.10352397200040286,
+    "cputime": 0.182045,
+    "memory": 104796160.0,
+    "pressure-cpu-some": 0.007689
+   }
+  },
+  {
+   "round": 4,
+   "label": "task k1",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "1",
+    "mode": "task",
+    "time": "0.611738",
+    "ns_per_state": "334.660703"
+   },
+   "counters": {
+    "instructions:u": 4196347100.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 2849154770.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 29525936.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 85055623.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.6248213179987943,
+    "cputime": 0.623816,
+    "memory": 148701184.0,
+    "pressure-cpu-some": 0.051002
+   }
+  },
+  {
+   "round": 4,
+   "label": "Rust ported k1",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "1",
+    "time": "0.130",
+    "ns_per_state": "71.1"
+   },
+   "counters": {
+    "instructions:u": 1359944957.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 612712033.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 3785116.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 7938549.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.14308019199961564,
+    "cputime": 0.14207,
+    "memory": 44965888.0,
+    "pressure-cpu-some": 0.003115
+   }
+  },
+  {
+   "round": 4,
+   "label": "owned climb k1",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "1",
+    "mode": "climb",
+    "time": "0.150090",
+    "ns_per_state": "82.108876"
+   },
+   "counters": {
+    "instructions:u": 2529265955.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 731965408.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 4571621.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 14183942.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.17679223000050115,
+    "cputime": 0.176115,
+    "memory": 85221376.0,
+    "pressure-cpu-some": 0.016868
+   }
+  },
+  {
+   "round": 4,
+   "label": "Rust ported k4",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "4",
+    "time": "0.062",
+    "ns_per_state": "33.8"
+   },
+   "counters": {
+    "instructions:u": 1375072094.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 630300755.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 6257507.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 13513856.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.07518178700047429,
+    "cputime": 0.182263,
+    "memory": 48635904.0,
+    "pressure-cpu-some": 0.002042
+   }
+  },
+  {
+   "round": 4,
+   "label": "Rust k2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "2",
+    "time": "0.122",
+    "ns_per_state": "66.9"
+   },
+   "counters": {
+    "instructions:u": 1026414247.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 804862515.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 6260671.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 11685085.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.13529938600004243,
+    "cputime": 0.242119,
+    "memory": 46747648.0,
+    "pressure-cpu-some": 0.002046
+   }
+  },
+  {
+   "round": 4,
+   "label": "Rust k4",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "4",
+    "time": "0.080",
+    "ns_per_state": "43.5"
+   },
+   "counters": {
+    "instructions:u": 1032741255.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 818274337.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 5808794.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 12453193.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.09201507399848197,
+    "cputime": 0.266948,
+    "memory": 46964736.0,
+    "pressure-cpu-some": 0.001726
+   }
+  },
+  {
+   "round": 4,
+   "label": "Rust ported k2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "2",
+    "time": "0.091",
+    "ns_per_state": "49.7"
+   },
+   "counters": {
+    "instructions:u": 1366872972.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 648101944.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 5455946.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 10814498.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.12682817600034468,
+    "cputime": 0.172619,
+    "memory": 46403584.0,
+    "pressure-cpu-some": 0.00227
+   }
+  },
+  {
+   "round": 5,
+   "label": "seq k2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "2",
+    "mode": "seq",
+    "time": "0.359363",
+    "ns_per_state": "196.595039"
+   },
+   "counters": {
+    "instructions:u": 3576179604.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 1890021882.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 19944601.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 44952521.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.4174249410007178,
+    "cputime": 0.377896,
+    "memory": 74805248.0,
+    "pressure-cpu-some": 0.000277
+   }
+  },
+  {
+   "round": 5,
+   "label": "Rust ported k1",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "1",
+    "time": "0.134",
+    "ns_per_state": "73.3"
+   },
+   "counters": {
+    "instructions:u": 1359945062.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 625618116.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 3801958.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 7907681.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.14742001299964613,
+    "cputime": 0.146416,
+    "memory": 44953600.0,
+    "pressure-cpu-some": 0.003171
+   }
+  },
+  {
+   "round": 5,
+   "label": "Rust k1",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "1",
+    "time": "0.143",
+    "ns_per_state": "78.3"
+   },
+   "counters": {
+    "instructions:u": 1018285780.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 655812274.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 4680224.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 8814525.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.1566557770001964,
+    "cputime": 0.155607,
+    "memory": 44806144.0,
+    "pressure-cpu-some": 0.003132
+   }
+  },
+  {
+   "round": 5,
+   "label": "task k4",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "4",
+    "mode": "task",
+    "time": "0.441603",
+    "ns_per_state": "241.585348"
+   },
+   "counters": {
+    "instructions:u": 4441137827.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 4735162805.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 51367667.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 92311443.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.4586605509994115,
+    "cputime": 0.951543,
+    "memory": 175779840.0,
+    "pressure-cpu-some": 0.02606
+   }
+  },
+  {
+   "round": 5,
+   "label": "Rust k2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "2",
+    "time": "0.125",
+    "ns_per_state": "68.4"
+   },
+   "counters": {
+    "instructions:u": 1026526157.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 819678855.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 6213472.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 11604463.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.13844262299971888,
+    "cputime": 0.247523,
+    "memory": 46608384.0,
+    "pressure-cpu-some": 0.002082
+   }
+  },
+  {
+   "round": 5,
+   "label": "Rust",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.159",
+    "ns_per_state": "87.1"
+   },
+   "counters": {
+    "instructions:u": 826919683.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 822935373.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 4202340.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 6346721.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.17204681799921673,
+    "cputime": 0.171381,
+    "memory": 40071168.0,
+    "pressure-cpu-some": 0.000432
+   }
+  },
+  {
+   "round": 5,
+   "label": "seq k1",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "1",
+    "mode": "seq",
+    "time": "0.336955",
+    "ns_per_state": "184.336593"
+   },
+   "counters": {
+    "instructions:u": 3581370041.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 1803666864.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 13779116.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 43628040.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.34956712299936044,
+    "cputime": 0.348627,
+    "memory": 103993344.0,
+    "pressure-cpu-some": 0.00085
+   }
+  },
+  {
+   "round": 5,
+   "label": "Rust ported k4",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "4",
+    "time": "0.062",
+    "ns_per_state": "33.8"
+   },
+   "counters": {
+    "instructions:u": 1374845497.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 644448747.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 5277953.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 12528529.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.07505073100037407,
+    "cputime": 0.180008,
+    "memory": 49516544.0,
+    "pressure-cpu-some": 0.002148
+   }
+  },
+  {
+   "round": 5,
+   "label": "task k2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "2",
+    "mode": "task",
+    "time": "0.594492",
+    "ns_per_state": "325.225887"
+   },
+   "counters": {
+    "instructions:u": 4420490552.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 3413672111.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 40903824.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 87020815.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.6119436120006867,
+    "cputime": 0.754815,
+    "memory": 162320384.0,
+    "pressure-cpu-some": 0.1312
+   }
+  },
+  {
+   "round": 5,
+   "label": "task k1",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "1",
+    "mode": "task",
+    "time": "0.607106",
+    "ns_per_state": "332.126265"
+   },
+   "counters": {
+    "instructions:u": 4195951517.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 2883220605.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 29828492.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 85095116.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.6447718819999864,
+    "cputime": 0.629241,
+    "memory": 148721664.0,
+    "pressure-cpu-some": 0.055349
+   }
+  },
+  {
+   "round": 5,
+   "label": "Rust ported k2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "2",
+    "time": "0.090",
+    "ns_per_state": "49.3"
+   },
+   "counters": {
+    "instructions:u": 1367794655.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 656279601.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 5498597.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 11063311.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.10374364400013292,
+    "cputime": 0.172764,
+    "memory": 46436352.0,
+    "pressure-cpu-some": 0.002338
+   }
+  },
+  {
+   "round": 5,
+   "label": "Rust ported, read-ahead",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.101",
+    "ns_per_state": "55.1"
+   },
+   "counters": {
+    "instructions:u": 1212592259.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 523571081.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 3469071.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 5704313.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.11350287099958223,
+    "cputime": 0.112816,
+    "memory": 40177664.0,
+    "pressure-cpu-some": 0.000478
+   }
+  },
+  {
+   "round": 5,
+   "label": "PackedU64",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.228941",
+    "ns_per_state": "125.245573"
+   },
+   "counters": {
+    "instructions:u": 2185041221.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 1237013177.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 4312178.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 11032617.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.24180940900077985,
+    "cputime": 0.241046,
+    "memory": 87162880.0,
+    "pressure-cpu-some": 0.005671
+   }
+  },
+  {
+   "round": 5,
+   "label": "seq k4",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "4",
+    "mode": "seq",
+    "time": "0.352344",
+    "ns_per_state": "192.755360"
+   },
+   "counters": {
+    "instructions:u": 3575874977.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 1882396545.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 21320903.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 46782361.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.36617030700108444,
+    "cputime": 0.366029,
+    "memory": 76947456.0,
+    "pressure-cpu-some": 0.000028
+   }
+  },
+  {
+   "round": 5,
+   "label": "owned climb k4",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "4",
+    "mode": "climb",
+    "time": "0.066930",
+    "ns_per_state": "36.615308"
+   },
+   "counters": {
+    "instructions:u": 2538410194.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 756543174.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 6230809.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 16407175.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.08101494900074613,
+    "cputime": 0.178647,
+    "memory": 104607744.0,
+    "pressure-cpu-some": 0.006557
+   }
+  },
+  {
+   "round": 5,
+   "label": "climb 2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.091362",
+    "ns_per_state": "49.981165"
+   },
+   "counters": {
+    "instructions:u": 1252641701.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 489803728.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 3649454.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 7184964.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.10506643599910603,
+    "cputime": 0.104383,
+    "memory": 55721984.0,
+    "pressure-cpu-some": 0.000699
+   }
+  },
+  {
+   "round": 5,
+   "label": "owned climb k1",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "1",
+    "mode": "climb",
+    "time": "0.156690",
+    "ns_per_state": "85.719588"
+   },
+   "counters": {
+    "instructions:u": 2529285819.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 752740013.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 4845100.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 14409407.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.1703631990003487,
+    "cputime": 0.169536,
+    "memory": 85331968.0,
+    "pressure-cpu-some": 0.013629
+   }
+  },
+  {
+   "round": 5,
+   "label": "owned k4",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "4",
+    "mode": "owned",
+    "time": "0.128762",
+    "ns_per_state": "70.441265"
+   },
+   "counters": {
+    "instructions:u": 3519763834.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 1756260306.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 6638830.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 20326541.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.1431347249999817,
+    "cputime": 0.373534,
+    "memory": 100429824.0,
+    "pressure-cpu-some": 0.010427
+   }
+  },
+  {
+   "round": 5,
+   "label": "owned k2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "2",
+    "mode": "owned",
+    "time": "0.210583",
+    "ns_per_state": "115.202487"
+   },
+   "counters": {
+    "instructions:u": 3520530476.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 1705115884.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 6607714.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 19824854.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.25555975299903366,
+    "cputime": 0.35501,
+    "memory": 109817856.0,
+    "pressure-cpu-some": 0.034114
+   }
+  },
+  {
+   "round": 5,
+   "label": "owned k1",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "1",
+    "mode": "owned",
+    "time": "0.329248",
+    "ns_per_state": "180.120052"
+   },
+   "counters": {
+    "instructions:u": 3530129584.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 1703973117.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 4750807.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 19720016.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.3421918990006816,
+    "cputime": 0.341238,
+    "memory": 106192896.0,
+    "pressure-cpu-some": 0.01249
+   }
+  },
+  {
+   "round": 5,
+   "label": "Rust k4",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "4",
+    "time": "0.090",
+    "ns_per_state": "49.1"
+   },
+   "counters": {
+    "instructions:u": 1032809262.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 830726821.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 5791304.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 12488172.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.10307537999869965,
+    "cputime": 0.286529,
+    "memory": 46907392.0,
+    "pressure-cpu-some": 0.001803
+   }
+  },
+  {
+   "round": 5,
+   "label": "owned climb k2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "k": "2",
+    "mode": "climb",
+    "time": "0.114456",
+    "ns_per_state": "62.614926"
+   },
+   "counters": {
+    "instructions:u": 2533138209.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 784765405.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 5999348.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 15508959.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.12784934199953568,
+    "cputime": 0.17408,
+    "memory": 99975168.0,
+    "pressure-cpu-some": 0.023808
+   }
+  }
+ ],
+ "idle": [
+  {
+   "time": "2026-12-17T07:26:04+00:00",
+   "checked": true,
+   "load1": 0.2314453125,
+   "busy": 0.009975062344139652,
+   "steal": 0.0,
+   "processes": []
+  },
+  {
+   "time": "2026-12-17T07:26:14+00:00",
+   "checked": true,
+   "load1": 0.26953125,
+   "busy": 0.0,
+   "steal": 0.0,
+   "processes": []
+  },
+  {
+   "time": "2026-12-17T07:26:23+00:00",
+   "checked": true,
+   "load1": 0.6484375,
+   "busy": 0.009975062344139652,
+   "steal": 0.0,
+   "processes": []
+  },
+  {
+   "time": "2026-12-17T07:26:32+00:00",
+   "checked": true,
+   "load1": 0.62255859375,
+   "busy": 0.009975062344139652,
+   "steal": 0.0,
+   "processes": []
+  },
+  {
+   "time": "2026-12-17T07:26:41+00:00",
+   "checked": true,
+   "load1": 0.7607421875,
+   "busy": 0.009975062344139652,
+   "steal": 0.0,
+   "processes": []
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+receipt: two_fields_boxed
+claim: A structure with two UInt64 fields is a heap object: setPc takes and returns a lean_object*, reads its fields from the heap, and allocates a new one unless the old is unshared
+toolchain: Lean (version 4.38.0-nightly-2026-12-15, x86_64-unknown-linux-gnu, commit b39a7016bb6c2435f10d81686009ca94f11d9e0e, Release)
+source: lean/Layout.lean sha256 0f44e33623abedc1c013b7f6cfeaa30caab4aaf470847a680621f67fb538be7d
+command: lake build +Layout:c (in lean; Lake release build)
+selected: lp_bench_St2_setPc
+LEAN_EXPORT lean_object* lp_bench_St2_setPc(lean_object* v_s_20_, uint64_t v_i_21_, uint64_t v_v_22_){
+_start:
+{
+uint64_t v_bits_23_; uint64_t v_victims_24_; lean_object* v___x_26_; uint8_t v_isShared_27_; uint8_t v_isSharedCheck_39_; 
+v_bits_23_ = lean_ctor_get_uint64(v_s_20_, 0);
+v_victims_24_ = lean_ctor_get_uint64(v_s_20_, 8);
+v_isSharedCheck_39_ = !lean_is_exclusive(v_s_20_);
+if (v_isSharedCheck_39_ == 0)
+{
+v___x_26_ = v_s_20_;
+v_isShared_27_ = v_isSharedCheck_39_;
+goto v_resetjp_25_;
+}
+else
+{
+lean_dec(v_s_20_);
+v___x_26_ = lean_box(0);
+v_isShared_27_ = v_isSharedCheck_39_;
+goto v_resetjp_25_;
+}
+v_resetjp_25_:
+{
+uint64_t v___x_28_; uint64_t v___x_29_; uint64_t v___x_30_; uint64_t v___x_31_; uint64_t v___x_32_; uint64_t v___x_33_; uint64_t v___x_34_; uint64_t v___x_35_; lean_object* v___x_37_; 
+v___x_28_ = 3ULL;
+v___x_29_ = 5ULL;
+v___x_30_ = lean_uint64_mul(v___x_29_, v_i_21_);
+v___x_31_ = lean_uint64_shift_left(v___x_28_, v___x_30_);
+v___x_32_ = lean_uint64_complement(v___x_31_);
+v___x_33_ = lean_uint64_land(v_bits_23_, v___x_32_);
+v___x_34_ = lean_uint64_shift_left(v_v_22_, v___x_30_);
+v___x_35_ = lean_uint64_lor(v___x_33_, v___x_34_);
+if (v_isShared_27_ == 0)
+{
+v___x_37_ = v___x_26_;
+goto v_reusejp_36_;
+}
+else
+{
+lean_object* v_reuseFailAlloc_38_; 
+v_reuseFailAlloc_38_ = lean_alloc_ctor(0, 0, 16);
+lean_ctor_set_uint64(v_reuseFailAlloc_38_, 8, v_victims_24_);
+v___x_37_ = v_reuseFailAlloc_38_;
+goto v_reusejp_36_;
+}
+v_reusejp_36_:
+{
+lean_ctor_set_uint64(v___x_37_, 0, v___x_35_);
+return v___x_37_;
+}
+}
+}
+}

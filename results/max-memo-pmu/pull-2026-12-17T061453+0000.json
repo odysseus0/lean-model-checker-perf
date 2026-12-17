@@ -1,0 +1,943 @@
+{
+ "experiment": "pull",
+ "started": "2026-12-17T06:14:53+00:00",
+ "machine": {
+  "name": "max-memo-pmu",
+  "cpu": "AMD EPYC-v4 Processor",
+  "cores": 4,
+  "kernel": "6.12.8",
+  "toolchains": {
+   "lean": "Lean (version 4.38.0-nightly-2026-12-15, x86_64-unknown-linux-gnu, commit b39a7016bb6c2435f10d81686009ca94f11d9e0e, Release)",
+   "leanc": "clang version 23.1.3 (https://github.com/llvm/llvm-project 0d261d1ca552c95a8f007e061c787ac7132fbcbc)",
+   "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+   "cc": "clang version 21.1.8",
+   "perf": "perf version 7.3.6",
+   "python": "3.14.10"
+  }
+ },
+ "seed": 20261217,
+ "orders": [
+  [
+   "PackedGenericIter",
+   "PackedGenericForIn",
+   "PackedGenericSpec"
+  ],
+  [
+   "PackedGenericIter",
+   "PackedGenericForIn",
+   "PackedGenericSpec"
+  ],
+  [
+   "PackedGenericIter",
+   "PackedGenericForIn",
+   "PackedGenericSpec"
+  ],
+  [
+   "PackedGenericSpec",
+   "PackedGenericForIn",
+   "PackedGenericIter"
+  ],
+  [
+   "PackedGenericIter",
+   "PackedGenericSpec",
+   "PackedGenericForIn"
+  ],
+  [
+   "PackedGenericSpec",
+   "PackedGenericIter",
+   "PackedGenericForIn"
+  ],
+  [
+   "PackedGenericSpec",
+   "PackedGenericForIn",
+   "PackedGenericIter"
+  ],
+  [
+   "PackedGenericIter",
+   "PackedGenericForIn",
+   "PackedGenericSpec"
+  ],
+  [
+   "PackedGenericSpec",
+   "PackedGenericIter",
+   "PackedGenericForIn"
+  ],
+  [
+   "PackedGenericIter",
+   "PackedGenericSpec",
+   "PackedGenericForIn"
+  ]
+ ],
+ "runs": [
+  {
+   "round": 1,
+   "label": "PackedGenericIter",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.355472",
+    "ns_per_state": "194.466508"
+   },
+   "counters": {
+    "instructions:u": 3211044626.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 2214741001.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 12116052.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 30028349.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.4556862019999244,
+    "cputime": 0.435379,
+    "memory": 89251840.0,
+    "pressure-cpu-some": 0.000996
+   }
+  },
+  {
+   "round": 1,
+   "label": "PackedGenericForIn",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.318966",
+    "ns_per_state": "174.495086"
+   },
+   "counters": {
+    "instructions:u": 2461786427.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 2242101913.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 12334481.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 28082286.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.43483676300093066,
+    "cputime": 0.434088,
+    "memory": 93511680.0,
+    "pressure-cpu-some": 0.005671
+   }
+  },
+  {
+   "round": 1,
+   "label": "PackedGenericSpec",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.437149",
+    "ns_per_state": "239.148975"
+   },
+   "counters": {
+    "instructions:u": 3883443166.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 2686644025.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 15081694.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 34027150.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.5151871640009631,
+    "cputime": 0.514279,
+    "memory": 89387008.0,
+    "pressure-cpu-some": 0.001908
+   }
+  },
+  {
+   "round": 2,
+   "label": "PackedGenericIter",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.391743",
+    "ns_per_state": "214.308907"
+   },
+   "counters": {
+    "instructions:u": 3211036154.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 2163691370.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 12215653.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 30062037.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.4472091410007124,
+    "cputime": 0.446271,
+    "memory": 89284608.0,
+    "pressure-cpu-some": 0.005987
+   }
+  },
+  {
+   "round": 2,
+   "label": "PackedGenericForIn",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.329746",
+    "ns_per_state": "180.392492"
+   },
+   "counters": {
+    "instructions:u": 2461793584.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 2118668968.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 12476913.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 28079506.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.4074904159988364,
+    "cputime": 0.406468,
+    "memory": 93581312.0,
+    "pressure-cpu-some": 0.000945
+   }
+  },
+  {
+   "round": 2,
+   "label": "PackedGenericSpec",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.425331",
+    "ns_per_state": "232.683957"
+   },
+   "counters": {
+    "instructions:u": 3883288376.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 2699390781.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 14801791.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 33867658.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.5167518899997958,
+    "cputime": 0.515838,
+    "memory": 89387008.0,
+    "pressure-cpu-some": 0.000847
+   }
+  },
+  {
+   "round": 3,
+   "label": "PackedGenericIter",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.349495",
+    "ns_per_state": "191.196556"
+   },
+   "counters": {
+    "instructions:u": 3211042909.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 2301807998.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 12282472.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 30125932.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.4397611999993387,
+    "cputime": 0.438899,
+    "memory": 89223168.0,
+    "pressure-cpu-some": 0.000813
+   }
+  },
+  {
+   "round": 3,
+   "label": "PackedGenericForIn",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.338657",
+    "ns_per_state": "185.267305"
+   },
+   "counters": {
+    "instructions:u": 2461783841.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 2021369984.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 12411931.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 28050991.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.3972994989999279,
+    "cputime": 0.396491,
+    "memory": 93601792.0,
+    "pressure-cpu-some": 0.000809
+   }
+  },
+  {
+   "round": 3,
+   "label": "PackedGenericSpec",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.437982",
+    "ns_per_state": "239.604851"
+   },
+   "counters": {
+    "instructions:u": 3883373905.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 2619002518.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 15174569.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 34136771.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.5022029800002201,
+    "cputime": 0.501335,
+    "memory": 89382912.0,
+    "pressure-cpu-some": 0.001864
+   }
+  },
+  {
+   "round": 4,
+   "label": "PackedGenericSpec",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.466060",
+    "ns_per_state": "254.965247"
+   },
+   "counters": {
+    "instructions:u": 3883349819.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 2633542972.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 15136709.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 34219728.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.5371406559988827,
+    "cputime": 0.536075,
+    "memory": 89239552.0,
+    "pressure-cpu-some": 0.00596
+   }
+  },
+  {
+   "round": 4,
+   "label": "PackedGenericForIn",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.330232",
+    "ns_per_state": "180.658236"
+   },
+   "counters": {
+    "instructions:u": 2461783198.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 2071492010.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 12508331.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 28033299.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.3959017089982808,
+    "cputime": 0.395062,
+    "memory": 93417472.0,
+    "pressure-cpu-some": 0.006306
+   }
+  },
+  {
+   "round": 4,
+   "label": "PackedGenericIter",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.372100",
+    "ns_per_state": "203.562997"
+   },
+   "counters": {
+    "instructions:u": 3211039689.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 2391030227.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 12322376.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 30485231.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.45570036899880506,
+    "cputime": 0.45496,
+    "memory": 89268224.0,
+    "pressure-cpu-some": 0.000704
+   }
+  },
+  {
+   "round": 5,
+   "label": "PackedGenericIter",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.370719",
+    "ns_per_state": "202.807253"
+   },
+   "counters": {
+    "instructions:u": 3211040597.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 2531519756.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 12755097.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 30582218.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.4837184450007044,
+    "cputime": 0.482833,
+    "memory": 89346048.0,
+    "pressure-cpu-some": 0.005539
+   }
+  },
+  {
+   "round": 5,
+   "label": "PackedGenericSpec",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.448204",
+    "ns_per_state": "245.196937"
+   },
+   "counters": {
+    "instructions:u": 3883311461.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 2859955733.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 15044142.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 34057731.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.5446578669998416,
+    "cputime": 0.5439,
+    "memory": 89239552.0,
+    "pressure-cpu-some": 0.005539
+   }
+  },
+  {
+   "round": 5,
+   "label": "PackedGenericForIn",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.331043",
+    "ns_per_state": "181.102170"
+   },
+   "counters": {
+    "instructions:u": 2461776241.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 2303482747.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 12639232.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 28184629.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.4390703340013715,
+    "cputime": 0.437967,
+    "memory": 93609984.0,
+    "pressure-cpu-some": 0.00786
+   }
+  },
+  {
+   "round": 6,
+   "label": "PackedGenericSpec",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.422502",
+    "ns_per_state": "231.136301"
+   },
+   "counters": {
+    "instructions:u": 3883248563.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 2871712594.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 15215094.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 34121985.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.5463434690009308,
+    "cputime": 0.545539,
+    "memory": 89264128.0,
+    "pressure-cpu-some": 0.000742
+   }
+  },
+  {
+   "round": 6,
+   "label": "PackedGenericIter",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.366386",
+    "ns_per_state": "200.436750"
+   },
+   "counters": {
+    "instructions:u": 3211036218.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 2551600031.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 12375618.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 30113936.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.4888162579991331,
+    "cputime": 0.487993,
+    "memory": 89210880.0,
+    "pressure-cpu-some": 0.001885
+   }
+  },
+  {
+   "round": 6,
+   "label": "PackedGenericForIn",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.337092",
+    "ns_per_state": "184.411025"
+   },
+   "counters": {
+    "instructions:u": 2461783794.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 2418173584.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 12465060.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 28070918.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.4666317840001284,
+    "cputime": 0.465742,
+    "memory": 93388800.0,
+    "pressure-cpu-some": 0.000826
+   }
+  },
+  {
+   "round": 7,
+   "label": "PackedGenericSpec",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.420705",
+    "ns_per_state": "230.153170"
+   },
+   "counters": {
+    "instructions:u": 3883396596.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 2522224478.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 14921760.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 33977046.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.4819850650001172,
+    "cputime": 0.481146,
+    "memory": 89387008.0,
+    "pressure-cpu-some": 0.000802
+   }
+  },
+  {
+   "round": 7,
+   "label": "PackedGenericForIn",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.334592",
+    "ns_per_state": "183.043384"
+   },
+   "counters": {
+    "instructions:u": 2461785926.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 2257016195.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 12399363.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 28049851.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.43103578299997025,
+    "cputime": 0.430019,
+    "memory": 93569024.0,
+    "pressure-cpu-some": 0.002019
+   }
+  },
+  {
+   "round": 7,
+   "label": "PackedGenericIter",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.363514",
+    "ns_per_state": "198.865580"
+   },
+   "counters": {
+    "instructions:u": 3211040043.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 2506208150.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 12181359.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 30143544.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.4766355800002202,
+    "cputime": 0.475734,
+    "memory": 89374720.0,
+    "pressure-cpu-some": 0.006227
+   }
+  },
+  {
+   "round": 8,
+   "label": "PackedGenericIter",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.376546",
+    "ns_per_state": "205.995155"
+   },
+   "counters": {
+    "instructions:u": 3211035495.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 2546657485.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 12382283.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 30139242.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.4952301299999817,
+    "cputime": 0.494182,
+    "memory": 89415680.0,
+    "pressure-cpu-some": 0.005751
+   }
+  },
+  {
+   "round": 8,
+   "label": "PackedGenericForIn",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.335286",
+    "ns_per_state": "183.423317"
+   },
+   "counters": {
+    "instructions:u": 2461785467.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 2064430987.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 12493859.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 27935048.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.3963598069985892,
+    "cputime": 0.395513,
+    "memory": 93429760.0,
+    "pressure-cpu-some": 0.006128
+   }
+  },
+  {
+   "round": 8,
+   "label": "PackedGenericSpec",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.456266",
+    "ns_per_state": "249.607240"
+   },
+   "counters": {
+    "instructions:u": 3883270038.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 3117723132.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 15096983.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 33939631.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.5880070319999504,
+    "cputime": 0.587078,
+    "memory": 89235456.0,
+    "pressure-cpu-some": 0.000809
+   }
+  },
+  {
+   "round": 9,
+   "label": "PackedGenericSpec",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.462552",
+    "ns_per_state": "253.046004"
+   },
+   "counters": {
+    "instructions:u": 3883352949.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 2863591655.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 15061464.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 33980012.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.5542488579994824,
+    "cputime": 0.553193,
+    "memory": 89436160.0,
+    "pressure-cpu-some": 0.005903
+   }
+  },
+  {
+   "round": 9,
+   "label": "PackedGenericIter",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.375625",
+    "ns_per_state": "205.491304"
+   },
+   "counters": {
+    "instructions:u": 3211041923.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 2469730199.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 12378272.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 30127494.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.47349501799908467,
+    "cputime": 0.472612,
+    "memory": 89395200.0,
+    "pressure-cpu-some": 0.005549
+   }
+  },
+  {
+   "round": 9,
+   "label": "PackedGenericForIn",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.343420",
+    "ns_per_state": "187.873144"
+   },
+   "counters": {
+    "instructions:u": 2461786261.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 2137160584.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 12511393.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 28129271.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.4089784480001981,
+    "cputime": 0.408024,
+    "memory": 93589504.0,
+    "pressure-cpu-some": 0.000797
+   }
+  },
+  {
+   "round": 10,
+   "label": "PackedGenericIter",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.365998",
+    "ns_per_state": "200.224589"
+   },
+   "counters": {
+    "instructions:u": 3211034289.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 2344915785.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 12159153.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 29921924.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.4451805560001958,
+    "cputime": 0.444381,
+    "memory": 89407488.0,
+    "pressure-cpu-some": 0.005859
+   }
+  },
+  {
+   "round": 10,
+   "label": "PackedGenericSpec",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.450698",
+    "ns_per_state": "246.561267"
+   },
+   "counters": {
+    "instructions:u": 3883302641.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 2941820019.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 15338725.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 34063817.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.5595656509995024,
+    "cputime": 0.558678,
+    "memory": 89264128.0,
+    "pressure-cpu-some": 0.000801
+   }
+  },
+  {
+   "round": 10,
+   "label": "PackedGenericForIn",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.343141",
+    "ns_per_state": "187.720489"
+   },
+   "counters": {
+    "instructions:u": 2461783548.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 2135362003.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 12461451.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 28078498.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.4140580860002956,
+    "cputime": 0.412865,
+    "memory": 93499392.0,
+    "pressure-cpu-some": 0.005459
+   }
+  }
+ ]
+}

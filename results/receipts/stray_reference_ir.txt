@@ -1,0 +1,1173 @@
+receipt: stray_reference_ir
+claim: With the record still live, its decrement comes after the insert, so the table is shared during it
+toolchain: Lean (version 4.38.0-nightly-2026-12-15, x86_64-unknown-linux-gnu, commit b39a7016bb6c2435f10d81686009ca94f11d9e0e, Release)
+source: lean/proved/PackedProvedShared.lean sha256 3fb7073bd4ff7eb952c091db043d64dbe7c4d089049a2bb63fa0c3c32868bfb7
+command: lake env lean -Dtrace.compiler.ir.result=true PackedProvedShared.lean (in lean/proved)
+selected: expand\._redArg
+    def expand._redArg (x_1 : u64) (x_2 : u64) (x_3 : u64) (x_4 : obj) : obj :=
+      block_1 (x_5 : obj) :=
+        let x_6 : u64 := 1;
+        let x_7 : u64 := UInt64.add x_3 x_6;
+        let x_8 : obj := expand._redArg x_1 x_2 x_7 x_5;
+        ret x_8;
+      block_2 (x_9 : obj) :=
+        let x_10 : obj := proj[1] x_4;
+        let x_11 : tobj := proj[2] x_4;
+        let x_12 : tobj := proj[3] x_4;
+        block_3 (x_13 : tobj) (x_14 : u8) :=
+          let x_15 : tagged := 1;
+          let x_16 : tobj := Nat.add x_12 x_15;
+          dec x_12;
+          block_4 (x_17 : obj) :=
+            jmp block_1 x_17;
+          case x_14 : u8 of
+          Bool.false →
+            set x_13[3] := x_16;
+            set x_13[0] := x_9;
+            jmp block_4 x_13
+          Bool.true →
+            let x_18 : obj := ctor_0[Search.mk] x_9 x_10 x_11 x_16;
+            jmp block_4 x_18;
+        let x_19 : u8 := isShared x_4;
+        case x_19 : u8 of
+        Bool.false →
+          let x_20 : tobj := proj[0] x_4;
+          dec x_20;
+          jmp block_3 x_4 x_19
+        Bool.true →
+          inc x_12;
+          inc x_11;
+          inc x_10;
+          dec x_4;
+          jmp block_3 ◾ x_19;
+      block_5 (x_21 : obj) :=
+        let x_22 : obj := proj[1] x_4;
+        let x_23 : tobj := proj[2] x_4;
+        let x_24 : tobj := proj[3] x_4;
+        block_6 (x_25 : tobj) (x_26 : u8) :=
+          let x_27 : tagged := 1;
+          let x_28 : tobj := Nat.add x_24 x_27;
+          dec x_24;
+          block_7 (x_29 : obj) :=
+            jmp block_1 x_29;
+          case x_26 : u8 of
+          Bool.false →
+            set x_25[3] := x_28;
+            set x_25[0] := x_21;
+            jmp block_7 x_25
+          Bool.true →
+            let x_30 : obj := ctor_0[Search.mk] x_21 x_22 x_23 x_28;
+            jmp block_7 x_30;
+        let x_31 : u8 := isShared x_4;
+        case x_31 : u8 of
+        Bool.false →
+          let x_32 : tobj := proj[0] x_4;
+          dec x_32;
+          jmp block_6 x_4 x_31
+        Bool.true →
+          inc x_24;
+          inc x_23;
+          inc x_22;
+          dec x_4;
+          jmp block_6 ◾ x_31;
+      block_8 (x_33 : u64) (x_34 : obj) :=
+        let x_35 : obj := proj[1] x_4;
+        let x_36 : tobj := proj[2] x_4;
+        let x_37 : tobj := proj[3] x_4;
+        block_9 (x_38 : tobj) (x_39 : u8) :=
+          let x_40 : tobj := box x_33;
+          let x_41 : obj := Array.push ◾ x_35 x_40;
+          let x_42 : tagged := 1;
+          let x_43 : tobj := Nat.add x_36 x_42;
+          dec x_36;
+          let x_44 : tobj := Nat.add x_37 x_42;
+          dec x_37;
+          block_10 (x_45 : obj) :=
+            jmp block_1 x_45;
+          case x_39 : u8 of
+          Bool.false →
+            set x_38[3] := x_44;
+            set x_38[2] := x_43;
+            set x_38[1] := x_41;
+            set x_38[0] := x_34;
+            jmp block_10 x_38
+          Bool.true →
+            let x_46 : obj := ctor_0[Search.mk] x_34 x_41 x_43 x_44;
+            jmp block_10 x_46;
+        let x_47 : u8 := isShared x_4;
+        case x_47 : u8 of
+        Bool.false →
+          let x_48 : tobj := proj[0] x_4;
+          dec x_48;
+          jmp block_9 x_4 x_47
+        Bool.true →
+          inc x_37;
+          inc x_36;
+          inc x_35;
+          dec x_4;
+          jmp block_9 ◾ x_47;
+      block_11 :=
+        let x_49 : obj := visit._redArg._closed_3;
+        inc x_49;
+        let x_50 : obj := panic._at_.expand.spec_0 x_49;
+        jmp block_1 x_50;
+      block_12 (x_51 : u64) (x_52 : obj) :=
+        let x_53 : obj := proj[1] x_4;
+        let x_54 : tobj := proj[2] x_4;
+        let x_55 : tobj := proj[3] x_4;
+        block_13 (x_56 : tobj) (x_57 : u8) :=
+          let x_58 : tobj := box x_51;
+          let x_59 : obj := Array.push ◾ x_53 x_58;
+          let x_60 : tagged := 1;
+          let x_61 : tobj := Nat.add x_54 x_60;
+          dec x_54;
+          let x_62 : tobj := Nat.add x_55 x_60;
+          dec x_55;
+          block_14 (x_63 : obj) :=
+            jmp block_1 x_63;
+          case x_57 : u8 of
+          Bool.false →
+            set x_56[3] := x_62;
+            set x_56[2] := x_61;
+            set x_56[1] := x_59;
+            set x_56[0] := x_52;
+            jmp block_14 x_56
+          Bool.true →
+            let x_64 : obj := ctor_0[Search.mk] x_52 x_59 x_61 x_62;
+            jmp block_14 x_64;
+        let x_65 : u8 := isShared x_4;
+        case x_65 : u8 of
+        Bool.false →
+          let x_66 : tobj := proj[0] x_4;
+          dec x_66;
+          jmp block_13 x_4 x_65
+        Bool.true →
+          inc x_55;
+          inc x_54;
+          inc x_53;
+          dec x_4;
+          jmp block_13 ◾ x_65;
+      block_15 :=
+        let x_67 : obj := visit._redArg._closed_3;
+        inc x_67;
+        let x_68 : obj := panic._at_.expand.spec_0 x_67;
+        jmp block_1 x_68;
+      block_16 :=
+        let x_69 : obj := visit._redArg._closed_3;
+        inc x_69;
+        let x_70 : obj := panic._at_.expand.spec_0 x_69;
+        jmp block_1 x_70;
+      block_17 :=
+        let x_71 : obj := visit._redArg._closed_3;
+        inc x_71;
+        let x_72 : obj := panic._at_.expand.spec_0 x_71;
+        jmp block_1 x_72;
+      block_18 :=
+        let x_73 : obj := visit._redArg._closed_3;
+        inc x_73;
+        let x_74 : obj := panic._at_.expand.spec_0 x_73;
+        jmp block_1 x_74;
+      let x_75 : u8 := UInt64.decEq x_3 x_1;
+      case x_75 : u8 of
+      Bool.false →
+        let x_76 : u64 := 5;
+        let x_77 : u64 := UInt64.mul x_76 x_3;
+        let x_78 : u64 := UInt64.shiftRight x_2 x_77;
+        let x_79 : u64 := 3;
+        let x_80 : u64 := UInt64.land x_78 x_79;
+        let x_81 : u64 := 0;
+        let x_82 : u8 := UInt64.decEq x_80 x_81;
+        case x_82 : u8 of
+        Bool.false →
+          let x_83 : u64 := 1;
+          let x_84 : u8 := UInt64.decEq x_80 x_83;
+          case x_84 : u8 of
+          Bool.false →
+            let x_85 : u64 := 2;
+            let x_86 : u8 := UInt64.decEq x_80 x_85;
+            case x_86 : u8 of
+            Bool.false →
+              let x_87 : obj := proj[0] x_4;
+              let x_88 : obj := proj[1] x_4;
+              let x_89 : tobj := proj[2] x_4;
+              let x_90 : tobj := proj[3] x_4;
+              block_19 (x_91 : tobj) (x_92 : u8) :=
+                block_20 (x_93 : obj) :=
+                  let x_94 : tagged := 1;
+                  let x_95 : tobj := Nat.add x_90 x_94;
+                  dec x_90;
+                  block_21 (x_96 : obj) :=
+                    jmp block_1 x_96;
+                  case x_92 : u8 of
+                  Bool.false →
+                    set x_91[3] := x_95;
+                    set x_91[0] := x_93;
+                    jmp block_21 x_91
+                  Bool.true →
+                    let x_97 : obj := ctor_0[Search.mk] x_93 x_88 x_89 x_95;
+                    jmp block_21 x_97;
+                let x_98 : obj := proj[0] x_87;
+                let x_99 : obj := proj[1] x_87;
+                let x_100 : usize := uproj[2] x_87;
+                let x_101 : usize := uproj[3] x_87;
+                let x_102 : u64 := UInt64.add x_77 x_85;
+                let x_103 : u64 := 7;
+                let x_104 : u64 := UInt64.shiftLeft x_103 x_102;
+                let x_105 : u64 := UInt64.complement x_104;
+                let x_106 : u64 := UInt64.land x_2 x_105;
+                let x_107 : u64 := UInt64.shiftLeft x_79 x_77;
+                let x_108 : u64 := UInt64.complement x_107;
+                let x_109 : u64 := UInt64.land x_106 x_108;
+                block_22 (x_110 : obj) :=
+                  let x_111 : tobj := box x_109;
+                  let x_112 : obj := Array.push ◾ x_88 x_111;
+                  let x_113 : tagged := 1;
+                  let x_114 : tobj := Nat.add x_89 x_113;
+                  dec x_89;
+                  let x_115 : tobj := Nat.add x_90 x_113;
+                  dec x_90;
+                  let x_116 : obj := ctor_0[Search.mk] x_110 x_112 x_114 x_115;
+                  jmp block_1 x_116;
+                let x_117 : usize := 1;
+                let x_118 : usize := USize.add x_100 x_117;
+                let x_119 : usize := USize.shiftRight x_118 x_117;
+                let x_120 : u8 := USize.decLe x_119 x_101;
+                case x_120 : u8 of
+                Bool.false →
+                  let x_121 : u64 := 14695981039346656037;
+                  let x_122 : u64 := UInt64.xor x_121 x_109;
+                  let x_123 : u64 := 11400714819323198485;
+                  let x_124 : u64 := UInt64.mul x_122 x_123;
+                  let x_125 : u64 := 29;
+                  let x_126 : u64 := UInt64.shiftRight x_124 x_125;
+                  let x_127 : u64 := UInt64.xor x_124 x_126;
+                  let x_128 : u64 := 32;
+                  let x_129 : u64 := UInt64.shiftRight x_127 x_128;
+                  let x_130 : u64 := UInt64.xor x_127 x_129;
+                  let x_131 : u64 := 13787848793156543929;
+                  let x_132 : u64 := UInt64.mul x_130 x_131;
+                  let x_133 : u64 := UInt64.shiftRight x_132 x_125;
+                  let x_134 : u64 := UInt64.xor x_132 x_133;
+                  let x_135 : usize := UInt64.toUSize x_134;
+                  let x_136 : usize := TF.PLoop.probeU._at_.expand.spec_1._redArg x_109 x_98 x_99 x_100 x_118 x_135;
+                  let x_137 : u8 := USize.decEq x_136 x_118;
+                  case x_137 : u8 of
+                  Bool.false →
+                    inc x_99;
+                    inc x_98;
+                    del x_91;
+                    block_23 (x_138 : tobj) (x_139 : u8) :=
+                      let x_140 : u8 := USize.decLe x_136 x_100;
+                      case x_140 : u8 of
+                      Bool.false →
+                        del x_138;
+                        dec x_99;
+                        dec x_98;
+                        dec x_90;
+                        dec x_89;
+                        dec x_88;
+                        jmp block_16
+                      Bool.true →
+                        let x_141 : usize := 3;
+                        let x_142 : usize := USize.shiftLeft x_136 x_141;
+                        let x_143 : obj := ByteArray.usetUInt64LE x_98 x_142 x_109 ◾;
+                        let x_144 : u8 := 1;
+                        let x_145 : obj := ByteArray.uset x_99 x_136 x_144 ◾;
+                        let x_146 : usize := USize.add x_101 x_117;
+                        block_24 (x_147 : obj) :=
+                          uset x_147[3] := x_146;
+                          jmp block_22 x_147;
+                        case x_139 : u8 of
+                        Bool.false →
+                          set x_138[1] := x_145;
+                          set x_138[0] := x_143;
+                          jmp block_24 x_138
+                        Bool.true →
+                          let x_148 : obj := ctor_0.2.0[TF.PLoop.Tbl.mk] x_143 x_145;
+                          uset x_148[2] := x_100;
+                          jmp block_24 x_148;
+                    let x_149 : u8 := isShared x_87;
+                    case x_149 : u8 of
+                    Bool.false →
+                      let x_150 : tobj := proj[1] x_87;
+                      dec x_150;
+                      let x_151 : tobj := proj[0] x_87;
+                      dec x_151;
+                      jmp block_23 x_87 x_149
+                    Bool.true →
+                      dec x_87;
+                      jmp block_23 ◾ x_149
+                  Bool.true →
+                    jmp block_20 x_87
+                Bool.true →
+                  let x_152 : tobj := TF.PLoop.Tbl.grow._at_.expand.spec_2 x_87;
+                  case x_152 : tobj of
+                  Option.none →
+                    del x_91;
+                    dec x_90;
+                    dec x_89;
+                    dec x_88;
+                    jmp block_16
+                  Option.some →
+                    let x_153 : tobj := proj[0] x_152;
+                    inc x_153;
+                    dec x_152;
+                    let x_154 : obj := proj[0] x_153;
+                    let x_155 : obj := proj[1] x_153;
+                    let x_156 : usize := uproj[2] x_153;
+                    let x_157 : usize := uproj[3] x_153;
+                    let x_158 : usize := USize.add x_156 x_117;
+                    let x_159 : u64 := 14695981039346656037;
+                    let x_160 : u64 := UInt64.xor x_159 x_109;
+                    let x_161 : u64 := 11400714819323198485;
+                    let x_162 : u64 := UInt64.mul x_160 x_161;
+                    let x_163 : u64 := 29;
+                    let x_164 : u64 := UInt64.shiftRight x_162 x_163;
+                    let x_165 : u64 := UInt64.xor x_162 x_164;
+                    let x_166 : u64 := 32;
+                    let x_167 : u64 := UInt64.shiftRight x_165 x_166;
+                    let x_168 : u64 := UInt64.xor x_165 x_167;
+                    let x_169 : u64 := 13787848793156543929;
+                    let x_170 : u64 := UInt64.mul x_168 x_169;
+                    let x_171 : u64 := UInt64.shiftRight x_170 x_163;
+                    let x_172 : u64 := UInt64.xor x_170 x_171;
+                    let x_173 : usize := UInt64.toUSize x_172;
+                    let x_174 : usize := TF.PLoop.probeU._at_.expand.spec_1._redArg x_109 x_154 x_155 x_156 x_158 x_173;
+                    let x_175 : u8 := USize.decEq x_174 x_158;
+                    case x_175 : u8 of
+                    Bool.false →
+                      inc x_155;
+                      inc x_154;
+                      del x_91;
+                      block_25 (x_176 : tobj) (x_177 : u8) :=
+                        let x_178 : u8 := USize.decLe x_174 x_156;
+                        case x_178 : u8 of
+                        Bool.false →
+                          del x_176;
+                          dec x_155;
+                          dec x_154;
+                          dec x_90;
+                          dec x_89;
+                          dec x_88;
+                          jmp block_16
+                        Bool.true →
+                          let x_179 : usize := 3;
+                          let x_180 : usize := USize.shiftLeft x_174 x_179;
+                          let x_181 : obj := ByteArray.usetUInt64LE x_154 x_180 x_109 ◾;
+                          let x_182 : u8 := 1;
+                          let x_183 : obj := ByteArray.uset x_155 x_174 x_182 ◾;
+                          let x_184 : usize := USize.add x_157 x_117;
+                          block_26 (x_185 : obj) :=
+                            uset x_185[3] := x_184;
+                            jmp block_22 x_185;
+                          case x_177 : u8 of
+                          Bool.false →
+                            set x_176[1] := x_183;
+                            set x_176[0] := x_181;
+                            jmp block_26 x_176
+                          Bool.true →
+                            let x_186 : obj := ctor_0.2.0[TF.PLoop.Tbl.mk] x_181 x_183;
+                            uset x_186[2] := x_156;
+                            jmp block_26 x_186;
+                      let x_187 : u8 := isShared x_153;
+                      case x_187 : u8 of
+                      Bool.false →
+                        let x_188 : tobj := proj[1] x_153;
+                        dec x_188;
+                        let x_189 : tobj := proj[0] x_153;
+                        dec x_189;
+                        jmp block_25 x_153 x_187
+                      Bool.true →
+                        dec x_153;
+                        jmp block_25 ◾ x_187
+                    Bool.true →
+                      jmp block_20 x_153;
+              let x_190 : u8 := isShared x_4;
+              case x_190 : u8 of
+              Bool.false →
+                jmp block_19 x_4 x_190
+              Bool.true →
+                inc x_90;
+                inc x_89;
+                inc x_88;
+                inc x_87;
+                dec x_4;
+                jmp block_19 ◾ x_190
+            Bool.true →
+              let x_191 : u64 := UInt64.add x_77 x_85;
+              let x_192 : u64 := UInt64.shiftRight x_2 x_191;
+              let x_193 : u64 := 7;
+              let x_194 : u64 := UInt64.land x_192 x_193;
+              block_27 :=
+                let x_195 : u64 := UInt64.sub x_1 x_83;
+                let x_196 : u8 := UInt64.decEq x_194 x_195;
+                case x_196 : u8 of
+                Bool.false →
+                  let x_197 : obj := proj[0] x_4;
+                  inc x_197;
+                  let x_198 : obj := proj[0] x_197;
+                  let x_199 : obj := proj[1] x_197;
+                  let x_200 : usize := uproj[2] x_197;
+                  let x_201 : usize := uproj[3] x_197;
+                  let x_202 : u64 := UInt64.add x_194 x_83;
+                  let x_203 : u64 := UInt64.shiftLeft x_193 x_191;
+                  let x_204 : u64 := UInt64.shiftLeft x_79 x_77;
+                  let x_205 : u64 := UInt64.complement x_203;
+                  let x_206 : u64 := UInt64.land x_2 x_205;
+                  let x_207 : u64 := UInt64.shiftLeft x_202 x_191;
+                  let x_208 : u64 := UInt64.lor x_206 x_207;
+                  let x_209 : u64 := UInt64.complement x_204;
+                  let x_210 : u64 := UInt64.land x_208 x_209;
+                  let x_211 : u64 := UInt64.shiftLeft x_83 x_77;
+                  let x_212 : u64 := UInt64.lor x_210 x_211;
+                  let x_213 : usize := 1;
+                  let x_214 : usize := USize.add x_200 x_213;
+                  let x_215 : usize := USize.shiftRight x_214 x_213;
+                  let x_216 : u8 := USize.decLe x_215 x_201;
+                  case x_216 : u8 of
+                  Bool.false →
+                    let x_217 : u64 := 14695981039346656037;
+                    let x_218 : u64 := UInt64.xor x_217 x_212;
+                    let x_219 : u64 := 11400714819323198485;
+                    let x_220 : u64 := UInt64.mul x_218 x_219;
+                    let x_221 : u64 := 29;
+                    let x_222 : u64 := UInt64.shiftRight x_220 x_221;
+                    let x_223 : u64 := UInt64.xor x_220 x_222;
+                    let x_224 : u64 := 32;
+                    let x_225 : u64 := UInt64.shiftRight x_223 x_224;
+                    let x_226 : u64 := UInt64.xor x_223 x_225;
+                    let x_227 : u64 := 13787848793156543929;
+                    let x_228 : u64 := UInt64.mul x_226 x_227;
+                    let x_229 : u64 := UInt64.shiftRight x_228 x_221;
+                    let x_230 : u64 := UInt64.xor x_228 x_229;
+                    let x_231 : usize := UInt64.toUSize x_230;
+                    let x_232 : usize := TF.PLoop.probeU._at_.expand.spec_1._redArg x_212 x_198 x_199 x_200 x_214 x_231;
+                    let x_233 : u8 := USize.decEq x_232 x_214;
+                    case x_233 : u8 of
+                    Bool.false →
+                      inc x_199;
+                      inc x_198;
+                      block_28 (x_234 : tobj) (x_235 : u8) :=
+                        let x_236 : u8 := USize.decLe x_232 x_200;
+                        case x_236 : u8 of
+                        Bool.false →
+                          del x_234;
+                          dec x_199;
+                          dec x_198;
+                          dec x_4;
+                          jmp block_11
+                        Bool.true →
+                          let x_237 : usize := 3;
+                          let x_238 : usize := USize.shiftLeft x_232 x_237;
+                          let x_239 : obj := ByteArray.usetUInt64LE x_198 x_238 x_212 ◾;
+                          let x_240 : u8 := 1;
+                          let x_241 : obj := ByteArray.uset x_199 x_232 x_240 ◾;
+                          let x_242 : usize := USize.add x_201 x_213;
+                          block_29 (x_243 : obj) :=
+                            uset x_243[3] := x_242;
+                            jmp block_8 x_212 x_243;
+                          case x_235 : u8 of
+                          Bool.false →
+                            set x_234[1] := x_241;
+                            set x_234[0] := x_239;
+                            jmp block_29 x_234
+                          Bool.true →
+                            let x_244 : obj := ctor_0.2.0[TF.PLoop.Tbl.mk] x_239 x_241;
+                            uset x_244[2] := x_200;
+                            jmp block_29 x_244;
+                      let x_245 : u8 := isShared x_197;
+                      case x_245 : u8 of
+                      Bool.false →
+                        let x_246 : tobj := proj[1] x_197;
+                        dec x_246;
+                        let x_247 : tobj := proj[0] x_197;
+                        dec x_247;
+                        jmp block_28 x_197 x_245
+                      Bool.true →
+                        dec x_197;
+                        jmp block_28 ◾ x_245
+                    Bool.true →
+                      jmp block_2 x_197
+                  Bool.true →
+                    let x_248 : tobj := TF.PLoop.Tbl.grow._at_.expand.spec_2 x_197;
+                    case x_248 : tobj of
+                    Option.none →
+                      dec x_4;
+                      jmp block_11
+                    Option.some →
+                      let x_249 : tobj := proj[0] x_248;
+                      inc x_249;
+                      dec x_248;
+                      let x_250 : obj := proj[0] x_249;
+                      let x_251 : obj := proj[1] x_249;
+                      let x_252 : usize := uproj[2] x_249;
+                      let x_253 : usize := uproj[3] x_249;
+                      let x_254 : usize := USize.add x_252 x_213;
+                      let x_255 : u64 := 14695981039346656037;
+                      let x_256 : u64 := UInt64.xor x_255 x_212;
+                      let x_257 : u64 := 11400714819323198485;
+                      let x_258 : u64 := UInt64.mul x_256 x_257;
+                      let x_259 : u64 := 29;
+                      let x_260 : u64 := UInt64.shiftRight x_258 x_259;
+                      let x_261 : u64 := UInt64.xor x_258 x_260;
+                      let x_262 : u64 := 32;
+                      let x_263 : u64 := UInt64.shiftRight x_261 x_262;
+                      let x_264 : u64 := UInt64.xor x_261 x_263;
+                      let x_265 : u64 := 13787848793156543929;
+                      let x_266 : u64 := UInt64.mul x_264 x_265;
+                      let x_267 : u64 := UInt64.shiftRight x_266 x_259;
+                      let x_268 : u64 := UInt64.xor x_266 x_267;
+                      let x_269 : usize := UInt64.toUSize x_268;
+                      let x_270 : usize := TF.PLoop.probeU._at_.expand.spec_1._redArg x_212 x_250 x_251 x_252 x_254 x_269;
+                      let x_271 : u8 := USize.decEq x_270 x_254;
+                      case x_271 : u8 of
+                      Bool.false →
+                        inc x_251;
+                        inc x_250;
+                        block_30 (x_272 : tobj) (x_273 : u8) :=
+                          let x_274 : u8 := USize.decLe x_270 x_252;
+                          case x_274 : u8 of
+                          Bool.false →
+                            del x_272;
+                            dec x_251;
+                            dec x_250;
+                            dec x_4;
+                            jmp block_11
+                          Bool.true →
+                            let x_275 : usize := 3;
+                            let x_276 : usize := USize.shiftLeft x_270 x_275;
+                            let x_277 : obj := ByteArray.usetUInt64LE x_250 x_276 x_212 ◾;
+                            let x_278 : u8 := 1;
+                            let x_279 : obj := ByteArray.uset x_251 x_270 x_278 ◾;
+                            let x_280 : usize := USize.add x_253 x_213;
+                            block_31 (x_281 : obj) :=
+                              uset x_281[3] := x_280;
+                              jmp block_8 x_212 x_281;
+                            case x_273 : u8 of
+                            Bool.false →
+                              set x_272[1] := x_279;
+                              set x_272[0] := x_277;
+                              jmp block_31 x_272
+                            Bool.true →
+                              let x_282 : obj := ctor_0.2.0[TF.PLoop.Tbl.mk] x_277 x_279;
+                              uset x_282[2] := x_252;
+                              jmp block_31 x_282;
+                        let x_283 : u8 := isShared x_249;
+                        case x_283 : u8 of
+                        Bool.false →
+                          let x_284 : tobj := proj[1] x_249;
+                          dec x_284;
+                          let x_285 : tobj := proj[0] x_249;
+                          dec x_285;
+                          jmp block_30 x_249 x_283
+                        Bool.true →
+                          dec x_249;
+                          jmp block_30 ◾ x_283
+                      Bool.true →
+                        jmp block_2 x_249
+                Bool.true →
+                  let x_286 : obj := proj[0] x_4;
+                  inc x_286;
+                  let x_287 : obj := proj[0] x_286;
+                  let x_288 : obj := proj[1] x_286;
+                  let x_289 : usize := uproj[2] x_286;
+                  let x_290 : usize := uproj[3] x_286;
+                  let x_291 : u64 := UInt64.shiftLeft x_79 x_77;
+                  let x_292 : u64 := UInt64.complement x_291;
+                  let x_293 : u64 := UInt64.land x_2 x_292;
+                  let x_294 : u64 := UInt64.lor x_293 x_291;
+                  let x_295 : usize := 1;
+                  let x_296 : usize := USize.add x_289 x_295;
+                  let x_297 : usize := USize.shiftRight x_296 x_295;
+                  let x_298 : u8 := USize.decLe x_297 x_290;
+                  case x_298 : u8 of
+                  Bool.false →
+                    let x_299 : u64 := 14695981039346656037;
+                    let x_300 : u64 := UInt64.xor x_299 x_294;
+                    let x_301 : u64 := 11400714819323198485;
+                    let x_302 : u64 := UInt64.mul x_300 x_301;
+                    let x_303 : u64 := 29;
+                    let x_304 : u64 := UInt64.shiftRight x_302 x_303;
+                    let x_305 : u64 := UInt64.xor x_302 x_304;
+                    let x_306 : u64 := 32;
+                    let x_307 : u64 := UInt64.shiftRight x_305 x_306;
+                    let x_308 : u64 := UInt64.xor x_305 x_307;
+                    let x_309 : u64 := 13787848793156543929;
+                    let x_310 : u64 := UInt64.mul x_308 x_309;
+                    let x_311 : u64 := UInt64.shiftRight x_310 x_303;
+                    let x_312 : u64 := UInt64.xor x_310 x_311;
+                    let x_313 : usize := UInt64.toUSize x_312;
+                    let x_314 : usize := TF.PLoop.probeU._at_.expand.spec_1._redArg x_294 x_287 x_288 x_289 x_296 x_313;
+                    let x_315 : u8 := USize.decEq x_314 x_296;
+                    case x_315 : u8 of
+                    Bool.false →
+                      inc x_288;
+                      inc x_287;
+                      block_32 (x_316 : tobj) (x_317 : u8) :=
+                        let x_318 : u8 := USize.decLe x_314 x_289;
+                        case x_318 : u8 of
+                        Bool.false →
+                          del x_316;
+                          dec x_288;
+                          dec x_287;
+                          dec x_4;
+                          jmp block_15
+                        Bool.true →
+                          let x_319 : usize := 3;
+                          let x_320 : usize := USize.shiftLeft x_314 x_319;
+                          let x_321 : obj := ByteArray.usetUInt64LE x_287 x_320 x_294 ◾;
+                          let x_322 : u8 := 1;
+                          let x_323 : obj := ByteArray.uset x_288 x_314 x_322 ◾;
+                          let x_324 : usize := USize.add x_290 x_295;
+                          block_33 (x_325 : obj) :=
+                            uset x_325[3] := x_324;
+                            jmp block_12 x_294 x_325;
+                          case x_317 : u8 of
+                          Bool.false →
+                            set x_316[1] := x_323;
+                            set x_316[0] := x_321;
+                            jmp block_33 x_316
+                          Bool.true →
+                            let x_326 : obj := ctor_0.2.0[TF.PLoop.Tbl.mk] x_321 x_323;
+                            uset x_326[2] := x_289;
+                            jmp block_33 x_326;
+                      let x_327 : u8 := isShared x_286;
+                      case x_327 : u8 of
+                      Bool.false →
+                        let x_328 : tobj := proj[1] x_286;
+                        dec x_328;
+                        let x_329 : tobj := proj[0] x_286;
+                        dec x_329;
+                        jmp block_32 x_286 x_327
+                      Bool.true →
+                        dec x_286;
+                        jmp block_32 ◾ x_327
+                    Bool.true →
+                      jmp block_5 x_286
+                  Bool.true →
+                    let x_330 : tobj := TF.PLoop.Tbl.grow._at_.expand.spec_2 x_286;
+                    case x_330 : tobj of
+                    Option.none →
+                      dec x_4;
+                      jmp block_15
+                    Option.some →
+                      let x_331 : tobj := proj[0] x_330;
+                      inc x_331;
+                      dec x_330;
+                      let x_332 : obj := proj[0] x_331;
+                      let x_333 : obj := proj[1] x_331;
+                      let x_334 : usize := uproj[2] x_331;
+                      let x_335 : usize := uproj[3] x_331;
+                      let x_336 : usize := USize.add x_334 x_295;
+                      let x_337 : u64 := 14695981039346656037;
+                      let x_338 : u64 := UInt64.xor x_337 x_294;
+                      let x_339 : u64 := 11400714819323198485;
+                      let x_340 : u64 := UInt64.mul x_338 x_339;
+                      let x_341 : u64 := 29;
+                      let x_342 : u64 := UInt64.shiftRight x_340 x_341;
+                      let x_343 : u64 := UInt64.xor x_340 x_342;
+                      let x_344 : u64 := 32;
+                      let x_345 : u64 := UInt64.shiftRight x_343 x_344;
+                      let x_346 : u64 := UInt64.xor x_343 x_345;
+                      let x_347 : u64 := 13787848793156543929;
+                      let x_348 : u64 := UInt64.mul x_346 x_347;
+                      let x_349 : u64 := UInt64.shiftRight x_348 x_341;
+                      let x_350 : u64 := UInt64.xor x_348 x_349;
+                      let x_351 : usize := UInt64.toUSize x_350;
+                      let x_352 : usize := TF.PLoop.probeU._at_.expand.spec_1._redArg x_294 x_332 x_333 x_334 x_336 x_351;
+                      let x_353 : u8 := USize.decEq x_352 x_336;
+                      case x_353 : u8 of
+                      Bool.false →
+                        inc x_333;
+                        inc x_332;
+                        block_34 (x_354 : tobj) (x_355 : u8) :=
+                          let x_356 : u8 := USize.decLe x_352 x_334;
+                          case x_356 : u8 of
+                          Bool.false →
+                            del x_354;
+                            dec x_333;
+                            dec x_332;
+                            dec x_4;
+                            jmp block_15
+                          Bool.true →
+                            let x_357 : usize := 3;
+                            let x_358 : usize := USize.shiftLeft x_352 x_357;
+                            let x_359 : obj := ByteArray.usetUInt64LE x_332 x_358 x_294 ◾;
+                            let x_360 : u8 := 1;
+                            let x_361 : obj := ByteArray.uset x_333 x_352 x_360 ◾;
+                            let x_362 : usize := USize.add x_335 x_295;
+                            block_35 (x_363 : obj) :=
+                              uset x_363[3] := x_362;
+                              jmp block_12 x_294 x_363;
+                            case x_355 : u8 of
+                            Bool.false →
+                              set x_354[1] := x_361;
+                              set x_354[0] := x_359;
+                              jmp block_35 x_354
+                            Bool.true →
+                              let x_364 : obj := ctor_0.2.0[TF.PLoop.Tbl.mk] x_359 x_361;
+                              uset x_364[2] := x_334;
+                              jmp block_35 x_364;
+                        let x_365 : u8 := isShared x_331;
+                        case x_365 : u8 of
+                        Bool.false →
+                          let x_366 : tobj := proj[1] x_331;
+                          dec x_366;
+                          let x_367 : tobj := proj[0] x_331;
+                          dec x_367;
+                          jmp block_34 x_331 x_365
+                        Bool.true →
+                          dec x_331;
+                          jmp block_34 ◾ x_365
+                      Bool.true →
+                        jmp block_5 x_331;
+              let x_368 : u8 := conflict x_1 x_2 x_3 x_194 x_81;
+              case x_368 : u8 of
+              Bool.false →
+                jmp block_27
+              Bool.true →
+                let x_369 : u64 := UInt64.mul x_76 x_1;
+                let x_370 : u64 := UInt64.sub x_194 x_83;
+                let x_371 : u64 := UInt64.mul x_79 x_370;
+                let x_372 : u64 := UInt64.add x_369 x_371;
+                let x_373 : u64 := UInt64.shiftRight x_2 x_372;
+                let x_374 : u64 := UInt64.land x_373 x_193;
+                let x_375 : u8 := UInt64.decEq x_374 x_3;
+                case x_375 : u8 of
+                Bool.false →
+                  jmp block_27
+                Bool.true →
+                  jmp block_1 x_4
+          Bool.true →
+            let x_376 : u64 := 2;
+            let x_377 : u64 := UInt64.add x_77 x_376;
+            let x_378 : u64 := UInt64.shiftRight x_2 x_377;
+            let x_379 : u64 := 7;
+            let x_380 : u64 := UInt64.land x_378 x_379;
+            let x_381 : u64 := UInt64.sub x_380 x_83;
+            let x_382 : u64 := UInt64.mul x_79 x_381;
+            let x_383 : obj := proj[0] x_4;
+            let x_384 : obj := proj[1] x_4;
+            let x_385 : tobj := proj[2] x_4;
+            let x_386 : tobj := proj[3] x_4;
+            block_36 (x_387 : tobj) (x_388 : u8) :=
+              block_37 (x_389 : obj) :=
+                let x_390 : tagged := 1;
+                let x_391 : tobj := Nat.add x_386 x_390;
+                dec x_386;
+                block_38 (x_392 : obj) :=
+                  jmp block_1 x_392;
+                case x_388 : u8 of
+                Bool.false →
+                  set x_387[3] := x_391;
+                  set x_387[0] := x_389;
+                  jmp block_38 x_387
+                Bool.true →
+                  let x_393 : obj := ctor_0[Search.mk] x_389 x_384 x_385 x_391;
+                  jmp block_38 x_393;
+              let x_394 : obj := proj[0] x_383;
+              let x_395 : obj := proj[1] x_383;
+              let x_396 : usize := uproj[2] x_383;
+              let x_397 : usize := uproj[3] x_383;
+              let x_398 : u64 := UInt64.mul x_76 x_1;
+              let x_399 : u64 := UInt64.add x_398 x_382;
+              let x_400 : u64 := UInt64.shiftLeft x_379 x_399;
+              let x_401 : u64 := UInt64.shiftLeft x_79 x_77;
+              let x_402 : u64 := UInt64.complement x_400;
+              let x_403 : u64 := UInt64.land x_2 x_402;
+              let x_404 : u64 := UInt64.shiftLeft x_3 x_399;
+              let x_405 : u64 := UInt64.lor x_403 x_404;
+              let x_406 : u64 := UInt64.complement x_401;
+              let x_407 : u64 := UInt64.land x_405 x_406;
+              let x_408 : u64 := UInt64.shiftLeft x_376 x_77;
+              let x_409 : u64 := UInt64.lor x_407 x_408;
+              block_39 (x_410 : obj) :=
+                let x_411 : tobj := box x_409;
+                let x_412 : obj := Array.push ◾ x_384 x_411;
+                let x_413 : tagged := 1;
+                let x_414 : tobj := Nat.add x_385 x_413;
+                dec x_385;
+                let x_415 : tobj := Nat.add x_386 x_413;
+                dec x_386;
+                let x_416 : obj := ctor_0[Search.mk] x_410 x_412 x_414 x_415;
+                jmp block_1 x_416;
+              let x_417 : usize := 1;
+              let x_418 : usize := USize.add x_396 x_417;
+              let x_419 : usize := USize.shiftRight x_418 x_417;
+              let x_420 : u8 := USize.decLe x_419 x_397;
+              case x_420 : u8 of
+              Bool.false →
+                let x_421 : u64 := 14695981039346656037;
+                let x_422 : u64 := UInt64.xor x_421 x_409;
+                let x_423 : u64 := 11400714819323198485;
+                let x_424 : u64 := UInt64.mul x_422 x_423;
+                let x_425 : u64 := 29;
+                let x_426 : u64 := UInt64.shiftRight x_424 x_425;
+                let x_427 : u64 := UInt64.xor x_424 x_426;
+                let x_428 : u64 := 32;
+                let x_429 : u64 := UInt64.shiftRight x_427 x_428;
+                let x_430 : u64 := UInt64.xor x_427 x_429;
+                let x_431 : u64 := 13787848793156543929;
+                let x_432 : u64 := UInt64.mul x_430 x_431;
+                let x_433 : u64 := UInt64.shiftRight x_432 x_425;
+                let x_434 : u64 := UInt64.xor x_432 x_433;
+                let x_435 : usize := UInt64.toUSize x_434;
+                let x_436 : usize := TF.PLoop.probeU._at_.expand.spec_1._redArg x_409 x_394 x_395 x_396 x_418 x_435;
+                let x_437 : u8 := USize.decEq x_436 x_418;
+                case x_437 : u8 of
+                Bool.false →
+                  inc x_395;
+                  inc x_394;
+                  del x_387;
+                  block_40 (x_438 : tobj) (x_439 : u8) :=
+                    let x_440 : u8 := USize.decLe x_436 x_396;
+                    case x_440 : u8 of
+                    Bool.false →
+                      del x_438;
+                      dec x_395;
+                      dec x_394;
+                      dec x_386;
+                      dec x_385;
+                      dec x_384;
+                      jmp block_17
+                    Bool.true →
+                      let x_441 : usize := 3;
+                      let x_442 : usize := USize.shiftLeft x_436 x_441;
+                      let x_443 : obj := ByteArray.usetUInt64LE x_394 x_442 x_409 ◾;
+                      let x_444 : u8 := 1;
+                      let x_445 : obj := ByteArray.uset x_395 x_436 x_444 ◾;
+                      let x_446 : usize := USize.add x_397 x_417;
+                      block_41 (x_447 : obj) :=
+                        uset x_447[3] := x_446;
+                        jmp block_39 x_447;
+                      case x_439 : u8 of
+                      Bool.false →
+                        set x_438[1] := x_445;
+                        set x_438[0] := x_443;
+                        jmp block_41 x_438
+                      Bool.true →
+                        let x_448 : obj := ctor_0.2.0[TF.PLoop.Tbl.mk] x_443 x_445;
+                        uset x_448[2] := x_396;
+                        jmp block_41 x_448;
+                  let x_449 : u8 := isShared x_383;
+                  case x_449 : u8 of
+                  Bool.false →
+                    let x_450 : tobj := proj[1] x_383;
+                    dec x_450;
+                    let x_451 : tobj := proj[0] x_383;
+                    dec x_451;
+                    jmp block_40 x_383 x_449
+                  Bool.true →
+                    dec x_383;
+                    jmp block_40 ◾ x_449
+                Bool.true →
+                  jmp block_37 x_383
+              Bool.true →
+                let x_452 : tobj := TF.PLoop.Tbl.grow._at_.expand.spec_2 x_383;
+                case x_452 : tobj of
+                Option.none →
+                  del x_387;
+                  dec x_386;
+                  dec x_385;
+                  dec x_384;
+                  jmp block_17
+                Option.some →
+                  let x_453 : tobj := proj[0] x_452;
+                  inc x_453;
+                  dec x_452;
+                  let x_454 : obj := proj[0] x_453;
+                  let x_455 : obj := proj[1] x_453;
+                  let x_456 : usize := uproj[2] x_453;
+                  let x_457 : usize := uproj[3] x_453;
+                  let x_458 : usize := USize.add x_456 x_417;
+                  let x_459 : u64 := 14695981039346656037;
+                  let x_460 : u64 := UInt64.xor x_459 x_409;
+                  let x_461 : u64 := 11400714819323198485;
+                  let x_462 : u64 := UInt64.mul x_460 x_461;
+                  let x_463 : u64 := 29;
+                  let x_464 : u64 := UInt64.shiftRight x_462 x_463;
+                  let x_465 : u64 := UInt64.xor x_462 x_464;
+                  let x_466 : u64 := 32;
+                  let x_467 : u64 := UInt64.shiftRight x_465 x_466;
+                  let x_468 : u64 := UInt64.xor x_465 x_467;
+                  let x_469 : u64 := 13787848793156543929;
+                  let x_470 : u64 := UInt64.mul x_468 x_469;
+                  let x_471 : u64 := UInt64.shiftRight x_470 x_463;
+                  let x_472 : u64 := UInt64.xor x_470 x_471;
+                  let x_473 : usize := UInt64.toUSize x_472;
+                  let x_474 : usize := TF.PLoop.probeU._at_.expand.spec_1._redArg x_409 x_454 x_455 x_456 x_458 x_473;
+                  let x_475 : u8 := USize.decEq x_474 x_458;
+                  case x_475 : u8 of
+                  Bool.false →
+                    inc x_455;
+                    inc x_454;
+                    del x_387;
+                    block_42 (x_476 : tobj) (x_477 : u8) :=
+                      let x_478 : u8 := USize.decLe x_474 x_456;
+                      case x_478 : u8 of
+                      Bool.false →
+                        del x_476;
+                        dec x_455;
+                        dec x_454;
+                        dec x_386;
+                        dec x_385;
+                        dec x_384;
+                        jmp block_17
+                      Bool.true →
+                        let x_479 : usize := 3;
+                        let x_480 : usize := USize.shiftLeft x_474 x_479;
+                        let x_481 : obj := ByteArray.usetUInt64LE x_454 x_480 x_409 ◾;
+                        let x_482 : u8 := 1;
+                        let x_483 : obj := ByteArray.uset x_455 x_474 x_482 ◾;
+                        let x_484 : usize := USize.add x_457 x_417;
+                        block_43 (x_485 : obj) :=
+                          uset x_485[3] := x_484;
+                          jmp block_39 x_485;
+                        case x_477 : u8 of
+                        Bool.false →
+                          set x_476[1] := x_483;
+                          set x_476[0] := x_481;
+                          jmp block_43 x_476
+                        Bool.true →
+                          let x_486 : obj := ctor_0.2.0[TF.PLoop.Tbl.mk] x_481 x_483;
+                          uset x_486[2] := x_456;
+                          jmp block_43 x_486;
+                    let x_487 : u8 := isShared x_453;
+                    case x_487 : u8 of
+                    Bool.false →
+                      let x_488 : tobj := proj[1] x_453;
+                      dec x_488;
+                      let x_489 : tobj := proj[0] x_453;
+                      dec x_489;
+                      jmp block_42 x_453 x_487
+                    Bool.true →
+                      dec x_453;
+                      jmp block_42 ◾ x_487
+                  Bool.true →
+                    jmp block_37 x_453;
+            let x_490 : u8 := isShared x_4;
+            case x_490 : u8 of
+            Bool.false →
+              jmp block_36 x_4 x_490
+            Bool.true →
+              inc x_386;
+              inc x_385;
+              inc x_384;
+              inc x_383;
+              dec x_4;
+              jmp block_36 ◾ x_490
+        Bool.true →
+          let x_491 : u64 := 7;
+          let x_492 : u64 := 2;
+          let x_493 : u64 := UInt64.add x_77 x_492;
+          let x_494 : u64 := UInt64.shiftLeft x_491 x_493;
+          let x_495 : obj := proj[0] x_4;
+          let x_496 : obj := proj[1] x_4;
+          let x_497 : tobj := proj[2] x_4;
+          let x_498 : tobj := proj[3] x_4;
+          block_44 (x_499 : tobj) (x_500 : u8) :=
+            block_45 (x_501 : obj) :=
+              let x_502 : tagged := 1;
+              let x_503 : tobj := Nat.add x_498 x_502;
+              dec x_498;
+              block_46 (x_504 : obj) :=
+                jmp block_1 x_504;
+              case x_500 : u8 of
+              Bool.false →
+                set x_499[3] := x_503;
+                set x_499[0] := x_501;
+                jmp block_46 x_499
+              Bool.true →
+                let x_505 : obj := ctor_0[Search.mk] x_501 x_496 x_497 x_503;
+                jmp block_46 x_505;
+            let x_506 : obj := proj[0] x_495;
+            let x_507 : obj := proj[1] x_495;
+            let x_508 : usize := uproj[2] x_495;
+            let x_509 : usize := uproj[3] x_495;
+            let x_510 : u64 := 1;
+            let x_511 : u64 := UInt64.shiftLeft x_510 x_493;
+            let x_512 : u64 := UInt64.shiftLeft x_79 x_77;
+            let x_513 : u64 := UInt64.complement x_494;
+            let x_514 : u64 := UInt64.land x_2 x_513;
+            let x_515 : u64 := UInt64.lor x_514 x_511;
+            let x_516 : u64 := UInt64.complement x_512;
+            let x_517 : u64 := UInt64.land x_515 x_516;
+            let x_518 : u64 := UInt64.shiftLeft x_510 x_77;
+            let x_519 : u64 := UInt64.lor x_517 x_518;
+            block_47 (x_520 : obj) :=
+              let x_521 : tobj := box x_519;
+              let x_522 : obj := Array.push ◾ x_496 x_521;
+              let x_523 : tagged := 1;
+              let x_524 : tobj := Nat.add x_497 x_523;
+              dec x_497;
+              let x_525 : tobj := Nat.add x_498 x_523;
+              dec x_498;
+              let x_526 : obj := ctor_0[Search.mk] x_520 x_522 x_524 x_525;
+              jmp block_1 x_526;
+            let x_527 : usize := 1;
+            let x_528 : usize := USize.add x_508 x_527;
+            let x_529 : usize := USize.shiftRight x_528 x_527;
+            let x_530 : u8 := USize.decLe x_529 x_509;
+            case x_530 : u8 of
+            Bool.false →
+              let x_531 : u64 := 14695981039346656037;
+              let x_532 : u64 := UInt64.xor x_531 x_519;
+              let x_533 : u64 := 11400714819323198485;
+              let x_534 : u64 := UInt64.mul x_532 x_533;
+              let x_535 : u64 := 29;
+              let x_536 : u64 := UInt64.shiftRight x_534 x_535;
+              let x_537 : u64 := UInt64.xor x_534 x_536;
+              let x_538 : u64 := 32;
+              let x_539 : u64 := UInt64.shiftRight x_537 x_538;
+              let x_540 : u64 := UInt64.xor x_537 x_539;
+              let x_541 : u64 := 13787848793156543929;
+              let x_542 : u64 := UInt64.mul x_540 x_541;
+              let x_543 : u64 := UInt64.shiftRight x_542 x_535;
+              let x_544 : u64 := UInt64.xor x_542 x_543;
+              let x_545 : usize := UInt64.toUSize x_544;
+              let x_546 : usize := TF.PLoop.probeU._at_.expand.spec_1._redArg x_519 x_506 x_507 x_508 x_528 x_545;
+              let x_547 : u8 := USize.decEq x_546 x_528;
+              case x_547 : u8 of
+              Bool.false →
+                inc x_507;
+                inc x_506;
+                del x_499;
+                block_48 (x_548 : tobj) (x_549 : u8) :=
+                  let x_550 : u8 := USize.decLe x_546 x_508;
+                  case x_550 : u8 of
+                  Bool.false →
+                    del x_548;
+                    dec x_507;
+                    dec x_506;
+                    dec x_498;
+                    dec x_497;
+                    dec x_496;
+                    jmp block_18
+                  Bool.true →
+                    let x_551 : usize := 3;
+                    let x_552 : usize := USize.shiftLeft x_546 x_551;
+                    let x_553 : obj := ByteArray.usetUInt64LE x_506 x_552 x_519 ◾;
+                    let x_554 : u8 := 1;
+                    let x_555 : obj := ByteArray.uset x_507 x_546 x_554 ◾;
+                    let x_556 : usize := USize.add x_509 x_527;
+                    block_49 (x_557 : obj) :=
+                      uset x_557[3] := x_556;
+                      jmp block_47 x_557;
+                    case x_549 : u8 of
+                    Bool.false →
+                      set x_548[1] := x_555;
+                      set x_548[0] := x_553;
+                      jmp block_49 x_548
+                    Bool.true →
+                      let x_558 : obj := ctor_0.2.0[TF.PLoop.Tbl.mk] x_553 x_555;
+                      uset x_558[2] := x_508;
+                      jmp block_49 x_558;
+                let x_559 : u8 := isShared x_495;
+                case x_559 : u8 of
+                Bool.false →
+                  let x_560 : tobj := proj[1] x_495;
+                  dec x_560;
+                  let x_561 : tobj := proj[0] x_495;
+                  dec x_561;
+                  jmp block_48 x_495 x_559
+                Bool.true →
+                  dec x_495;
+                  jmp block_48 ◾ x_559
+              Bool.true →
+                jmp block_45 x_495
+            Bool.true →
+              let x_562 : tobj := TF.PLoop.Tbl.grow._at_.expand.spec_2 x_495;
+              case x_562 : tobj of
+              Option.none →
+                del x_499;
+                dec x_498;
+                dec x_497;
+                dec x_496;
+                jmp block_18
+              Option.some →
+                let x_563 : tobj := proj[0] x_562;
+                inc x_563;
+                dec x_562;
+                let x_564 : obj := proj[0] x_563;
+                let x_565 : obj := proj[1] x_563;
+                let x_566 : usize := uproj[2] x_563;
+                let x_567 : usize := uproj[3] x_563;
+                let x_568 : usize := USize.add x_566 x_527;
+                let x_569 : u64 := 14695981039346656037;
+                let x_570 : u64 := UInt64.xor x_569 x_519;
+                let x_571 : u64 := 11400714819323198485;
+                let x_572 : u64 := UInt64.mul x_570 x_571;
+                let x_573 : u64 := 29;
+                let x_574 : u64 := UInt64.shiftRight x_572 x_573;
+                let x_575 : u64 := UInt64.xor x_572 x_574;
+                let x_576 : u64 := 32;
+                let x_577 : u64 := UInt64.shiftRight x_575 x_576;
+                let x_578 : u64 := UInt64.xor x_575 x_577;
+                let x_579 : u64 := 13787848793156543929;
+                let x_580 : u64 := UInt64.mul x_578 x_579;
+                let x_581 : u64 := UInt64.shiftRight x_580 x_573;
+                let x_582 : u64 := UInt64.xor x_580 x_581;
+                let x_583 : usize := UInt64.toUSize x_582;
+                let x_584 : usize := TF.PLoop.probeU._at_.expand.spec_1._redArg x_519 x_564 x_565 x_566 x_568 x_583;
+                let x_585 : u8 := USize.decEq x_584 x_568;
+                case x_585 : u8 of
+                Bool.false →
+                  inc x_565;
+                  inc x_564;
+                  del x_499;
+                  block_50 (x_586 : tobj) (x_587 : u8) :=
+                    let x_588 : u8 := USize.decLe x_584 x_566;
+                    case x_588 : u8 of
+                    Bool.false →
+                      del x_586;
+                      dec x_565;
+                      dec x_564;
+                      dec x_498;
+                      dec x_497;
+                      dec x_496;
+                      jmp block_18
+                    Bool.true →
+                      let x_589 : usize := 3;
+                      let x_590 : usize := USize.shiftLeft x_584 x_589;
+                      let x_591 : obj := ByteArray.usetUInt64LE x_564 x_590 x_519 ◾;
+                      let x_592 : u8 := 1;
+                      let x_593 : obj := ByteArray.uset x_565 x_584 x_592 ◾;
+                      let x_594 : usize := USize.add x_567 x_527;
+                      block_51 (x_595 : obj) :=
+                        uset x_595[3] := x_594;
+                        jmp block_47 x_595;
+                      case x_587 : u8 of
+                      Bool.false →
+                        set x_586[1] := x_593;
+                        set x_586[0] := x_591;
+                        jmp block_51 x_586
+                      Bool.true →
+                        let x_596 : obj := ctor_0.2.0[TF.PLoop.Tbl.mk] x_591 x_593;
+                        uset x_596[2] := x_566;
+                        jmp block_51 x_596;
+                  let x_597 : u8 := isShared x_563;
+                  case x_597 : u8 of
+                  Bool.false →
+                    let x_598 : tobj := proj[1] x_563;
+                    dec x_598;
+                    let x_599 : tobj := proj[0] x_563;
+                    dec x_599;
+                    jmp block_50 x_563 x_597
+                  Bool.true →
+                    dec x_563;
+                    jmp block_50 ◾ x_597
+                Bool.true →
+                  jmp block_45 x_563;
+          let x_600 : u8 := isShared x_4;
+          case x_600 : u8 of
+          Bool.false →
+            jmp block_44 x_4 x_600
+          Bool.true →
+            inc x_498;
+            inc x_497;
+            inc x_496;
+            inc x_495;
+            dec x_4;
+            jmp block_44 ◾ x_600
+      Bool.true →
+        ret x_4

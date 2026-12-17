@@ -1,0 +1,357 @@
+[programs]
+filtermc = { kind = "cargo", dir = "rust", target = "filtermc" }
+parallel = { kind = "cargo", dir = "rust", target = "parallel" }
+parallel2 = { kind = "cargo", dir = "rust", target = "parallel2" }
+parallel3 = { kind = "cargo", dir = "rust", target = "parallel3" }
+filtermc2 = { kind = "cargo", dir = "rust", target = "filtermc2" }
+filtermc3 = { kind = "cargo", dir = "rust", target = "filtermc3" }
+filtermc4 = { kind = "cargo", dir = "rust", target = "filtermc4" }
+natural = { kind = "lake", dir = "lean", target = "natural" }
+naturalSized = { kind = "lake", dir = "lean", target = "naturalSized" }
+naturalMT = { kind = "lake", dir = "lean", target = "naturalMT" }
+packedHash = { kind = "lake", dir = "lean", target = "packedHash" }
+packed = { kind = "lake", dir = "lean", target = "packed" }
+packedBytes = { kind = "lake", dir = "lean", target = "packedBytes" }
+packedU64 = { kind = "lake", dir = "lean", target = "packedU64" }
+packedPair = { kind = "lake", dir = "lean", target = "packedPair" }
+packedFloat = { kind = "lake", dir = "lean", target = "packedFloat" }
+packedShared = { kind = "lake", dir = "lean", target = "packedShared" }
+packedGeneric = { kind = "lake", dir = "lean", target = "packedGeneric" }
+packedGenericSpec = { kind = "lake", dir = "lean", target = "packedGenericSpec" }
+packedGenericFold = { kind = "lake", dir = "lean", target = "packedGenericFold" }
+packedGenericForIn = { kind = "lake", dir = "lean", target = "packedGenericForIn" }
+packedGenericIter = { kind = "lake", dir = "lean", target = "packedGenericIter" }
+parallelU64 = { kind = "lake", dir = "lean", target = "parallelU64" }
+parallelOwned = { kind = "lake", dir = "lean", target = "parallelOwned" }
+sharedRead = { kind = "lake", dir = "lean", target = "sharedRead" }
+packedproved = { kind = "lake", dir = "lean/proved", target = "packedproved" }
+packedshared = { kind = "lake", dir = "lean/proved", target = "packedshared" }
+climb = { kind = "lake", dir = "lean/climb", target = "packedproved" }
+parallelClimb = { kind = "lake", dir = "lean/climb", target = "parallelclimb" }
+Natural-O0 = { kind = "ir", dir = "lean", target = "Natural", opt = 0 }
+Natural-O1 = { kind = "ir", dir = "lean", target = "Natural", opt = 1 }
+Natural-O2 = { kind = "ir", dir = "lean", target = "Natural", opt = 2 }
+Natural-O3 = { kind = "ir", dir = "lean", target = "Natural", opt = 3 }
+Packed-O0 = { kind = "ir", dir = "lean", target = "Packed", opt = 0 }
+Packed-O1 = { kind = "ir", dir = "lean", target = "Packed", opt = 1 }
+Packed-O2 = { kind = "ir", dir = "lean", target = "Packed", opt = 2 }
+Packed-O3 = { kind = "ir", dir = "lean", target = "Packed", opt = 3 }
+PackedU64-O0 = { kind = "ir", dir = "lean", target = "PackedU64", opt = 0 }
+PackedU64-O1 = { kind = "ir", dir = "lean", target = "PackedU64", opt = 1 }
+PackedU64-O2 = { kind = "ir", dir = "lean", target = "PackedU64", opt = 2 }
+PackedU64-O3 = { kind = "ir", dir = "lean", target = "PackedU64", opt = 3 }
+membench = { kind = "cc", target = "membench.c" }
+steelman = { kind = "lake", dir = "steelman", target = "peterson" }
+steelman-presize = { kind = "lake", dir = "steelman/variants/presize", target = "peterson" }
+steelman-loops = { kind = "lake", dir = "steelman/variants/loops", target = "peterson" }
+steelman-both = { kind = "lake", dir = "steelman/variants/both", target = "peterson" }
+
+[experiments.ladder]
+title = "The ladder: every rung at N=6"
+memo = "sections 1, 3 and Where it lands"
+rounds = 10
+args = ["6", "22"]
+variants = [
+  { label = "Rust", program = "filtermc" },
+  { label = "Rust ported", program = "filtermc2" },
+  { label = "Rust ported, read-ahead", program = "filtermc3" },
+  { label = "Rust tight", program = "filtermc4" },
+  { label = "Natural", program = "natural" },
+  { label = "NaturalSized", program = "naturalSized" },
+  { label = "PackedHash", program = "packedHash" },
+  { label = "Packed", program = "packed" },
+  { label = "PackedBytes", program = "packedBytes" },
+  { label = "PackedU64", program = "packedU64" },
+  { label = "PackedFloat", program = "packedFloat" },
+  { label = "PackedGeneric", program = "packedGeneric" },
+  { label = "PackedGenericSpec", program = "packedGenericSpec" },
+  { label = "PackedGenericFold", program = "packedGenericFold" },
+  { label = "PackedGenericForIn", program = "packedGenericForIn" },
+  { label = "packedproved", program = "packedproved" },
+]
+
+[experiments.pull]
+title = "The generic checker with successors as a pull iterator (Std.Iterators)"
+memo = "What the compiler does not do"
+rounds = 10
+args = ["6", "22"]
+variants = [
+  { label = "PackedGenericSpec", program = "packedGenericSpec" },
+  { label = "PackedGenericForIn", program = "packedGenericForIn" },
+  { label = "PackedGenericIter", program = "packedGenericIter" },
+]
+
+[experiments.boxing]
+title = "A second field: the state boxed"
+memo = "opening and section 1"
+rounds = 10
+args = ["6", "22"]
+variants = [
+  { label = "PackedU64", program = "packedU64" },
+  { label = "PackedPair", program = "packedPair" },
+]
+
+[experiments.silent_copy]
+title = "Lost uniqueness: the table copied on every insert"
+memo = "section 2"
+rounds = 3
+args = ["5", "22"]
+variants = [
+  { label = "packedproved", program = "packedproved" },
+  { label = "packedshared", program = "packedshared" },
+]
+
+[experiments.mlp]
+title = "Misses in flight (AMD event 0x5F)"
+memo = "section 1"
+rounds = 3
+args = ["6", "22"]
+events = "mlp"
+variants = [
+  { label = "pointer chase", program = "membench", args = ["dep", "cycles,instructions,5f:0:0,5f:0:1"], events = "self", summary = "C loads where each address depends on the last, so one miss is in flight at a time" },
+  { label = "independent loads", program = "membench", args = ["indep", "cycles,instructions,5f:0:0,5f:0:1"], events = "self", summary = "C loads from random addresses known in advance, so many misses overlap" },
+  { label = "Rust", program = "filtermc" },
+  { label = "Natural", program = "natural" },
+  { label = "NaturalSized", program = "naturalSized" },
+  { label = "PackedHash", program = "packedHash" },
+  { label = "Packed", program = "packed" },
+  { label = "PackedU64", program = "packedU64" },
+  { label = "packedproved", program = "packedproved" },
+]
+
+[experiments.env_padding]
+title = "Environment size (Mytkowicz et al. 2009)"
+memo = "threats"
+rounds = 5
+args = ["6", "22"]
+variants = [
+  { label = "PackedU64 pad 0", program = "packedU64", pad = 0, summary = "The 64-bit packed Lean, its environment padded by 0 bytes to shift its stack" },
+  { label = "packedproved pad 0", program = "packedproved", pad = 0, summary = "The proved Lean checker, its environment padded by 0 bytes to shift its stack" },
+  { label = "PackedU64 pad 1024", program = "packedU64", pad = 1024, summary = "The 64-bit packed Lean, its environment padded by 1024 bytes to shift its stack" },
+  { label = "packedproved pad 1024", program = "packedproved", pad = 1024, summary = "The proved Lean checker, its environment padded by 1024 bytes to shift its stack" },
+  { label = "PackedU64 pad 4096", program = "packedU64", pad = 4096, summary = "The 64-bit packed Lean, its environment padded by 4096 bytes to shift its stack" },
+  { label = "packedproved pad 4096", program = "packedproved", pad = 4096, summary = "The proved Lean checker, its environment padded by 4096 bytes to shift its stack" },
+]
+
+[experiments.backend]
+title = "The C optimisation level"
+memo = "section 1 suspects"
+rounds = 3
+args = ["6", "22"]
+variants = [
+  { label = "Natural -O0", program = "Natural-O0" },
+  { label = "Natural -O1", program = "Natural-O1" },
+  { label = "Natural -O2", program = "Natural-O2" },
+  { label = "Natural -O3", program = "Natural-O3" },
+  { label = "Packed -O0", program = "Packed-O0" },
+  { label = "Packed -O1", program = "Packed-O1" },
+  { label = "Packed -O2", program = "Packed-O2" },
+  { label = "Packed -O3", program = "Packed-O3" },
+  { label = "PackedU64 -O0", program = "PackedU64-O0" },
+  { label = "PackedU64 -O1", program = "PackedU64-O1" },
+  { label = "PackedU64 -O2", program = "PackedU64-O2" },
+  { label = "PackedU64 -O3", program = "PackedU64-O3" },
+]
+
+[experiments.parallel]
+title = "Several threads: shared, owned, Rust"
+memo = "section 4"
+rounds = 5
+args = ["6", "22"]
+variants = [
+  { label = "PackedU64", program = "packedU64" },
+  { label = "Rust", program = "filtermc" },
+  { label = "Rust ported, read-ahead", program = "filtermc3" },
+  { label = "climb 2", program = "climb" },
+  { label = "seq k1", program = "parallelU64", args = ["6", "22", "1", "seq"], factors = { parallel = "seq" }, cores = 1, summary = "The 64-bit Lean search run level by level on one thread, without tasks" },
+  { label = "task k1", program = "parallelU64", args = ["6", "22", "1", "task"], factors = { parallel = "task" }, cores = 1, summary = "The 64-bit Lean search passing each level's table between tasks, on one thread" },
+  { label = "owned k1", program = "parallelOwned", args = ["6", "22", "1"], cores = 1, summary = "Lean in parallel on one thread, each owning one shard of the table" },
+  { label = "owned climb k1", program = "parallelClimb", args = ["6", "22", "1"], cores = 1, summary = "The tuned proved Lean in parallel on one thread, each owning one shard" },
+  { label = "Rust k1", program = "parallel", args = ["6", "22", "1"], cores = 1, summary = "Rust in parallel as first written, on one thread" },
+  { label = "Rust ported k1", program = "parallel2", args = ["6", "22", "1"], cores = 1, summary = "Rust in parallel, ported with batch and read-ahead, on one thread" },
+  { label = "Rust tight k1", program = "parallel3", args = ["6", "22", "1"], cores = 1, summary = "Rust in parallel with batch, read-ahead and no bounds checks, on one thread" },
+  { label = "seq k2", program = "parallelU64", args = ["6", "22", "2", "seq"], factors = { parallel = "seq" }, cores = 2, summary = "The 64-bit Lean search run level by level on two threads, without tasks" },
+  { label = "task k2", program = "parallelU64", args = ["6", "22", "2", "task"], factors = { parallel = "task" }, cores = 2, summary = "The 64-bit Lean search passing each level's table between tasks, on two threads" },
+  { label = "owned k2", program = "parallelOwned", args = ["6", "22", "2"], cores = 2, summary = "Lean in parallel on two threads, each owning one shard of the table" },
+  { label = "owned climb k2", program = "parallelClimb", args = ["6", "22", "2"], cores = 2, summary = "The tuned proved Lean in parallel on two threads, each owning one shard" },
+  { label = "Rust k2", program = "parallel", args = ["6", "22", "2"], cores = 2, summary = "Rust in parallel as first written, on two threads" },
+  { label = "Rust ported k2", program = "parallel2", args = ["6", "22", "2"], cores = 2, summary = "Rust in parallel, ported with batch and read-ahead, on two threads" },
+  { label = "Rust tight k2", program = "parallel3", args = ["6", "22", "2"], cores = 2, summary = "Rust in parallel with batch, read-ahead and no bounds checks, on two threads" },
+  { label = "seq k4", program = "parallelU64", args = ["6", "22", "4", "seq"], factors = { parallel = "seq" }, cores = 4, summary = "The 64-bit Lean search run level by level on four threads, without tasks" },
+  { label = "task k4", program = "parallelU64", args = ["6", "22", "4", "task"], factors = { parallel = "task" }, cores = 4, summary = "The 64-bit Lean search passing each level's table between tasks, on four threads" },
+  { label = "owned k4", program = "parallelOwned", args = ["6", "22", "4"], cores = 4, summary = "Lean in parallel on four threads, each owning one shard of the table" },
+  { label = "owned climb k4", program = "parallelClimb", args = ["6", "22", "4"], cores = 4, summary = "The tuned proved Lean in parallel on four threads, each owning one shard" },
+  { label = "Rust k4", program = "parallel", args = ["6", "22", "4"], cores = 4, summary = "Rust in parallel as first written, on four threads" },
+  { label = "Rust ported k4", program = "parallel2", args = ["6", "22", "4"], cores = 4, summary = "Rust in parallel, ported with batch and read-ahead, on four threads" },
+  { label = "Rust tight k4", program = "parallel3", args = ["6", "22", "4"], cores = 4, summary = "Rust in parallel with batch, read-ahead and no bounds checks, on four threads" },
+]
+
+[experiments.atomics]
+title = "Atomic counts alone, one thread"
+memo = "section 4"
+rounds = 5
+args = ["6", "22"]
+variants = [
+  { label = "Natural", program = "natural" },
+  { label = "NaturalMT", program = "naturalMT" },
+]
+
+[experiments.shared_read]
+title = "Reading a shared object writes its count"
+memo = "section 4"
+rounds = 10
+args = []
+per = "iter"
+variants = [
+  { label = "owned k1", program = "sharedRead", args = ["1", "owned", "5000000"], factors = { param = "owned" }, cores = 1, summary = "One thread reading one shared table through an owned parameter, so each call updates its reference count" },
+  { label = "persistent k1", program = "sharedRead", args = ["1", "persistent", "5000000"], factors = { param = "persistent" }, cores = 1, summary = "One thread reading one table marked persistent, which Lean never reference-counts" },
+  { label = "borrowed k1", program = "sharedRead", args = ["1", "borrowed", "5000000"], factors = { param = "borrowed" }, cores = 1, summary = "One thread reading one shared table through a borrowed parameter (@&), with no reference-count update" },
+  { label = "owned k2", program = "sharedRead", args = ["2", "owned", "5000000"], factors = { param = "owned" }, cores = 2, summary = "Two threads reading one shared table through an owned parameter, so each call updates its reference count" },
+  { label = "persistent k2", program = "sharedRead", args = ["2", "persistent", "5000000"], factors = { param = "persistent" }, cores = 2, summary = "Two threads reading one table marked persistent, which Lean never reference-counts" },
+  { label = "borrowed k2", program = "sharedRead", args = ["2", "borrowed", "5000000"], factors = { param = "borrowed" }, cores = 2, summary = "Two threads reading one shared table through a borrowed parameter (@&), with no reference-count update" },
+  { label = "owned k4", program = "sharedRead", args = ["4", "owned", "5000000"], factors = { param = "owned" }, cores = 4, summary = "Four threads reading one shared table through an owned parameter, so each call updates its reference count" },
+  { label = "persistent k4", program = "sharedRead", args = ["4", "persistent", "5000000"], factors = { param = "persistent" }, cores = 4, summary = "Four threads reading one table marked persistent, which Lean never reference-counts" },
+  { label = "borrowed k4", program = "sharedRead", args = ["4", "borrowed", "5000000"], factors = { param = "borrowed" }, cores = 4, summary = "Four threads reading one shared table through a borrowed parameter (@&), with no reference-count update" },
+]
+
+[experiments.steelman]
+title = "The steelman checker and its loop rewrite"
+memo = "section 3"
+rounds = 5
+args = ["6"]
+variants = [
+  { label = "steelman", program = "steelman" },
+  { label = "presize", program = "steelman-presize" },
+  { label = "loops", program = "steelman-loops" },
+  { label = "both", program = "steelman-both" },
+  { label = "PackedU64", program = "packedU64", args = ["6", "22"] },
+]
+
+[experiments.climb]
+title = "The climb's best proved checker against Rust as written and Rust ported"
+memo = "Where it lands"
+rounds = 10
+args = ["6", "22"]
+variants = [
+  { label = "Rust", program = "filtermc" },
+  { label = "Rust ported", program = "filtermc2" },
+  { label = "Rust ported, read-ahead", program = "filtermc3" },
+  { label = "Rust tight", program = "filtermc4" },
+  { label = "PackedU64", program = "packedU64" },
+  { label = "climb 1", program = "packedproved" },
+  { label = "climb 2", program = "climb" },
+]
+
+[experiments.climb_n4]
+title = "Counts at N=4: the climb's checker against Rust"
+memo = "Where it lands"
+rounds = 1
+args = ["4", "22"]
+variants = [
+  { label = "Rust", program = "filtermc" },
+  { label = "climb 2", program = "climb" },
+]
+
+[experiments.climb_n5]
+title = "Counts at N=5: the climb's checker against Rust"
+memo = "Where it lands"
+rounds = 1
+args = ["5", "22"]
+variants = [
+  { label = "Rust", program = "filtermc" },
+  { label = "climb 2", program = "climb" },
+]
+
+[experiments.headline]
+title = "The headline on a second architecture: the tuned proved checker against Rust, timing only"
+memo = "Where it lands"
+rounds = 15
+args = ["6", "22"]
+events = "none"
+variants = [
+  { label = "Rust", program = "filtermc" },
+  { label = "Rust ported", program = "filtermc2" },
+  { label = "Rust ported, read-ahead", program = "filtermc3" },
+  { label = "Rust tight", program = "filtermc4" },
+  { label = "climb 2", program = "climb" },
+]
+
+[summaries]
+filtermc = "Rust as first written: each state packed into one 64-bit word, a flat open-addressing table of words, successors checked one at a time"
+filtermc2 = "Rust ported to the Lean climb's design: one-word states, a flat table, successors collected in a batch of 2,048 then inserted, indexing bounds-checked"
+filtermc3 = "Rust ported with the climb's read-ahead: batches of 256, and a pass that touches each new state's table slot before inserting"
+filtermc4 = "Rust ported with read-ahead and no bounds checks: every table index masked by the table's length, so the compiler drops the checks"
+parallel = "Rust in parallel as first written: the table split into shards, one thread per shard, states routed between threads each level"
+parallel2 = "Rust in parallel, ported: the sharded threads with the batch and read-ahead, indexing bounds-checked"
+parallel3 = "Rust in parallel, tight: the sharded threads with the batch, read-ahead and no bounds checks"
+natural = "Lean as a newcomer writes it: each state a record of three arrays of numbers, kept in the standard library's hash set, grown as it fills"
+naturalSized = "The newcomer's Lean with the hash set sized ahead for every state, so it never grows"
+naturalMT = "The newcomer's Lean with its data marked as shared between threads, so every reference count is updated atomically"
+packedHash = "Lean with each state packed into one 64-bit word, still in the standard hash set"
+packed = "Packed Lean with the hash set replaced by a flat open-addressing array of words"
+packedBytes = "Packed Lean with the table as a byte array, each word read and written one byte at a time"
+packedU64 = "Packed Lean reading and writing the byte array 64 bits at a time, with the bounds proved instead of checked"
+packedPair = "The 64-bit Lean with the state carried as a two-field structure (the word and its search depth), which Lean puts on the heap"
+packedFloat = "Packed Lean with the table as an array of 64-bit floats holding the words' bits, bounds checked"
+packedShared = "Packed Lean that keeps a second reference to its table, so each update copies the whole table"
+packedGeneric = "Packed Lean with the search written once for any model, taking the successor function as an argument that returns an array"
+packedGenericSpec = "The generic search, specialised by the compiler to this model"
+packedGenericFold = "The specialised generic search, with successors passed one at a time to a fold instead of returned in an array"
+packedGenericForIn = "The specialised generic search, with successors yielded to a for-in loop instead of returned in an array"
+packedGenericIter = "The specialised generic search, with successors produced by a pull iterator"
+parallelU64 = "The 64-bit Lean search restructured to run its levels as tasks"
+parallelOwned = "Lean in parallel: each thread owns one shard of the table, states routed between threads each level"
+parallelClimb = "The proved Lean checker in parallel: one shard of the table per thread, with the climb's batch and read-ahead"
+sharedRead = "A loop of reads from one table, in Lean"
+packedproved = "Lean with the table's correctness proved in Lean: the 64-bit packed search on a verified hash table"
+packedshared = "The proved Lean checker keeping a second reference to its table, so each update copies the whole table"
+climb = "The proved Lean checker after tuning: batches of 256 successors and a read-ahead pass before inserting, still proved"
+membench = "A C microbenchmark of memory loads"
+steelman = "A Lean checker written independently by another AI model from the specification alone"
+"steelman-presize" = "The independent Lean checker with its table sized ahead"
+"steelman-loops" = "The independent Lean checker with its inner loops rewritten to carry less mutable state"
+"steelman-both" = "The independent Lean checker sized ahead and with its loops rewritten"
+"Natural-O0" = "The newcomer's Lean, its generated C compiled at -O0"
+"Natural-O1" = "The newcomer's Lean, its generated C compiled at -O1"
+"Natural-O2" = "The newcomer's Lean, its generated C compiled at -O2"
+"Natural-O3" = "The newcomer's Lean, its generated C compiled at -O3"
+"Packed-O0" = "The packed Lean with a flat array table, its generated C compiled at -O0"
+"Packed-O1" = "The packed Lean with a flat array table, its generated C compiled at -O1"
+"Packed-O2" = "The packed Lean with a flat array table, its generated C compiled at -O2"
+"Packed-O3" = "The packed Lean with a flat array table, its generated C compiled at -O3"
+"PackedU64-O0" = "The 64-bit packed Lean, its generated C compiled at -O0"
+"PackedU64-O1" = "The 64-bit packed Lean, its generated C compiled at -O1"
+"PackedU64-O2" = "The 64-bit packed Lean, its generated C compiled at -O2"
+"PackedU64-O3" = "The 64-bit packed Lean, its generated C compiled at -O3"
+
+[factors]
+natural = { lang = "lean", state = "record", table = "hashset", sized = "grow", refcount = "local", generic = "no", successors = "array", bounds = "checked", proof = "none", sharing = "unique", batch = "none", readahead = "no", parallel = "seq" }
+naturalSized = { base = "natural", sized = "presized" }
+naturalMT = { base = "natural", refcount = "atomic" }
+packedHash = { base = "naturalSized", state = "word" }
+packed = { base = "packedHash", table = "array" }
+packedBytes = { base = "packed", table = "bytes" }
+packedU64 = { base = "packedBytes", table = "u64", bounds = "none" }
+packedPair = { base = "packedU64", state = "pair" }
+packedFloat = { base = "packedU64", table = "float", bounds = "checked" }
+packedGeneric = { base = "packed", generic = "yes" }
+packedGenericSpec = { base = "packedGeneric", generic = "specialized" }
+packedGenericFold = { base = "packedGenericSpec", successors = "fold" }
+packedGenericForIn = { base = "packedGenericSpec", successors = "forin" }
+packedproved = { base = "packedU64", proof = "table" }
+packedshared = { base = "packedproved", sharing = "shared" }
+climb = { base = "packedproved", batch = "256", readahead = "yes" }
+parallelU64 = { base = "packedU64", harness = "parallel" }
+parallelOwned = { base = "parallelU64", parallel = "owned" }
+parallelClimb = { base = "climb", harness = "parallel", parallel = "owned" }
+sharedRead = { lang = "lean", table = "u64", bounds = "none" }
+Natural-O2 = { base = "natural" }
+Natural-O3 = { base = "natural" }
+PackedU64-O2 = { base = "packedU64" }
+PackedU64-O3 = { base = "packedU64" }
+filtermc2 = { lang = "rust", state = "word", table = "u64", sized = "presized", bounds = "checked", batch = "2048", readahead = "no", parallel = "seq" }
+filtermc3 = { base = "filtermc2", batch = "256", readahead = "yes" }
+filtermc4 = { base = "filtermc3", bounds = "none" }
+parallel3 = { base = "filtermc4", harness = "parallel", parallel = "owned" }
+steelman = { lang = "lean", model = "peterson", sized = "grow", loops = "generic" }
+steelman-loops = { base = "steelman", loops = "rewritten" }

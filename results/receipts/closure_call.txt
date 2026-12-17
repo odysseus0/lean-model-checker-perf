@@ -1,0 +1,87 @@
+receipt: closure_call
+claim: The generic loop calls the step through a closure
+toolchain: Lean (version 4.38.0-nightly-2026-12-15, x86_64-unknown-linux-gnu, commit b39a7016bb6c2435f10d81686009ca94f11d9e0e, Release)
+source: lean/PackedGeneric.lean sha256 c48cb66ea50474dee0396a96c6083b6d42099761c824ac4751ec9428c00765d2
+command: lake build +PackedGeneric:c (in lean; Lake release build)
+selected: lp_bench_level
+LEAN_EXPORT lean_object* lp_bench_level(lean_object* v_step_480_, lean_object* v_bad_481_, uint64_t v_mask_482_, lean_object* v_frontier_483_, lean_object* v_j_484_, lean_object* v_a_485_, lean_object* v_viol_486_){
+_start:
+{
+lean_object* v___y_488_; lean_object* v___y_489_; lean_object* v___x_493_; uint8_t v___x_494_; 
+v___x_493_ = lean_array_get_size(v_frontier_483_);
+v___x_494_ = lean_nat_dec_lt(v_j_484_, v___x_493_);
+if (v___x_494_ == 0)
+{
+lean_object* v___x_495_; 
+lean_dec(v_j_484_);
+lean_dec_ref(v_bad_481_);
+lean_dec_ref(v_step_480_);
+v___x_495_ = lean_alloc_ctor(0, 2, 0);
+lean_ctor_set(v___x_495_, 0, v_a_485_);
+lean_ctor_set(v___x_495_, 1, v_viol_486_);
+return v___x_495_;
+}
+else
+{
+lean_object* v_s_496_; lean_object* v___y_498_; lean_object* v___x_506_; uint8_t v___x_507_; 
+v_s_496_ = lean_array_fget_borrowed(v_frontier_483_, v_j_484_);
+lean_inc_ref(v_bad_481_);
+lean_inc(v_s_496_);
+v___x_506_ = lean_apply_1(v_bad_481_, v_s_496_);
+v___x_507_ = lean_unbox(v___x_506_);
+if (v___x_507_ == 0)
+{
+v___y_498_ = v_viol_486_;
+goto v___jp_497_;
+}
+else
+{
+lean_object* v___x_508_; lean_object* v___x_509_; 
+v___x_508_ = lean_unsigned_to_nat(1u);
+v___x_509_ = lean_nat_add(v_viol_486_, v___x_508_);
+lean_dec(v_viol_486_);
+v___y_498_ = v___x_509_;
+goto v___jp_497_;
+}
+v___jp_497_:
+{
+lean_object* v___x_499_; lean_object* v___x_500_; lean_object* v___x_501_; uint8_t v___x_502_; 
+lean_inc_ref(v_step_480_);
+lean_inc(v_s_496_);
+v___x_499_ = lean_apply_1(v_step_480_, v_s_496_);
+v___x_500_ = lean_unsigned_to_nat(0u);
+v___x_501_ = lean_array_get_size(v___x_499_);
+v___x_502_ = lean_nat_dec_lt(v___x_500_, v___x_501_);
+if (v___x_502_ == 0)
+{
+lean_dec_ref(v___x_499_);
+v___y_488_ = v___y_498_;
+v___y_489_ = v_a_485_;
+goto v___jp_487_;
+}
+else
+{
+size_t v___x_503_; size_t v___x_504_; lean_object* v___x_505_; 
+v___x_503_ = ((size_t)0ULL);
+v___x_504_ = lean_usize_of_nat(v___x_501_);
+v___x_505_ = lp_bench___private_Init_Data_Array_Basic_0__Array_foldlMUnsafe_fold___at___00level_spec__0(v_mask_482_, v___x_499_, v___x_503_, v___x_504_, v_a_485_);
+lean_dec_ref(v___x_499_);
+v___y_488_ = v___y_498_;
+v___y_489_ = v___x_505_;
+goto v___jp_487_;
+}
+}
+}
+v___jp_487_:
+{
+lean_object* v___x_490_; lean_object* v___x_491_; 
+v___x_490_ = lean_unsigned_to_nat(1u);
+v___x_491_ = lean_nat_add(v_j_484_, v___x_490_);
+lean_dec(v_j_484_);
+v_j_484_ = v___x_491_;
+v_a_485_ = v___y_489_;
+v_viol_486_ = v___y_488_;
+goto _start;
+}
+}
+}

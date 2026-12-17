@@ -1,0 +1,350 @@
+[receipts.one_field_raw]
+claim = "St.setPc compiles to a function of three uint64_t to a uint64_t, with no object"
+memo = "section 1, the mechanism"
+kind = "c"
+module = "Layout"
+select = ["lp_bench_St_setPc"]
+check = '''
+CHECK-LABEL: uint64_t lp_bench_St_setPc(uint64_t {{[^,]+}}, uint64_t {{[^,]+}}, uint64_t {{[^)]+}}){
+CHECK-NOT: lean_object
+CHECK: return
+CHECK-NEXT: }
+'''
+
+[receipts.two_fields_boxed]
+claim = "A structure with two UInt64 fields is a heap object: setPc takes and returns a lean_object*, reads its fields from the heap, and allocates a new one unless the old is unshared"
+memo = "section 1, the mechanism"
+kind = "c"
+module = "Layout"
+select = ["lp_bench_St2_setPc"]
+check = '''
+CHECK-LABEL: lean_object* lp_bench_St2_setPc(lean_object*
+CHECK: lean_ctor_get_uint64
+CHECK: lean_is_exclusive
+CHECK: lean_alloc_ctor(0, 0, 16)
+'''
+
+[receipts.bounds_check_nat]
+claim = "A bounds check written as if h : o.toNat + 8 ≤ b.size calls the runtime's arbitrary-precision arithmetic three times"
+memo = "section 1, where you see it"
+kind = "c"
+module = "Layout"
+select = ["lp_bench_readChecked"]
+check = '''
+CHECK-LABEL: lp_bench_readChecked(
+CHECK: lean_usize_to_nat(
+CHECK-NEXT: lean_unsigned_to_nat(8u)
+CHECK-NEXT: lean_nat_add(
+CHECK: lean_nat_dec_le(
+CHECK: if (
+'''
+
+[receipts.bounds_proof_no_branch]
+claim = "The read that takes the bound as a proof emits no branch and no arithmetic on Nat"
+memo = "section 1, where you see it"
+kind = "c"
+module = "Layout"
+select = ["lp_bench_rd"]
+check = '''
+CHECK-LABEL: uint64_t lp_bench_rd(
+CHECK-NOT: if (
+CHECK-NOT: lean_nat_
+CHECK: lean_byte_array_uget_uint64_le(
+CHECK-NOT: if (
+CHECK: return
+'''
+
+[receipts.stray_reference_ir]
+claim = "With the record still live, its decrement comes after the insert, so the table is shared during it"
+memo = "section 2, where you see it"
+kind = "ir"
+dir = "lean/proved"
+module = "PackedProvedShared"
+select = ["expand\\._redArg"]
+check = '''
+CHECK-LABEL: def expand._redArg
+CHECK: ByteArray.usetUInt64LE
+'''
+
+[receipts.destructured_ir]
+claim = "Destructured first, the record is released before the insert"
+memo = "section 2, the idiomatic fix"
+kind = "ir"
+dir = "lean/proved"
+module = "PackedProved"
+select = ["expand\\._redArg"]
+check = '''
+CHECK-LABEL: def expand._redArg
+CHECK: ByteArray.usetUInt64LE
+'''
+
+[receipts.closure_call]
+claim = "The generic loop calls the step through a closure"
+memo = "section 3, two costs"
+kind = "c"
+module = "PackedGeneric"
+select = ["lp_bench_level"]
+check = '''
+CHECK-LABEL: lp_bench_level(lean_object* v_step
+CHECK: lean_apply_1(v_bad
+CHECK: lean_apply_1(v_step
+'''
+
+[receipts.specialisation_trace]
+claim = "The specialisation trace shows a copy of the loop made for this model"
+memo = "section 3, two costs"
+kind = "trace"
+module = "PackedGenericSpec"
+option = "trace.Compiler.specialize.step"
+select = ["\\] new: (bfs|level)\\._at_"]
+check = '''
+CHECK: new: bfs._at_.main.spec_{{[0-9]+}}: def bfs._at_.main.spec_{{[0-9]+}} mask frontier a viol
+CHECK: new: level._at_.bfs._at_.main.spec_{{[0-9]+}}.spec_{{[0-9]+}}: def level._at_
+'''
+
+[receipts.specialised_direct_call]
+claim = "The specialised copy calls the successor function directly"
+memo = "section 3, two costs"
+kind = "c"
+module = "PackedGenericSpec"
+select = ["lp_bench_level___at___\\w*spec__\\d+", "lp_bench_successors", "lp_bench___private_Init_Data_Range_Basic_0__Std_Legacy_Range_forIn_x27_loop___at___00successors_spec__0___redArg"]
+check = '''
+CHECK-LABEL: lp_bench___private_Init_Data_Range_Basic_0__Std_Legacy_Range_forIn_x27_loop___at___00successors_spec__0___redArg(uint64_t
+CHECK: lean_box_uint64(
+CHECK: lean_array_push(
+CHECK-LABEL: lp_bench_successors(uint64_t
+CHECK: lp_bench___private_Init_Data_Range_Basic_0__Std_Legacy_Range_forIn_x27_loop___at___00successors_spec__0___redArg(
+CHECK-LABEL: lp_bench_level___at___
+CHECK-NOT: lean_apply
+CHECK: lp_bench_successors(
+CHECK-NOT: lean_apply
+CHECK: goto _start;
+'''
+
+[receipts.forin_no_allocation]
+claim = "In the ForIn version's specialised loop no closure is called and no collection of successors is built: each successor goes as a uint64_t to the table's probe"
+memo = "section 3, the idiomatic fix"
+kind = "c"
+module = "PackedGenericForIn"
+select = ["lp_bench_FLSuccs_loop___at___\\w*spec__\\d+", "lp_bench_level___at___\\w*spec__\\d+"]
+check = '''
+CHECK-LABEL: lp_bench_FLSuccs_loop___at___{{.*}}(uint64_t
+CHECK-NOT: lean_apply
+CHECK-NOT: lean_mk_empty_array
+CHECK-NOT: lp_bench_successors
+CHECK: lp_bench_probe(v_table_{{[0-9]+}}_, v_mask_{{[0-9]+}}_, v___x_{{[0-9]+}}_
+'''
+
+[receipts.pull_state_boxed]
+claim = "The pull iterator's state is a heap object allocated once a state, and a skip frees it and allocates another"
+memo = "section 3, Std.Iterators"
+kind = "c"
+module = "PackedGenericIter"
+select = ["lp_bench_WellFounded_opaqueFix\\w*___redArg", "lp_bench_level___at___\\w*spec__\\d+"]
+check = '''
+CHECK-LABEL: lp_bench_WellFounded_opaqueFix_u2083___at___{{.*}}___redArg(uint64_t
+CHECK-NOT: lean_apply
+CHECK: lean_del_object(
+CHECK: lean_alloc_ctor(0, 2, 8);
+CHECK: goto _start;
+CHECK-LABEL: lp_bench_level___at___
+CHECK: lean_alloc_ctor(0, 2, 8);
+CHECK: lp_bench_WellFounded_opaqueFix_u2083___at___{{.*}}___redArg(
+'''
+
+[receipts.tuple_loop_boxes]
+claim = "The steelman's for loops with let mut counters box the counters into a new tuple on every iteration"
+memo = "section 3, the loop's own state"
+kind = "c"
+dir = "steelman"
+module = "Peterson.Packed"
+select = ["\\w*checkBFS_spec__\\d+___redArg"]
+check = '''
+CHECK-LABEL: forIn_x27_loop___at___00Peterson_PackedLayout_checkBFS_spec__0___redArg(uint64_t
+CHECK: lean_box_uint64(
+CHECK: lean_alloc_ctor(0, 2, 0);
+CHECK: goto _start;
+'''
+
+[receipts.recursive_loop_raw]
+claim = "Rewritten as tail-recursive functions, the counters stay uint64_t across iterations; they are boxed only once, on return"
+memo = "section 3, the loop's own state"
+kind = "c"
+dir = "steelman/variants/loops"
+module = "Peterson.Packed"
+select = ["lp_peterson_Peterson_PackedLayout_(maxLevelLoop|stepLoop)"]
+check = '''
+CHECK-LABEL: lp_peterson_Peterson_PackedLayout_maxLevelLoop(uint64_t
+CHECK-NOT: lean_box_uint64
+CHECK: goto _start;
+CHECK-LABEL: lp_peterson_Peterson_PackedLayout_stepLoop(lean_object*
+CHECK-NOT: lean_box_uint64
+CHECK: goto _start;
+'''
+
+[receipts.owned_counts]
+claim = "The owned loop increments and decrements the table's count; the borrowed one never touches it"
+memo = "section 5, a read can write"
+kind = "ir"
+module = "SharedRead"
+select = ["loopOwned", "stepOwned", "loopBorrow", "stepBorrow"]
+check = '''
+CHECK-LABEL: def loopOwned (x_1 : obj)
+CHECK: inc x_1;
+CHECK: stepOwned x_1
+CHECK: dec x_1;
+CHECK-LABEL: def stepBorrow (x_1 : @& obj)
+CHECK-NOT: inc x_1;
+CHECK-NOT: dec x_1;
+CHECK-LABEL: def loopBorrow (x_1 : @& obj)
+CHECK-NOT: inc x_1;
+CHECK-NOT: dec x_1;
+'''
+
+[receipts.exclusive_rule]
+claim = "lean_is_exclusive is true only for a single-threaded object with count 1"
+memo = "section 5, note on exclusive"
+kind = "source"
+file = "include/lean/lean.h"
+select = ["static inline bool lean_is_exclusive\\(", "static inline bool lean_is_st\\("]
+check = '''
+CHECK: static inline bool lean_is_exclusive(lean_object * o) {
+CHECK-NEXT: if (LEAN_LIKELY(lean_is_st(o))) {
+CHECK-NEXT: return lean_internal_get_rc(o) == 1;
+CHECK-NEXT: } else {
+CHECK-NEXT: return false;
+CHECK: static inline bool lean_is_st(lean_object * o) {
+CHECK-NEXT: return lean_internal_get_rc(o) > 0;
+'''
+
+[receipts.header]
+claim = "The object header is 8 bytes: an int m_rc and 32 bits of size, other and tag"
+memo = "section 1, note on the header"
+kind = "source"
+file = "include/lean/lean.h"
+select = ["int\\s+m_rc;", "m_cs_sz:16", "^\\s+unsigned m_other:8;", "m_tag:8", "\\} lean_object;"]
+check = '''
+CHECK: int m_rc;
+CHECK-NEXT: unsigned m_cs_sz:16;
+CHECK-NEXT: unsigned m_other:8;
+CHECK-NEXT: unsigned m_tag:8;
+CHECK-NEXT: } lean_object;
+'''
+
+[receipts.small_nat]
+claim = "Nat values below 2^63 are packed into the pointer, larger ones are heap objects"
+memo = "section 1, the rule; section 5, the fix"
+kind = "source"
+file = "include/lean/lean.h"
+select = ["#define LEAN_MAX_SMALL_NAT", "static inline lean_obj_res lean_usize_to_nat\\("]
+check = '''
+CHECK: #define LEAN_MAX_SMALL_NAT (SIZE_MAX >> 1)
+CHECK: lean_usize_to_nat(size_t n) {
+CHECK-NEXT: if (LEAN_LIKELY(n <= LEAN_MAX_SMALL_NAT))
+CHECK-NEXT: return lean_box(n);
+CHECK-NEXT: else
+CHECK-NEXT: return lean_big_usize_to_nat(n);
+'''
+
+[receipts.ir_struct_unused]
+claim = "The final IR declares an unboxed struct type, but no pass of the compiler builds one: outside its declaration, the formatter, the checker and the LLVM backend's panic, nothing names it"
+memo = "section 1, why a structure is boxed"
+kind = "search"
+file = "src/lean/Lean/Compiler"
+select = ["IRType\\.struct", "\\| struct\\b", "\\.struct\\b"]
+check = '''
+CHECK: matches:
+CHECK-NEXT: IR/Basic.lean:{{[0-9]+}}: | struct (leanTypeName : Option Name) (types : Array IRType) : IRType
+CHECK-NEXT: IR/Checker.lean:{{[0-9]+}}: | .struct _ tys | .union _ tys =>
+CHECK-NEXT: IR/EmitLLVM.lean:{{[0-9]+}}: | IRType.struct _ _ => panic! "not implemented yet"
+CHECK-NEXT: IR/Format.lean:{{[0-9]+}}: | IRType.struct _ tys =>
+CHECK-NOT: {{.}}
+'''
+
+[receipts.unbox_no_effect]
+claim = "The [unbox] attribute currently has no effect"
+memo = "section 1, why a structure is boxed"
+kind = "source"
+file = "src/lean/Lean/Compiler/IR/UnboxResult.lean"
+select = ["no effect"]
+check = '''
+CHECK: This attribute currently has no effect.
+'''
+
+[receipts.rust_bounds_free]
+claim = "The memo's Rust indexes its table by the slice's own length, so its release build has no bounds check in the search loop"
+memo = "One Rust"
+kind = "asm"
+dir = "rust"
+module = "filtermc4"
+select = ["_*RNvCs\\w+_9filtermc44main"]
+check = '''
+CHECK-LABEL: _9filtermc44main:
+CHECK-NOT: panic_bounds_check
+CHECK: .cfi_endproc
+'''
+
+[receipts.rust_bounds_checked]
+claim = "Indexed with a separate mask field, the same loop keeps a bounds check (the check above bites)"
+memo = "One Rust"
+kind = "asm"
+dir = "rust"
+module = "filtermc3"
+select = ["_*RNvCs\\w+_9filtermc34main"]
+check = '''
+CHECK-LABEL: _9filtermc34main:
+CHECK: panic_bounds_check
+'''
+
+[receipts.rust_parallel_bounds_free]
+claim = "The memo's threaded Rust has no bounds check in its expand or insert tasks"
+memo = "One Rust"
+kind = "asm"
+dir = "rust"
+module = "parallel3"
+select = ["\\w*rust_begin_short_backtraceNCNCNCNv\\w+9parallel34mains[34]_0\\w*"]
+check = '''
+CHECK-LABEL: rust_begin_short_backtraceNCNCNCNv{{.*}}9parallel34mains3_0
+CHECK-NOT: panic_bounds_check
+CHECK-LABEL: rust_begin_short_backtraceNCNCNCNv{{.*}}9parallel34mains4_0
+CHECK-NOT: panic_bounds_check
+CHECK: .cfi_endproc
+'''
+
+[receipts.rust_parallel_bounds_checked]
+claim = "Its predecessor, parallel2, keeps bounds checks in both tasks"
+memo = "One Rust"
+kind = "asm"
+dir = "rust"
+module = "parallel2"
+select = ["\\w*rust_begin_short_backtraceNCNCNCNv\\w+9parallel24mains[34]_0\\w*"]
+check = '''
+CHECK-LABEL: rust_begin_short_backtraceNCNCNCNv{{.*}}9parallel24mains3_0
+CHECK: panic_bounds_check
+CHECK-LABEL: rust_begin_short_backtraceNCNCNCNv{{.*}}9parallel24mains4_0
+CHECK: panic_bounds_check
+'''
+
+[receipts.pair_expand_boxed]
+claim = "In the timed PackedPair, the search step takes the state as a lean_object* and allocates a 16-byte object for every successor, where PackedU64 passes a bare uint64_t"
+memo = "opening and section 1"
+kind = "c"
+module = "PackedPair"
+select = ["lp_bench_expand"]
+check = '''
+CHECK-LABEL: lean_object* lp_bench_expand(uint64_t {{[^,]+}}, lean_object* {{[^,]+}}, uint64_t
+CHECK: lean_ctor_get_uint64
+CHECK: lean_alloc_ctor(0, 0, 16)
+'''
+
+[receipts.u64_expand_unboxed]
+claim = "In the timed PackedU64, the search step takes the state as a bare uint64_t and allocates no state object"
+memo = "opening and section 1"
+kind = "c"
+module = "PackedU64"
+select = ["lp_bench_expand"]
+check = '''
+CHECK-LABEL: lean_object* lp_bench_expand(uint64_t {{[^,]+}}, uint64_t {{[^,]+}}, uint64_t
+CHECK-NOT: lean_alloc_ctor(0, 0, 16)
+CHECK-NOT: lean_ctor_get_uint64
+'''

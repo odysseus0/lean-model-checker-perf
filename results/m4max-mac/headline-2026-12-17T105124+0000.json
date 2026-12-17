@@ -1,0 +1,1525 @@
+{
+ "experiment": "headline",
+ "started": "2026-12-17T10:51:24+00:00",
+ "machine": {
+  "name": "m4max-mac",
+  "cpu": "Apple M4 Max",
+  "cores": 16,
+  "kernel": "macOS 27.2.1 (Darwin 27.2.0)",
+  "toolchains": {
+   "lean": "Lean (version 4.38.0-nightly-2026-12-15, arm64-apple-darwin24.6.0, commit b39a7016bb6c2435f10d81686009ca94f11d9e0e, Release)",
+   "leanc": "clang version 23.1.3 (https://github.com/llvm/llvm-project 0d261d1ca552c95a8f007e061c787ac7132fbcbc)",
+   "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+   "cc": "clang version 21.1.8",
+   "perf": "absent",
+   "python": "3.14.10"
+  }
+ },
+ "seed": 20261217,
+ "orders": [
+  [
+   "Rust ported, read-ahead",
+   "Rust tight",
+   "Rust",
+   "Rust ported",
+   "climb 2"
+  ],
+  [
+   "climb 2",
+   "Rust ported",
+   "Rust ported, read-ahead",
+   "Rust tight",
+   "Rust"
+  ],
+  [
+   "Rust tight",
+   "Rust ported, read-ahead",
+   "climb 2",
+   "Rust",
+   "Rust ported"
+  ],
+  [
+   "Rust",
+   "Rust ported",
+   "Rust ported, read-ahead",
+   "climb 2",
+   "Rust tight"
+  ],
+  [
+   "climb 2",
+   "Rust ported, read-ahead",
+   "Rust tight",
+   "Rust ported",
+   "Rust"
+  ],
+  [
+   "climb 2",
+   "Rust ported",
+   "Rust",
+   "Rust tight",
+   "Rust ported, read-ahead"
+  ],
+  [
+   "climb 2",
+   "Rust ported",
+   "Rust",
+   "Rust tight",
+   "Rust ported, read-ahead"
+  ],
+  [
+   "Rust ported",
+   "Rust ported, read-ahead",
+   "Rust tight",
+   "climb 2",
+   "Rust"
+  ],
+  [
+   "Rust tight",
+   "Rust ported",
+   "Rust",
+   "Rust ported, read-ahead",
+   "climb 2"
+  ],
+  [
+   "Rust ported, read-ahead",
+   "Rust ported",
+   "Rust tight",
+   "climb 2",
+   "Rust"
+  ],
+  [
+   "Rust ported, read-ahead",
+   "Rust ported",
+   "Rust tight",
+   "climb 2",
+   "Rust"
+  ],
+  [
+   "Rust tight",
+   "Rust",
+   "Rust ported, read-ahead",
+   "Rust ported",
+   "climb 2"
+  ],
+  [
+   "Rust",
+   "Rust tight",
+   "Rust ported, read-ahead",
+   "climb 2",
+   "Rust ported"
+  ],
+  [
+   "climb 2",
+   "Rust tight",
+   "Rust",
+   "Rust ported, read-ahead",
+   "Rust ported"
+  ],
+  [
+   "Rust ported",
+   "climb 2",
+   "Rust ported, read-ahead",
+   "Rust tight",
+   "Rust"
+  ]
+ ],
+ "runs": [
+  {
+   "round": 1,
+   "label": "Rust ported, read-ahead",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.076",
+    "ns_per_state": "41.8"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.1976151247508824
+   }
+  },
+  {
+   "round": 1,
+   "label": "Rust tight",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.066",
+    "ns_per_state": "35.9"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.17781295767053962
+   }
+  },
+  {
+   "round": 1,
+   "label": "Rust",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.132",
+    "ns_per_state": "72.4"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.2492447500117123
+   }
+  },
+  {
+   "round": 1,
+   "label": "Rust ported",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.069",
+    "ns_per_state": "37.6"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.18319262471050024
+   }
+  },
+  {
+   "round": 1,
+   "label": "climb 2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.076263",
+    "ns_per_state": "41.721031"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.09424041723832488
+   }
+  },
+  {
+   "round": 2,
+   "label": "climb 2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.075631",
+    "ns_per_state": "41.374876"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.08093274990096688
+   }
+  },
+  {
+   "round": 2,
+   "label": "Rust ported",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.067",
+    "ns_per_state": "36.9"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.07137862499803305
+   }
+  },
+  {
+   "round": 2,
+   "label": "Rust ported, read-ahead",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.076",
+    "ns_per_state": "41.6"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.08082537539303303
+   }
+  },
+  {
+   "round": 2,
+   "label": "Rust tight",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.065",
+    "ns_per_state": "35.3"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.06937820836901665
+   }
+  },
+  {
+   "round": 2,
+   "label": "Rust",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.125",
+    "ns_per_state": "68.5"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.13012691726908088
+   }
+  },
+  {
+   "round": 3,
+   "label": "Rust tight",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.067",
+    "ns_per_state": "36.8"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.07149741612374783
+   }
+  },
+  {
+   "round": 3,
+   "label": "Rust ported, read-ahead",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.078",
+    "ns_per_state": "42.6"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.08195204194635153
+   }
+  },
+  {
+   "round": 3,
+   "label": "climb 2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.074168",
+    "ns_per_state": "40.574975"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.07969908323138952
+   }
+  },
+  {
+   "round": 3,
+   "label": "Rust",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.125",
+    "ns_per_state": "68.6"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.12973537482321262
+   }
+  },
+  {
+   "round": 3,
+   "label": "Rust ported",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.067",
+    "ns_per_state": "36.8"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.07206570776179433
+   }
+  },
+  {
+   "round": 4,
+   "label": "Rust",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.136",
+    "ns_per_state": "74.7"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.14106558309867978
+   }
+  },
+  {
+   "round": 4,
+   "label": "Rust ported",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.074",
+    "ns_per_state": "40.5"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.0789094171486795
+   }
+  },
+  {
+   "round": 4,
+   "label": "Rust ported, read-ahead",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.080",
+    "ns_per_state": "43.5"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.08466074988245964
+   }
+  },
+  {
+   "round": 4,
+   "label": "climb 2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.077045",
+    "ns_per_state": "42.148449"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.0828757076524198
+   }
+  },
+  {
+   "round": 4,
+   "label": "Rust tight",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.068",
+    "ns_per_state": "37.2"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.07271587522700429
+   }
+  },
+  {
+   "round": 5,
+   "label": "climb 2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.074832",
+    "ns_per_state": "40.938249"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.08031345810741186
+   }
+  },
+  {
+   "round": 5,
+   "label": "Rust ported, read-ahead",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.076",
+    "ns_per_state": "41.5"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.08031366718932986
+   }
+  },
+  {
+   "round": 5,
+   "label": "Rust tight",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.067",
+    "ns_per_state": "36.6"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.0716380001977086
+   }
+  },
+  {
+   "round": 5,
+   "label": "Rust ported",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.071",
+    "ns_per_state": "39.1"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.07601954229176044
+   }
+  },
+  {
+   "round": 5,
+   "label": "Rust",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.124",
+    "ns_per_state": "68.1"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.12864008313044906
+   }
+  },
+  {
+   "round": 6,
+   "label": "climb 2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.077383",
+    "ns_per_state": "42.333744"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.08301016688346863
+   }
+  },
+  {
+   "round": 6,
+   "label": "Rust ported",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.071",
+    "ns_per_state": "39.1"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.07579816691577435
+   }
+  },
+  {
+   "round": 6,
+   "label": "Rust",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.134",
+    "ns_per_state": "73.4"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.13843983365222812
+   }
+  },
+  {
+   "round": 6,
+   "label": "Rust tight",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.069",
+    "ns_per_state": "38.0"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.07394920894876122
+   }
+  },
+  {
+   "round": 6,
+   "label": "Rust ported, read-ahead",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.082",
+    "ns_per_state": "44.7"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.0867658331990242
+   }
+  },
+  {
+   "round": 7,
+   "label": "climb 2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.077696",
+    "ns_per_state": "42.504793"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.08353537507355213
+   }
+  },
+  {
+   "round": 7,
+   "label": "Rust ported",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.073",
+    "ns_per_state": "39.7"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.0767770423553884
+   }
+  },
+  {
+   "round": 7,
+   "label": "Rust",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.134",
+    "ns_per_state": "73.4"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.1385995838791132
+   }
+  },
+  {
+   "round": 7,
+   "label": "Rust tight",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.069",
+    "ns_per_state": "37.5"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.07330579217523336
+   }
+  },
+  {
+   "round": 7,
+   "label": "Rust ported, read-ahead",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.078",
+    "ns_per_state": "42.9"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.08272904111072421
+   }
+  },
+  {
+   "round": 8,
+   "label": "Rust ported",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.069",
+    "ns_per_state": "37.9"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.07378166681155562
+   }
+  },
+  {
+   "round": 8,
+   "label": "Rust ported, read-ahead",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.077",
+    "ns_per_state": "41.9"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.08112941728904843
+   }
+  },
+  {
+   "round": 8,
+   "label": "Rust tight",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.066",
+    "ns_per_state": "36.3"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.07090758299455047
+   }
+  },
+  {
+   "round": 8,
+   "label": "climb 2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.074128",
+    "ns_per_state": "40.553116"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.08034350024536252
+   }
+  },
+  {
+   "round": 8,
+   "label": "Rust",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.131",
+    "ns_per_state": "71.6"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.13524770783260465
+   }
+  },
+  {
+   "round": 9,
+   "label": "Rust tight",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.067",
+    "ns_per_state": "36.6"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.07161225005984306
+   }
+  },
+  {
+   "round": 9,
+   "label": "Rust ported",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.069",
+    "ns_per_state": "37.6"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.07319570798426867
+   }
+  },
+  {
+   "round": 9,
+   "label": "Rust",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.128",
+    "ns_per_state": "69.8"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.13254841696470976
+   }
+  },
+  {
+   "round": 9,
+   "label": "Rust ported, read-ahead",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.079",
+    "ns_per_state": "43.2"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.08373920898884535
+   }
+  },
+  {
+   "round": 9,
+   "label": "climb 2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.075899",
+    "ns_per_state": "41.521535"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.08174345782026649
+   }
+  },
+  {
+   "round": 10,
+   "label": "Rust ported, read-ahead",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.077",
+    "ns_per_state": "41.9"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.08140949998050928
+   }
+  },
+  {
+   "round": 10,
+   "label": "Rust ported",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.068",
+    "ns_per_state": "37.4"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.07286645798012614
+   }
+  },
+  {
+   "round": 10,
+   "label": "Rust tight",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.066",
+    "ns_per_state": "36.0"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.07040545903146267
+   }
+  },
+  {
+   "round": 10,
+   "label": "climb 2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.075159",
+    "ns_per_state": "41.116935"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.08065095776692033
+   }
+  },
+  {
+   "round": 10,
+   "label": "Rust",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.128",
+    "ns_per_state": "70.2"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.1324961669743061
+   }
+  },
+  {
+   "round": 11,
+   "label": "Rust ported, read-ahead",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.075",
+    "ns_per_state": "41.2"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.07987670786678791
+   }
+  },
+  {
+   "round": 11,
+   "label": "Rust ported",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.070",
+    "ns_per_state": "38.1"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.07412587478756905
+   }
+  },
+  {
+   "round": 11,
+   "label": "Rust tight",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.066",
+    "ns_per_state": "36.0"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.07017629081383348
+   }
+  },
+  {
+   "round": 11,
+   "label": "climb 2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.075212",
+    "ns_per_state": "41.145746"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.08077258290722966
+   }
+  },
+  {
+   "round": 11,
+   "label": "Rust",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.125",
+    "ns_per_state": "68.5"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.12964545795693994
+   }
+  },
+  {
+   "round": 12,
+   "label": "Rust tight",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.066",
+    "ns_per_state": "35.9"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.07015224965289235
+   }
+  },
+  {
+   "round": 12,
+   "label": "Rust",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.127",
+    "ns_per_state": "69.3"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.1312144580297172
+   }
+  },
+  {
+   "round": 12,
+   "label": "Rust ported, read-ahead",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.077",
+    "ns_per_state": "42.3"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.08191266702488065
+   }
+  },
+  {
+   "round": 12,
+   "label": "Rust ported",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.070",
+    "ns_per_state": "38.4"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.07476466707885265
+   }
+  },
+  {
+   "round": 12,
+   "label": "climb 2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.075323",
+    "ns_per_state": "41.206790"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.08128674980252981
+   }
+  },
+  {
+   "round": 13,
+   "label": "Rust",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.127",
+    "ns_per_state": "69.5"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.13157079089432955
+   }
+  },
+  {
+   "round": 13,
+   "label": "Rust tight",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.065",
+    "ns_per_state": "35.8"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.06955191725865006
+   }
+  },
+  {
+   "round": 13,
+   "label": "Rust ported, read-ahead",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.076",
+    "ns_per_state": "41.5"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.08042216626927257
+   }
+  },
+  {
+   "round": 13,
+   "label": "climb 2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.079113",
+    "ns_per_state": "43.280075"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.08472179202362895
+   }
+  },
+  {
+   "round": 13,
+   "label": "Rust ported",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.071",
+    "ns_per_state": "39.0"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.0757886660285294
+   }
+  },
+  {
+   "round": 14,
+   "label": "climb 2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.074956",
+    "ns_per_state": "41.005698"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.0807271245867014
+   }
+  },
+  {
+   "round": 14,
+   "label": "Rust tight",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.066",
+    "ns_per_state": "36.3"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.0711598745547235
+   }
+  },
+  {
+   "round": 14,
+   "label": "Rust",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.127",
+    "ns_per_state": "69.4"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.13169954204931855
+   }
+  },
+  {
+   "round": 14,
+   "label": "Rust ported, read-ahead",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.077",
+    "ns_per_state": "42.1"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.08178429212421179
+   }
+  },
+  {
+   "round": 14,
+   "label": "Rust ported",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.070",
+    "ns_per_state": "38.5"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.07512679183855653
+   }
+  },
+  {
+   "round": 15,
+   "label": "Rust ported",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.067",
+    "ns_per_state": "36.9"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.07188083417713642
+   }
+  },
+  {
+   "round": 15,
+   "label": "climb 2",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.075404",
+    "ns_per_state": "41.250897"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.08118533296510577
+   }
+  },
+  {
+   "round": 15,
+   "label": "Rust ported, read-ahead",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.075",
+    "ns_per_state": "41.2"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.07939699990674853
+   }
+  },
+  {
+   "round": 15,
+   "label": "Rust tight",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.066",
+    "ns_per_state": "35.9"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.07004812499508262
+   }
+  },
+  {
+   "round": 15,
+   "label": "Rust",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "0.127",
+    "ns_per_state": "69.5"
+   },
+   "counters": {},
+   "executor": {
+    "walltime": 0.13166954135522246
+   }
+  }
+ ],
+ "idle": [
+  {
+   "time": "2026-12-17T10:51:33+00:00",
+   "checked": true,
+   "load1": 3.90771484375,
+   "busy": 1.7650000000000001,
+   "steal": 0.0,
+   "processes": []
+  },
+  {
+   "time": "2026-12-17T10:51:36+00:00",
+   "checked": true,
+   "load1": 3.7548828125,
+   "busy": 0.9450000000000001,
+   "steal": 0.0,
+   "processes": []
+  },
+  {
+   "time": "2026-12-17T10:51:39+00:00",
+   "checked": true,
+   "load1": 3.7548828125,
+   "busy": 1.31,
+   "steal": 0.0,
+   "processes": []
+  },
+  {
+   "time": "2026-12-17T10:51:42+00:00",
+   "checked": true,
+   "load1": 4.2548828125,
+   "busy": 1.385,
+   "steal": 0.0,
+   "processes": []
+  },
+  {
+   "time": "2026-12-17T10:51:51+00:00",
+   "checked": true,
+   "load1": 4.314453125,
+   "busy": 1.15,
+   "steal": 0.0,
+   "processes": []
+  },
+  {
+   "time": "2026-12-17T10:52:01+00:00",
+   "checked": true,
+   "load1": 3.9580078125,
+   "busy": 1.72,
+   "steal": 0.0,
+   "processes": []
+  },
+  {
+   "time": "2026-12-17T10:52:03+00:00",
+   "checked": true,
+   "load1": 4.041015625,
+   "busy": 1.125,
+   "steal": 0.0,
+   "processes": []
+  },
+  {
+   "time": "2026-12-17T10:52:06+00:00",
+   "checked": true,
+   "load1": 4.041015625,
+   "busy": 1.26,
+   "steal": 0.0,
+   "processes": []
+  },
+  {
+   "time": "2026-12-17T10:52:16+00:00",
+   "checked": true,
+   "load1": 3.7939453125,
+   "busy": 1.075,
+   "steal": 0.0,
+   "processes": []
+  },
+  {
+   "time": "2026-12-17T10:52:18+00:00",
+   "checked": true,
+   "load1": 3.64990234375,
+   "busy": 1.03,
+   "steal": 0.0,
+   "processes": []
+  },
+  {
+   "time": "2026-12-17T10:52:21+00:00",
+   "checked": true,
+   "load1": 3.64990234375,
+   "busy": 0.99,
+   "steal": 0.0,
+   "processes": []
+  },
+  {
+   "time": "2026-12-17T10:52:23+00:00",
+   "checked": true,
+   "load1": 3.517578125,
+   "busy": 0.91,
+   "steal": 0.0,
+   "processes": []
+  },
+  {
+   "time": "2026-12-17T10:52:26+00:00",
+   "checked": true,
+   "load1": 3.517578125,
+   "busy": 0.92,
+   "steal": 0.0,
+   "processes": []
+  },
+  {
+   "time": "2026-12-17T10:52:28+00:00",
+   "checked": true,
+   "load1": 3.39599609375,
+   "busy": 0.985,
+   "steal": 0.0,
+   "processes": []
+  },
+  {
+   "time": "2026-12-17T10:52:38+00:00",
+   "checked": true,
+   "load1": 3.4951171875,
+   "busy": 0.925,
+   "steal": 0.0,
+   "processes": []
+  }
+ ]
+}

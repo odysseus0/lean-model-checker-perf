@@ -1,0 +1,54 @@
+[project]
+name = "lean-perf-bench"
+version = "0.1.0"
+description = "Benchmark artifact: what makes Lean programs fast or slow on an explicit-state model checker."
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "benchexec>=3.30",
+    "filecheck>=1.0",
+    "numpy>=2.3",
+    "polars>=2.1",
+    "pydantic>=2.12",
+    "scipy>=1.18",
+]
+
+[project.scripts]
+lean-perf-bench = "lean_perf_bench.__main__:main"
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.170",
+    "pytest>=9.2",
+    "pytest-xdist>=3.8",
+    "ruff==0.17.7",
+    "ty==1.4.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.8,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv]
+required-version = ">=0.13.8"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = [
+    "E", "W", "F",
+    "I",
+    "UP",
+    "B",
+    "SIM",
+    "RUF",
+    "PT",
+    "NPY",
+    "PERF",
+]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+addopts = ["-n", "auto", "--strict-markers", "--strict-config"]
+testpaths = ["tests"]

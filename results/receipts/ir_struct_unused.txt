@@ -1,0 +1,11 @@
+receipt: ir_struct_unused
+claim: The final IR declares an unboxed struct type, but no pass of the compiler builds one: outside its declaration, the formatter, the checker and the LLVM backend's panic, nothing names it
+toolchain: Lean (version 4.38.0-nightly-2026-12-15, x86_64-unknown-linux-gnu, commit b39a7016bb6c2435f10d81686009ca94f11d9e0e, Release)
+source: src/lean/Lean/Compiler sha256 12d8ae04b3411d3f750bddbab2c3b71b02f960a7e81c4ea40c50fba933327a3c
+command: every line of <lean --print-prefix>/src/lean/Lean/Compiler/**/*.lean that matches
+selected: IRType\.struct, \| struct\b, \.struct\b
+matches:
+IR/Basic.lean:81: | struct (leanTypeName : Option Name) (types : Array IRType) : IRType
+IR/Checker.lean:155: | .struct _ tys | .union _ tys =>
+IR/EmitLLVM.lean:344: | IRType.struct _ _ => panic! "not implemented yet"
+IR/Format.lean:75: | IRType.struct _ tys =>

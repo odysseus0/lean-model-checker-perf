@@ -1,0 +1,1094 @@
+receipt: rust_bounds_checked
+claim: Indexed with a separate mask field, the same loop keeps a bounds check (the check above bites)
+toolchain: rustc 1.100.1 (20ddd0171 2026-11-25); host: aarch64-apple-darwin; LLVM version: 23.1.5
+source: rust/src/bin/filtermc3.rs sha256 f5a71b10d35fd42fc79ee47a6d8850062c0353d3fb606f83dd1567c51c2e788b
+command: cargo rustc --release --locked --bin filtermc3 -- --emit asm (in rust)
+selected: _*RNvCs\w+_9filtermc34main
+__RNvCs7wjggd0gtep_9filtermc34main:
+Lfunc_begin1:
+	.cfi_startproc
+	.cfi_personality 155, _rust_eh_personality
+	.cfi_lsda 16, Lexception0
+	sub	sp, sp, #448
+	stp	d9, d8, [sp, #336]
+	stp	x28, x27, [sp, #352]
+	stp	x26, x25, [sp, #368]
+	stp	x24, x23, [sp, #384]
+	stp	x22, x21, [sp, #400]
+	stp	x20, x19, [sp, #416]
+	stp	x29, x30, [sp, #432]
+	add	x29, sp, #432
+	.cfi_def_cfa w29, 16
+	.cfi_offset w30, -8
+	.cfi_offset w29, -16
+	.cfi_offset w19, -24
+	.cfi_offset w20, -32
+	.cfi_offset w21, -40
+	.cfi_offset w22, -48
+	.cfi_offset w23, -56
+	.cfi_offset w24, -64
+	.cfi_offset w25, -72
+	.cfi_offset w26, -80
+	.cfi_offset w27, -88
+	.cfi_offset w28, -96
+	.cfi_offset b8, -104
+	.cfi_offset b9, -112
+	add	x0, sp, #176
+	bl	__RNvNtCslElat0oqjV8_3std3env4args
+	ldr	x21, [sp, #200]
+	ldr	x24, [sp, #184]
+	cmp	x24, x21
+	b.eq	LBB1_13
+	add	x22, x24, #24
+	str	x22, [sp, #184]
+	ldr	x23, [x24]
+	cmn	x23, #1
+	b.eq	LBB1_11
+	ldp	x19, x20, [x24, #8]
+	sub	x0, x29, #160
+	mov	x1, x19
+	mov	x2, x20
+	bl	__RNvNtNtCsaHfKWZq67oM_4core3str8converts9from_utf8
+	ldur	w8, [x29, #-160]
+	tbnz	w8, #0, LBB1_167
+	cbz	x23, LBB1_5
+	mov	x0, x19
+	bl	_free
+LBB1_5:
+	cmp	x22, x21
+	b.eq	LBB1_11
+	add	x22, x24, #48
+	str	x22, [sp, #184]
+	ldr	x23, [x24, #24]
+	cmn	x23, #1
+	b.eq	LBB1_11
+	ldp	x19, x20, [x24, #32]
+	sub	x0, x29, #160
+	mov	x1, x19
+	mov	x2, x20
+	bl	__RNvNtNtCsaHfKWZq67oM_4core3str8converts9from_utf8
+	ldur	x8, [x29, #-160]
+	cbnz	x8, LBB1_169
+	cmp	x20, #1
+	b.eq	LBB1_14
+	cbz	x20, LBB1_171
+	ldrb	w9, [x19]
+	b	LBB1_16
+LBB1_11:
+	mov	w26, #5
+LBB1_12:
+	mov	x24, x22
+	str	x26, [sp, #144]
+	subs	x8, x21, x22
+	b.ne	LBB1_23
+	b	LBB1_27
+LBB1_13:
+	mov	w26, #5
+	str	x26, [sp, #144]
+	subs	x8, x21, x24
+	b.ne	LBB1_23
+	b	LBB1_27
+LBB1_14:
+	ldrb	w9, [x19]
+	mov	w8, #1
+	cmp	w9, #43
+	b.eq	LBB1_161
+	cmp	w9, #45
+	b.eq	LBB1_161
+LBB1_16:
+	cmp	w9, #43
+	cset	w9, eq
+	cinc	x8, x19, eq
+	sub	x9, x20, x9
+	cmp	x9, #17
+	b.hs	LBB1_51
+	mov	x26, #0
+	cbz	x9, LBB1_21
+	mov	w10, #10
+LBB1_19:
+	ldrb	w11, [x8], #1
+	sub	w11, w11, #48
+	cmp	w11, #9
+	b.hi	LBB1_163
+	mul	x12, x26, x10
+	add	x26, x12, w11, uxtw
+	subs	x9, x9, #1
+	b.ne	LBB1_19
+LBB1_21:
+	cbz	x23, LBB1_12
+	mov	x0, x19
+	bl	_free
+	mov	x24, x22
+	str	x26, [sp, #144]
+	subs	x8, x21, x22
+	b.eq	LBB1_27
+LBB1_23:
+	mov	x9, #-6148914691236517206
+	movk	x9, #43691
+	umulh	x8, x8, x9
+	lsr	x19, x8, #4
+	add	x20, x24, #8
+	b	LBB1_25
+LBB1_24:
+	add	x20, x20, #24
+	subs	x19, x19, #1
+	b.eq	LBB1_27
+LBB1_25:
+	ldur	x8, [x20, #-8]
+	cbz	x8, LBB1_24
+	ldr	x0, [x20]
+	bl	_free
+	b	LBB1_24
+LBB1_27:
+	ldr	x8, [sp, #192]
+	cbz	x8, LBB1_29
+	ldr	x0, [sp, #176]
+	bl	_free
+LBB1_29:
+	add	x0, sp, #176
+	bl	__RNvNtCslElat0oqjV8_3std3env4args
+	ldr	x21, [sp, #200]
+	ldr	x24, [sp, #184]
+	cmp	x24, x21
+	b.eq	LBB1_46
+	add	x22, x24, #24
+	str	x22, [sp, #184]
+	ldr	x23, [x24]
+	cmn	x23, #1
+	b.eq	LBB1_45
+	ldp	x19, x20, [x24, #8]
+	sub	x0, x29, #160
+	mov	x1, x19
+	mov	x2, x20
+	bl	__RNvNtNtCsaHfKWZq67oM_4core3str8converts9from_utf8
+	ldur	x8, [x29, #-160]
+	cbnz	x8, LBB1_168
+	cbz	x23, LBB1_34
+	mov	x0, x19
+	bl	_free
+LBB1_34:
+	cmp	x22, x21
+	b.eq	LBB1_45
+	add	x22, x24, #48
+	str	x22, [sp, #184]
+	ldr	x23, [x24, #24]
+	cmn	x23, #1
+	b.eq	LBB1_45
+	ldp	x19, x20, [x24, #32]
+	sub	x0, x29, #160
+	mov	x1, x19
+	mov	x2, x20
+	bl	__RNvNtNtCsaHfKWZq67oM_4core3str8converts9from_utf8
+	ldur	x8, [x29, #-160]
+	cbnz	x8, LBB1_170
+	cbz	x23, LBB1_39
+	mov	x0, x19
+	bl	_free
+LBB1_39:
+	cmp	x22, x21
+	b.eq	LBB1_45
+	add	x22, x24, #72
+	str	x22, [sp, #184]
+	ldr	x23, [x24, #48]
+	cmn	x23, #1
+	b.eq	LBB1_45
+	ldp	x19, x20, [x24, #56]
+	sub	x0, x29, #160
+	mov	x1, x19
+	mov	x2, x20
+	bl	__RNvNtNtCsaHfKWZq67oM_4core3str8converts9from_utf8
+	ldur	x8, [x29, #-160]
+	cbnz	x8, LBB1_172
+	cmp	x20, #1
+	b.eq	LBB1_57
+	cbz	x20, LBB1_175
+	ldrb	w8, [x19]
+	b	LBB1_59
+LBB1_45:
+	mov	w19, #26
+	subs	x8, x21, x22
+	b.ne	LBB1_47
+	b	LBB1_89
+LBB1_46:
+	mov	w19, #26
+	mov	x22, x24
+	subs	x8, x21, x24
+	b.eq	LBB1_89
+LBB1_47:
+	mov	x9, #-6148914691236517206
+	movk	x9, #43691
+	umulh	x8, x8, x9
+	lsr	x20, x8, #4
+	add	x21, x22, #8
+	b	LBB1_49
+LBB1_48:
+	add	x21, x21, #24
+	subs	x20, x20, #1
+	b.eq	LBB1_89
+LBB1_49:
+	ldur	x8, [x21, #-8]
+	cbz	x8, LBB1_48
+	ldr	x0, [x21]
+	bl	_free
+	b	LBB1_48
+LBB1_51:
+	mov	x26, #0
+	mov	w10, #10
+LBB1_52:
+	cbz	x9, LBB1_21
+	ldrb	w11, [x8], #1
+	umulh	x12, x26, x10
+	cmp	xzr, x12
+	b.ne	LBB1_160
+	sub	w11, w11, #48
+	cmp	w11, #10
+	b.hs	LBB1_163
+	add	x12, x26, x26, lsl #2
+	lsl	x12, x12, #1
+	adds	x26, x12, w11, uxtw
+	sub	x9, x9, #1
+	b.lo	LBB1_52
+	mov	w8, #2
+	b	LBB1_161
+LBB1_57:
+	ldrb	w8, [x19]
+	mov	w24, #257
+	cmp	w8, #43
+	b.eq	LBB1_83
+	cmp	w8, #45
+	b.eq	LBB1_83
+LBB1_59:
+	cmp	w8, #43
+	cset	w9, eq
+	cinc	x8, x19, eq
+	sub	x9, x20, x9
+	cmp	x9, #9
+	b.hs	LBB1_77
+	cbz	x9, LBB1_84
+	ldrb	w10, [x8]
+	sub	w10, w10, #48
+	cmp	w10, #9
+	b.hi	LBB1_174
+	cmp	x9, #1
+	b.eq	LBB1_85
+	ldrb	w11, [x8, #1]
+	sub	w11, w11, #48
+	cmp	w11, #9
+	b.hi	LBB1_174
+	mov	w12, #10
+	madd	w10, w10, w12, w11
+	cmp	x9, #2
+	b.eq	LBB1_85
+	ldrb	w11, [x8, #2]
+	sub	w11, w11, #48
+	cmp	w11, #9
+	b.hi	LBB1_174
+	madd	w10, w10, w12, w11
+	cmp	x9, #3
+	b.eq	LBB1_85
+	ldrb	w11, [x8, #3]
+	sub	w11, w11, #48
+	cmp	w11, #9
+	b.hi	LBB1_174
+	madd	w10, w10, w12, w11
+	cmp	x9, #4
+	b.eq	LBB1_85
+	ldrb	w11, [x8, #4]
+	sub	w11, w11, #48
+	cmp	w11, #9
+	b.hi	LBB1_174
+	madd	w10, w10, w12, w11
+	cmp	x9, #5
+	b.eq	LBB1_85
+	ldrb	w11, [x8, #5]
+	sub	w11, w11, #48
+	cmp	w11, #9
+	b.hi	LBB1_174
+	madd	w10, w10, w12, w11
+	cmp	x9, #6
+	b.eq	LBB1_85
+	ldrb	w11, [x8, #6]
+	sub	w11, w11, #48
+	cmp	w11, #9
+	b.hi	LBB1_174
+	madd	w10, w10, w12, w11
+	cmp	x9, #7
+	b.eq	LBB1_85
+	ldrb	w8, [x8, #7]
+	sub	w8, w8, #48
+	cmp	w8, #9
+	b.hi	LBB1_174
+	mov	w9, #10
+	madd	w10, w10, w9, w8
+	lsl	x24, x10, #32
+	tbz	w24, #0, LBB1_86
+	b	LBB1_83
+LBB1_77:
+	mov	w10, #0
+	mov	w11, #10
+	mov	w24, #257
+LBB1_78:
+	cbz	x9, LBB1_85
+	ldrb	w12, [x8], #1
+	umull	x10, w10, w11
+	tst	x10, #0xffffffff00000000
+	b.ne	LBB1_162
+	sub	w12, w12, #48
+	cmp	w12, #10
+	b.hs	LBB1_83
+	sub	x9, x9, #1
+	adds	w10, w12, w10
+	b.lo	LBB1_78
+	mov	w24, #513
+LBB1_83:
+	lsr	x8, x24, #8
+	sturb	w8, [x29, #-160]
+Lloh0:
+	adrp	x0, l_anon.d6ff487609d11c32c0000927ad67527f.163@PAGE
+Lloh1:
+	add	x0, x0, l_anon.d6ff487609d11c32c0000927ad67527f.163@PAGEOFF
+Lloh2:
+	adrp	x3, l_anon.b69237996d9b73573bd6de9e3b8417af.8@PAGE
+Lloh3:
+	add	x3, x3, l_anon.b69237996d9b73573bd6de9e3b8417af.8@PAGEOFF
+Lloh4:
+	adrp	x4, l_anon.b69237996d9b73573bd6de9e3b8417af.3@PAGE
+Lloh5:
+	add	x4, x4, l_anon.b69237996d9b73573bd6de9e3b8417af.3@PAGEOFF
+	sub	x2, x29, #160
+	mov	w1, #43
+	bl	__RNvNtCsaHfKWZq67oM_4core6result13unwrap_failed
+LBB1_84:
+	mov	w10, #0
+LBB1_85:
+	lsl	x24, x10, #32
+	tbnz	w24, #0, LBB1_83
+LBB1_86:
+	cbz	x23, LBB1_88
+	mov	x0, x19
+	bl	_free
+LBB1_88:
+	ubfx	x19, x24, #32, #6
+	subs	x8, x21, x22
+	b.ne	LBB1_47
+LBB1_89:
+	ldr	x8, [sp, #192]
+	cbz	x8, LBB1_91
+	ldr	x0, [sp, #176]
+	bl	_free
+LBB1_91:
+	cbz	x26, LBB1_94
+	cmp	x26, #4
+	b.hs	LBB1_95
+	mov	x27, #0
+	mov	x8, #0
+	b	LBB1_98
+LBB1_94:
+	mov	x27, #0
+	b	LBB1_100
+LBB1_95:
+	mov	x9, #0
+	mov	x10, #0
+	mov	x11, #0
+	mov	x12, #0
+	and	x8, x26, #0xfffffffffffffffc
+	mov	w13, #15
+	mov	w14, #61
+	mov	w15, #1
+	and	x16, x26, #0xfffffffffffffffc
+LBB1_96:
+	sub	w17, w13, #15
+	sub	w0, w13, #10
+	sub	w1, w13, #5
+	and	x17, x17, #0x3c
+	and	x0, x0, x14
+	and	x1, x1, #0x3e
+	lsl	x17, x15, x17
+	lsl	x0, x15, x0
+	lsl	x1, x15, x1
+	lsl	x2, x15, x13
+	orr	x9, x17, x9
+	orr	x10, x0, x10
+	orr	x11, x1, x11
+	orr	x12, x2, x12
+	add	x13, x13, #20
+	subs	x16, x16, #4
+	b.ne	LBB1_96
+	orr	x9, x10, x9
+	orr	x10, x12, x11
+	orr	x27, x10, x9
+	cmp	x26, x8
+	b.eq	LBB1_100
+LBB1_98:
+	add	x9, x8, x8, lsl #2
+	sub	x8, x26, x8
+	mov	w10, #1
+LBB1_99:
+	lsl	x11, x10, x9
+	orr	x27, x11, x27
+	add	x9, x9, #5
+	subs	x8, x8, #1
+	b.ne	LBB1_99
+LBB1_100:
+	bl	__RNvMNtNtNtNtCslElat0oqjV8_3std3sys3pal4unix4timeNtB2_8Timespec3now
+	mov	w8, #8
+	lsl	x22, x8, x19
+	mov	x8, #-7
+	movk	x8, #32767, lsl #48
+	cmp	x22, x8
+	mov	w8, #61
+	ccmp	w19, w8, #2, lo
+	b.lo	LBB1_102
+	bl	__RNvNtCsknDr5v74dwp_5alloc7raw_vec17capacity_overflow
+LBB1_102:
+	mov	x23, x0
+	mov	x24, x1
+	mov	x0, x22
+	bl	_malloc
+	cbz	x0, LBB1_165
+	mov	w21, #256
+	mov	w20, w19
+	mov	x9, x0
+	str	x0, [sp, #24]
+	cbz	w19, LBB1_105
+	sub	x22, x22, #8
+	mov	w1, #255
+	mov	x2, x22
+	bl	_memset
+	ldr	x0, [sp, #24]
+	add	x9, x0, x22
+LBB1_105:
+	mov	x8, #0
+	sub	x10, x21, x26
+	str	x10, [sp, #112]
+	mov	x10, #-1
+	str	x10, [x9]
+	lsl	x10, x10, x20
+	str	x10, [sp, #64]
+	ldr	x9, [x0, x8, lsl #3]
+	cbz	x9, LBB1_108
+LBB1_106:
+	cmn	x9, #1
+	b.eq	LBB1_109
+	add	x8, x8, #1
+	bic	x8, x8, x10
+	ldr	x9, [x0, x8, lsl #3]
+	cbnz	x9, LBB1_106
+LBB1_108:
+	str	x9, [sp, #80]
+	b	LBB1_110
+LBB1_109:
+	str	xzr, [x0, x8, lsl #3]
+	mov	w8, #1
+	str	x8, [sp, #80]
+LBB1_110:
+	mov	w0, #65536
+	bl	_malloc
+	cbz	x0, LBB1_164
+	mov	x19, x0
+	mov	w0, #65536
+	bl	_malloc
+	cbz	x0, LBB1_164
+	str	w24, [sp, #4]
+	str	x23, [sp, #8]
+	mov	w8, #8192
+	stp	x8, x0, [x29, #-160]
+	str	x0, [sp, #88]
+	stur	xzr, [x29, #-144]
+	mov	w0, #2048
+	mov	w1, #1
+	bl	_calloc
+	cbz	x0, LBB1_166
+	mov	x22, x0
+	str	xzr, [sp, #104]
+	str	xzr, [sp, #48]
+	mov	w8, #0
+	mov	x11, x19
+	str	xzr, [x19]
+	str	xzr, [sp, #160]
+	lsl	x28, x27, #3
+	add	x9, x26, x26, lsl #2
+	add	x20, x9, #61
+	sub	x23, x26, #1
+	mov	w14, #8192
+	mov	w9, #1
+	stp	x9, xzr, [sp, #128]
+	mov	w24, #31
+	mov	w19, #7
+	mov	w25, #3
+	mov	w21, #8
+	str	x26, [sp, #16]
+	ldr	x6, [sp, #24]
+	ldp	x7, x12, [sp, #80]
+	b	LBB1_115
+LBB1_114:
+	ldp	x14, x11, [x29, #-160]
+	ldr	x12, [sp, #120]
+	stp	x10, x12, [x29, #-160]
+	str	x9, [sp, #128]
+	stur	xzr, [x29, #-144]
+	cbz	x9, LBB1_151
+LBB1_115:
+	mov	x9, #0
+	str	xzr, [sp, #96]
+	mov	x13, #0
+	mov	x10, x14
+	str	x11, [sp, #120]
+	str	x14, [sp, #32]
+	b	LBB1_118
+LBB1_116:
+	ldr	x11, [sp, #104]
+	str	x11, [sp, #152]
+LBB1_117:
+	ldr	x11, [sp, #128]
+	cmp	x13, x11
+	b.hs	LBB1_114
+LBB1_118:
+	cmp	x26, #256
+	b.eq	LBB1_116
+	str	x12, [sp, #88]
+	mov	x0, #0
+LBB1_120:
+	ldr	x10, [sp, #120]
+	mov	x30, x13
+	ldr	x10, [x10, x13, lsl #3]
+	and	x11, x27, x10, lsr #1
+	and	x11, x11, x10
+	sub	x12, x11, #1
+	tst	x11, x12
+	ldr	x11, [sp, #136]
+	cinc	x11, x11, ne
+	str	x11, [sp, #136]
+	str	x11, [sp, #160]
+	cbz	x26, LBB1_128
+	mov	x11, #0
+	sub	x12, x28, x27
+	and	x12, x12, x10, lsr #2
+	mov	w13, #2
+LBB1_122:
+	sub	w17, w13, #2
+	lsr	x14, x10, x17
+	lsr	x15, x10, x13
+	and	x16, x15, #0x7
+	add	w15, w16, w16, lsl #1
+	add	w2, w20, w15
+	lsl	x15, x24, x17
+	bic	x15, x10, x15
+	lsl	x1, x16, #2
+	add	x1, x1, #5
+	lsl	x1, x1, x17
+	orr	x5, x1, x15
+	lsl	x4, x25, x17
+	orr	x1, x4, x10
+	cmp	x16, x23
+	csel	x1, x1, x5, eq
+	and	x3, x14, #0x3
+	cbz	x3, LBB1_126
+	cmp	x3, #1
+	b.ne	LBB1_125
+	lsl	x1, x19, x2
+	bic	x1, x10, x1
+	lsl	x5, x11, x2
+	orr	x1, x1, x5
+	eor	x1, x1, x4
+LBB1_125:
+	cmp	x0, #255
+	b.ls	LBB1_127
+	b	LBB1_159
+LBB1_126:
+	mov	x15, x5
+	cmp	x0, #255
+	b.hi	LBB1_159
+LBB1_127:
+	and	x17, x17, #0x3f
+	and	x2, x2, #0x3f
+	eor	x3, x3, #0x2
+	lsr	x2, x10, x2
+	and	x2, x2, #0x7
+	eor	x2, x2, x11
+	orr	x2, x2, x3
+	sub	x2, x2, #1
+	lsl	x17, x19, x17
+	bic	x17, x12, x17
+	sub	x16, x21, x16
+	madd	x16, x16, x27, x17
+	and	x16, x16, x28
+	neg	x16, x16
+	and	x16, x2, x16
+	eor	w14, w14, w14, lsr #1
+	tst	x14, #0x1
+	csel	x14, x15, x1, eq
+	add	x11, x11, #1
+	str	x14, [x22, x0, lsl #3]
+	add	x14, x0, x16, asr #63
+	add	x0, x14, #1
+	add	x13, x13, #5
+	cmp	x26, x11
+	b.ne	LBB1_122
+LBB1_128:
+	add	x13, x30, #1
+	ldr	x10, [sp, #128]
+	cmp	x13, x10
+	b.hs	LBB1_130
+	ldr	x10, [sp, #112]
+	cmp	x0, x10
+	b.lo	LBB1_120
+LBB1_130:
+	ldr	x10, [sp, #104]
+	add	x10, x10, x0
+	str	x10, [sp, #104]
+	str	x10, [sp, #152]
+	cbz	x0, LBB1_135
+	str	x13, [sp, #40]
+	lsl	x10, x0, #3
+	add	x3, x22, x10
+	subs	x10, x10, #8
+	ldr	x0, [sp, #64]
+	mov	x2, #31765
+	movk	x2, #32586, lsl #16
+	movk	x2, #31161, lsl #32
+	movk	x2, #40503, lsl #48
+	b.eq	LBB1_136
+	mov	x12, #0
+	lsr	x10, x10, #3
+	add	x11, x10, #1
+	and	x13, x11, #0x3ffffffffffffffe
+	add	x10, x22, x13, lsl #3
+	add	x14, x22, #8
+	and	x15, x11, #0x3ffffffffffffffe
+	ldr	x1, [sp, #48]
+LBB1_133:
+	ldp	x16, x17, [x14, #-8]
+	mul	x16, x16, x2
+	mul	x17, x17, x2
+	eor	x16, x16, x16, lsr #29
+	eor	x17, x17, x17, lsr #29
+	bic	x16, x16, x0
+	bic	x17, x17, x0
+	ldr	x16, [x6, x16, lsl #3]
+	ldr	x17, [x6, x17, lsl #3]
+	eor	x1, x16, x1
+	eor	x12, x17, x12
+	add	x14, x14, #16
+	subs	x15, x15, #2
+	b.ne	LBB1_133
+	eor	x1, x12, x1
+	cmp	x11, x13
+	b.ne	LBB1_137
+	b	LBB1_138
+LBB1_135:
+	ldr	x10, [sp, #32]
+	ldr	x12, [sp, #88]
+	b	LBB1_117
+LBB1_136:
+	mov	x10, x22
+	ldr	x1, [sp, #48]
+LBB1_137:
+	ldr	x11, [x10], #8
+	mul	x11, x11, x2
+	eor	x11, x11, x11, lsr #29
+	bic	x11, x11, x0
+	ldr	x11, [x6, x11, lsl #3]
+	eor	x1, x11, x1
+	cmp	x10, x3
+	b.ne	LBB1_137
+LBB1_138:
+	stp	x1, x3, [sp, #48]
+	mov	x14, x22
+	ldp	x12, x13, [sp, #88]
+	b	LBB1_141
+LBB1_139:
+	mov	w8, #1
+LBB1_140:
+	cmp	x14, x3
+	b.eq	LBB1_150
+LBB1_141:
+	ldr	x26, [x14], #8
+	cmn	x26, #1
+	b.eq	LBB1_146
+	mul	x10, x26, x2
+	eor	x10, x10, x10, lsr #29
+	bic	x10, x10, x0
+	ldr	x11, [x6, x10, lsl #3]
+	cmn	x11, #1
+	b.eq	LBB1_145
+LBB1_143:
+	cmp	x11, x26
+	b.eq	LBB1_140
+	add	x10, x10, #1
+	bic	x10, x10, x0
+	ldr	x11, [x6, x10, lsl #3]
+	cmn	x11, #1
+	b.ne	LBB1_143
+LBB1_145:
+	str	x26, [x6, x10, lsl #3]
+	add	x7, x7, #1
+	mov	x10, x8
+	b	LBB1_147
+LBB1_146:
+	mvn	w10, w8
+	and	x10, x10, #0x1
+	add	x7, x7, x10
+	mov	w10, #1
+	tbnz	w8, #0, LBB1_139
+LBB1_147:
+	ldur	x8, [x29, #-160]
+	cmp	x13, x8
+	b.eq	LBB1_149
+LBB1_148:
+	str	x26, [x12, x13, lsl #3]
+	add	x9, x13, #1
+	stur	x9, [x29, #-144]
+	mov	x13, x9
+	mov	x8, x10
+	b	LBB1_140
+LBB1_149:
+	sub	x0, x29, #160
+	stp	x7, x14, [sp, #80]
+	str	x13, [sp, #96]
+	str	w10, [sp, #76]
+	bl	__RNvMs7_NtCsknDr5v74dwp_5alloc7raw_vecINtB5_6RawVecyE8grow_oneCs7wjggd0gtep_9filtermc3
+	ldr	w10, [sp, #76]
+	ldp	x14, x13, [sp, #88]
+	ldp	x3, x0, [sp, #56]
+	mov	x2, #31765
+	movk	x2, #32586, lsl #16
+	movk	x2, #31161, lsl #32
+	movk	x2, #40503, lsl #48
+	ldr	x7, [sp, #80]
+	ldr	x6, [sp, #24]
+	ldur	x12, [x29, #-152]
+	b	LBB1_148
+LBB1_150:
+	str	x13, [sp, #96]
+	ldr	x26, [sp, #16]
+	ldp	x10, x13, [sp, #32]
+	b	LBB1_117
+LBB1_151:
+	mov	x24, x14
+	mov	x23, x11
+	mov	x21, x7
+	bl	__RNvMNtNtNtNtCslElat0oqjV8_3std3sys3pal4unix4timeNtB2_8Timespec3now
+	stur	x0, [x29, #-136]
+	stur	w1, [x29, #-128]
+	ldr	x8, [sp, #8]
+	stur	x8, [x29, #-120]
+	ldr	w8, [sp, #4]
+	stur	w8, [x29, #-112]
+	sub	x20, x29, #136
+	sub	x19, x29, #120
+	add	x0, sp, #176
+	sub	x1, x29, #136
+	sub	x2, x29, #120
+	bl	__RNvMNtNtNtNtCslElat0oqjV8_3std3sys3pal4unix4timeNtB2_8Timespec12sub_timespec
+	mov	x10, x21
+	ldr	w8, [sp, #176]
+	ldr	d0, [sp, #184]
+	ldr	s1, [sp, #192]
+	ucvtf	d0, d0
+	ucvtf	d1, d1
+	mov	x9, #225833675390976
+	movk	x9, #16845, lsl #48
+	fmov	d2, x9
+	fdiv	d1, d1, d2
+	fadd	d0, d1, d0
+	cmp	w8, #0
+	movi.2d	v1, #0000000000000000
+	fcsel	d8, d1, d0, ne
+	str	d8, [sp, #168]
+	stur	x21, [x29, #-136]
+	cbnz	x21, LBB1_154
+	ldr	x8, [sp, #48]
+	cmp	x8, #1
+	b.ne	LBB1_154
+Lloh6:
+	adrp	x0, l_anon.d6ff487609d11c32c0000927ad67527f.355@PAGE
+Lloh7:
+	add	x0, x0, l_anon.d6ff487609d11c32c0000927ad67527f.355@PAGEOFF
+	mov	w1, #3
+	bl	__RNvNtNtCslElat0oqjV8_3std2io5stdio6__print
+	mov	x10, x21
+LBB1_154:
+	mov	x8, #225833675390976
+	movk	x8, #16845, lsl #48
+	fmov	d0, x8
+	fmul	d0, d8, d0
+	ucvtf	d1, x10
+	fdiv	d0, d0, d1
+	stur	d0, [x29, #-120]
+Lloh8:
+	adrp	x8, __RNvXsd_NtNtNtCsaHfKWZq67oM_4core3fmt3num3impyNtB9_7Display3fmt@PAGE
+Lloh9:
+	add	x8, x8, __RNvXsd_NtNtNtCsaHfKWZq67oM_4core3fmt3num3impyNtB9_7Display3fmt@PAGEOFF
+	add	x9, sp, #144
+	stp	x9, x8, [sp, #176]
+	stp	x20, x8, [sp, #192]
+	add	x9, sp, #152
+	stp	x9, x8, [sp, #208]
+	add	x9, sp, #160
+	stp	x9, x8, [sp, #224]
+	add	x8, sp, #168
+Lloh10:
+	adrp	x9, __RNvXs7_NtNtCsaHfKWZq67oM_4core3fmt5floatdNtB7_7Display3fmt@PAGE
+Lloh11:
+	add	x9, x9, __RNvXs7_NtNtCsaHfKWZq67oM_4core3fmt5floatdNtB7_7Display3fmt@PAGEOFF
+	stp	x8, x9, [sp, #240]
+	stp	x19, x9, [sp, #256]
+Lloh12:
+	adrp	x0, l_anon.b69237996d9b73573bd6de9e3b8417af.7@PAGE
+Lloh13:
+	add	x0, x0, l_anon.b69237996d9b73573bd6de9e3b8417af.7@PAGEOFF
+	add	x1, sp, #176
+	bl	__RNvNtNtCslElat0oqjV8_3std2io5stdio6__print
+	mov	x0, x22
+	bl	_free
+	ldr	x8, [sp, #32]
+	cbz	x8, LBB1_156
+	ldr	x0, [sp, #120]
+	bl	_free
+LBB1_156:
+	cbz	x24, LBB1_158
+	mov	x0, x23
+	bl	_free
+LBB1_158:
+	ldr	x0, [sp, #24]
+	bl	_free
+	ldp	x29, x30, [sp, #432]
+	ldp	x20, x19, [sp, #416]
+	ldp	x22, x21, [sp, #400]
+	ldp	x24, x23, [sp, #384]
+	ldp	x26, x25, [sp, #368]
+	ldp	x28, x27, [sp, #352]
+	ldp	d9, d8, [sp, #336]
+	add	sp, sp, #448
+	ret
+LBB1_159:
+Lloh14:
+	adrp	x2, l_anon.b69237996d9b73573bd6de9e3b8417af.5@PAGE
+Lloh15:
+	add	x2, x2, l_anon.b69237996d9b73573bd6de9e3b8417af.5@PAGEOFF
+	mov	w1, #256
+	bl	__RNvNtCsaHfKWZq67oM_4core9panicking18panic_bounds_check
+LBB1_160:
+	sub	w8, w11, #48
+	cmp	w8, #10
+	mov	w8, #1
+	cinc	w8, w8, lo
+LBB1_161:
+	sturb	w8, [x29, #-160]
+Lloh16:
+	adrp	x0, l_anon.d6ff487609d11c32c0000927ad67527f.163@PAGE
+Lloh17:
+	add	x0, x0, l_anon.d6ff487609d11c32c0000927ad67527f.163@PAGEOFF
+Lloh18:
+	adrp	x3, l_anon.b69237996d9b73573bd6de9e3b8417af.8@PAGE
+Lloh19:
+	add	x3, x3, l_anon.b69237996d9b73573bd6de9e3b8417af.8@PAGEOFF
+Lloh20:
+	adrp	x4, l_anon.b69237996d9b73573bd6de9e3b8417af.2@PAGE
+Lloh21:
+	add	x4, x4, l_anon.b69237996d9b73573bd6de9e3b8417af.2@PAGEOFF
+	sub	x2, x29, #160
+	mov	w1, #43
+	bl	__RNvNtCsaHfKWZq67oM_4core6result13unwrap_failed
+LBB1_162:
+	sub	w8, w12, #48
+	cmp	w8, #10
+	mov	w8, #257
+	mov	w9, #513
+	csel	x24, x9, x8, lo
+	tbz	w24, #0, LBB1_86
+	b	LBB1_83
+LBB1_163:
+	mov	w8, #1
+	b	LBB1_161
+LBB1_164:
+	mov	w0, #8
+	mov	w1, #65536
+	bl	__RNvNtCsknDr5v74dwp_5alloc7raw_vec12handle_error
+LBB1_165:
+	mov	w0, #8
+	mov	x1, x22
+	bl	__RNvNtCsknDr5v74dwp_5alloc7raw_vec12handle_error
+LBB1_166:
+	mov	w0, #8
+	mov	w1, #2048
+	bl	__RNvNtCsknDr5v74dwp_5alloc7raw_vec12handle_error
+LBB1_167:
+	stp	x23, x19, [x29, #-160]
+	stur	x20, [x29, #-144]
+Ltmp3:
+Lloh22:
+	adrp	x0, l_anon.d6ff487609d11c32c0000927ad67527f.163@PAGE
+Lloh23:
+	add	x0, x0, l_anon.d6ff487609d11c32c0000927ad67527f.163@PAGEOFF
+Lloh24:
+	adrp	x3, l_anon.d6ff487609d11c32c0000927ad67527f.166@PAGE
+Lloh25:
+	add	x3, x3, l_anon.d6ff487609d11c32c0000927ad67527f.166@PAGEOFF
+Lloh26:
+	adrp	x4, l_anon.d6ff487609d11c32c0000927ad67527f.153@PAGE
+Lloh27:
+	add	x4, x4, l_anon.d6ff487609d11c32c0000927ad67527f.153@PAGEOFF
+	sub	x2, x29, #160
+	mov	w1, #43
+	bl	__RNvNtCsaHfKWZq67oM_4core6result13unwrap_failed
+Ltmp4:
+	b	LBB1_173
+LBB1_168:
+	stp	x23, x19, [x29, #-160]
+	stur	x20, [x29, #-144]
+Ltmp12:
+Lloh28:
+	adrp	x0, l_anon.d6ff487609d11c32c0000927ad67527f.163@PAGE
+Lloh29:
+	add	x0, x0, l_anon.d6ff487609d11c32c0000927ad67527f.163@PAGEOFF
+Lloh30:
+	adrp	x3, l_anon.d6ff487609d11c32c0000927ad67527f.166@PAGE
+Lloh31:
+	add	x3, x3, l_anon.d6ff487609d11c32c0000927ad67527f.166@PAGEOFF
+Lloh32:
+	adrp	x4, l_anon.d6ff487609d11c32c0000927ad67527f.153@PAGE
+Lloh33:
+	add	x4, x4, l_anon.d6ff487609d11c32c0000927ad67527f.153@PAGEOFF
+	sub	x2, x29, #160
+	mov	w1, #43
+	bl	__RNvNtCsaHfKWZq67oM_4core6result13unwrap_failed
+Ltmp13:
+	b	LBB1_173
+LBB1_169:
+	stp	x23, x19, [x29, #-160]
+	stur	x20, [x29, #-144]
+Ltmp0:
+Lloh34:
+	adrp	x0, l_anon.d6ff487609d11c32c0000927ad67527f.163@PAGE
+Lloh35:
+	add	x0, x0, l_anon.d6ff487609d11c32c0000927ad67527f.163@PAGEOFF
+Lloh36:
+	adrp	x3, l_anon.d6ff487609d11c32c0000927ad67527f.166@PAGE
+Lloh37:
+	add	x3, x3, l_anon.d6ff487609d11c32c0000927ad67527f.166@PAGEOFF
+Lloh38:
+	adrp	x4, l_anon.d6ff487609d11c32c0000927ad67527f.153@PAGE
+Lloh39:
+	add	x4, x4, l_anon.d6ff487609d11c32c0000927ad67527f.153@PAGEOFF
+	sub	x2, x29, #160
+	mov	w1, #43
+	bl	__RNvNtCsaHfKWZq67oM_4core6result13unwrap_failed
+Ltmp1:
+	b	LBB1_173
+LBB1_170:
+	stp	x23, x19, [x29, #-160]
+	stur	x20, [x29, #-144]
+Ltmp9:
+Lloh40:
+	adrp	x0, l_anon.d6ff487609d11c32c0000927ad67527f.163@PAGE
+Lloh41:
+	add	x0, x0, l_anon.d6ff487609d11c32c0000927ad67527f.163@PAGEOFF
+Lloh42:
+	adrp	x3, l_anon.d6ff487609d11c32c0000927ad67527f.166@PAGE
+Lloh43:
+	add	x3, x3, l_anon.d6ff487609d11c32c0000927ad67527f.166@PAGEOFF
+Lloh44:
+	adrp	x4, l_anon.d6ff487609d11c32c0000927ad67527f.153@PAGE
+Lloh45:
+	add	x4, x4, l_anon.d6ff487609d11c32c0000927ad67527f.153@PAGEOFF
+	sub	x2, x29, #160
+	mov	w1, #43
+	bl	__RNvNtCsaHfKWZq67oM_4core6result13unwrap_failed
+Ltmp10:
+	b	LBB1_173
+LBB1_171:
+	mov	w8, #0
+	b	LBB1_161
+LBB1_172:
+	stp	x23, x19, [x29, #-160]
+	stur	x20, [x29, #-144]
+Ltmp6:
+Lloh46:
+	adrp	x0, l_anon.d6ff487609d11c32c0000927ad67527f.163@PAGE
+Lloh47:
+	add	x0, x0, l_anon.d6ff487609d11c32c0000927ad67527f.163@PAGEOFF
+Lloh48:
+	adrp	x3, l_anon.d6ff487609d11c32c0000927ad67527f.166@PAGE
+Lloh49:
+	add	x3, x3, l_anon.d6ff487609d11c32c0000927ad67527f.166@PAGEOFF
+Lloh50:
+	adrp	x4, l_anon.d6ff487609d11c32c0000927ad67527f.153@PAGE
+Lloh51:
+	add	x4, x4, l_anon.d6ff487609d11c32c0000927ad67527f.153@PAGEOFF
+	sub	x2, x29, #160
+	mov	w1, #43
+	bl	__RNvNtCsaHfKWZq67oM_4core6result13unwrap_failed
+Ltmp7:
+LBB1_173:
+	brk	#0x1
+LBB1_174:
+	mov	w24, #257
+	b	LBB1_83
+LBB1_175:
+	mov	w24, #1
+	b	LBB1_83
+LBB1_176:
+Ltmp8:
+	mov	x19, x0
+	ldur	x8, [x29, #-160]
+	cbnz	x8, LBB1_181
+	b	LBB1_182
+LBB1_177:
+Ltmp11:
+	mov	x19, x0
+	ldur	x8, [x29, #-160]
+	cbnz	x8, LBB1_181
+	b	LBB1_182
+LBB1_178:
+Ltmp2:
+	mov	x19, x0
+	ldur	x8, [x29, #-160]
+	cbnz	x8, LBB1_181
+	b	LBB1_182
+LBB1_179:
+Ltmp14:
+	mov	x19, x0
+	ldur	x8, [x29, #-160]
+	cbnz	x8, LBB1_181
+	b	LBB1_182
+LBB1_180:
+Ltmp5:
+	mov	x19, x0
+	ldur	x8, [x29, #-160]
+	cbz	x8, LBB1_182
+LBB1_181:
+	ldur	x0, [x29, #-152]
+	bl	_free
+LBB1_182:
+	mov	x0, x19
+	bl	__Unwind_Resume
+	.loh AdrpAdd	Lloh4, Lloh5
+	.loh AdrpAdd	Lloh2, Lloh3
+	.loh AdrpAdd	Lloh0, Lloh1
+	.loh AdrpAdd	Lloh6, Lloh7
+	.loh AdrpAdd	Lloh12, Lloh13
+	.loh AdrpAdd	Lloh10, Lloh11
+	.loh AdrpAdd	Lloh8, Lloh9
+	.loh AdrpAdd	Lloh14, Lloh15
+	.loh AdrpAdd	Lloh20, Lloh21
+	.loh AdrpAdd	Lloh18, Lloh19
+	.loh AdrpAdd	Lloh16, Lloh17
+	.loh AdrpAdd	Lloh26, Lloh27
+	.loh AdrpAdd	Lloh24, Lloh25
+	.loh AdrpAdd	Lloh22, Lloh23
+	.loh AdrpAdd	Lloh32, Lloh33
+	.loh AdrpAdd	Lloh30, Lloh31
+	.loh AdrpAdd	Lloh28, Lloh29
+	.loh AdrpAdd	Lloh38, Lloh39
+	.loh AdrpAdd	Lloh36, Lloh37
+	.loh AdrpAdd	Lloh34, Lloh35
+	.loh AdrpAdd	Lloh44, Lloh45
+	.loh AdrpAdd	Lloh42, Lloh43
+	.loh AdrpAdd	Lloh40, Lloh41
+	.loh AdrpAdd	Lloh50, Lloh51
+	.loh AdrpAdd	Lloh48, Lloh49
+	.loh AdrpAdd	Lloh46, Lloh47
+Lfunc_end1:
+	.cfi_endproc

@@ -1,0 +1,309 @@
+{
+ "statistic": "median over the rounds, 95% percentile bootstrap interval (9,999 resamples); a ratio is of medians, with an independent two-sample bootstrap",
+ "machines": {
+  "m4max-mac": {
+   "cpu": "Apple M4 Max",
+   "cores": 16,
+   "kernel": "macOS 27.2.1 (Darwin 27.2.0)"
+  }
+ },
+ "programs": {
+  "climb": {
+   "summary": "The proved Lean checker after tuning: batches of 256 successors and a read-ahead pass before inserting, still proved",
+   "sources": [
+    "lean/climb/PackedProved.lean"
+   ]
+  },
+  "filtermc": {
+   "summary": "Rust as first written: each state packed into one 64-bit word, a flat open-addressing table of words, successors checked one at a time",
+   "sources": [
+    "rust/src/main.rs"
+   ]
+  },
+  "filtermc2": {
+   "summary": "Rust ported to the Lean climb's design: one-word states, a flat table, successors collected in a batch of 2,048 then inserted, indexing bounds-checked",
+   "sources": [
+    "rust/src/bin/filtermc2.rs"
+   ]
+  },
+  "filtermc3": {
+   "summary": "Rust ported with the climb's read-ahead: batches of 256, and a pass that touches each new state's table slot before inserting",
+   "sources": [
+    "rust/src/bin/filtermc3.rs"
+   ]
+  },
+  "filtermc4": {
+   "summary": "Rust ported with read-ahead and no bounds checks: every table index masked by the table's length, so the compiler drops the checks",
+   "sources": [
+    "rust/src/bin/filtermc4.rs"
+   ]
+  }
+ },
+ "experiments": {
+  "headline": {
+   "command": "nix run .#bench -- run headline && nix run .#bench -- check",
+   "variants": {
+    "Rust": {
+     "program": "filtermc"
+    },
+    "Rust ported": {
+     "program": "filtermc2"
+    },
+    "Rust ported, read-ahead": {
+     "program": "filtermc3"
+    },
+    "Rust tight": {
+     "program": "filtermc4"
+    },
+    "climb 2": {
+     "program": "climb"
+    }
+   }
+  }
+ },
+ "toolchains": {
+  "53ebba8d": {
+   "lean": "Lean (version 4.38.0-nightly-2026-12-15, arm64-apple-darwin24.6.0, commit b39a7016bb6c2435f10d81686009ca94f11d9e0e, Release)",
+   "leanc": "clang version 23.1.3 (https://github.com/llvm/llvm-project 0d261d1ca552c95a8f007e061c787ac7132fbcbc)",
+   "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+   "cc": "clang version 21.1.8",
+   "perf": "absent",
+   "python": "3.14.10"
+  }
+ },
+ "runs": {
+  "headline-2026-12-17T105124+0000.json": {
+   "experiment": "headline",
+   "machine": "m4max-mac",
+   "toolchain": "53ebba8d",
+   "started": "2026-12-17T10:51:24+00:00"
+  }
+ },
+ "measurements": {
+  "headline-2026-12-17T105124+0000.json": {
+   "Rust ported, read-ahead": {
+    "ns": {
+     "median": 41.9,
+     "low": 41.5,
+     "high": 42.6,
+     "min": 41.2,
+     "max": 44.7,
+     "n": 15
+    },
+    "multiplexed": {
+     "median": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 15
+    },
+    "states": {
+     "median": 1827936.0,
+     "low": 1827936.0,
+     "high": 1827936.0,
+     "min": 1827936.0,
+     "max": 1827936.0,
+     "n": 15
+    },
+    "transitions": {
+     "median": 6803688.0,
+     "low": 6803688.0,
+     "high": 6803688.0,
+     "min": 6803688.0,
+     "max": 6803688.0,
+     "n": 15
+    }
+   },
+   "Rust tight": {
+    "ns": {
+     "median": 36.3,
+     "low": 35.9,
+     "high": 36.8,
+     "min": 35.3,
+     "max": 38.0,
+     "n": 15
+    },
+    "multiplexed": {
+     "median": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 15
+    },
+    "states": {
+     "median": 1827936.0,
+     "low": 1827936.0,
+     "high": 1827936.0,
+     "min": 1827936.0,
+     "max": 1827936.0,
+     "n": 15
+    },
+    "transitions": {
+     "median": 6803688.0,
+     "low": 6803688.0,
+     "high": 6803688.0,
+     "min": 6803688.0,
+     "max": 6803688.0,
+     "n": 15
+    }
+   },
+   "Rust": {
+    "ns": {
+     "median": 69.5,
+     "low": 68.6,
+     "high": 72.4,
+     "min": 68.1,
+     "max": 74.7,
+     "n": 15
+    },
+    "multiplexed": {
+     "median": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 15
+    },
+    "states": {
+     "median": 1827936.0,
+     "low": 1827936.0,
+     "high": 1827936.0,
+     "min": 1827936.0,
+     "max": 1827936.0,
+     "n": 15
+    },
+    "transitions": {
+     "median": 6803688.0,
+     "low": 6803688.0,
+     "high": 6803688.0,
+     "min": 6803688.0,
+     "max": 6803688.0,
+     "n": 15
+    }
+   },
+   "Rust ported": {
+    "ns": {
+     "median": 38.1,
+     "low": 37.4,
+     "high": 39.1,
+     "min": 36.8,
+     "max": 40.5,
+     "n": 15
+    },
+    "multiplexed": {
+     "median": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 15
+    },
+    "states": {
+     "median": 1827936.0,
+     "low": 1827936.0,
+     "high": 1827936.0,
+     "min": 1827936.0,
+     "max": 1827936.0,
+     "n": 15
+    },
+    "transitions": {
+     "median": 6803688.0,
+     "low": 6803688.0,
+     "high": 6803688.0,
+     "min": 6803688.0,
+     "max": 6803688.0,
+     "n": 15
+    }
+   },
+   "climb 2": {
+    "ns": {
+     "median": 41.250897,
+     "low": 41.005698,
+     "high": 42.148449,
+     "min": 40.553116,
+     "max": 43.280075,
+     "n": 15
+    },
+    "multiplexed": {
+     "median": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 15
+    },
+    "states": {
+     "median": 1827936.0,
+     "low": 1827936.0,
+     "high": 1827936.0,
+     "min": 1827936.0,
+     "max": 1827936.0,
+     "n": 15
+    },
+    "transitions": {
+     "median": 6803688.0,
+     "low": 6803688.0,
+     "high": 6803688.0,
+     "min": 6803688.0,
+     "max": 6803688.0,
+     "n": 15
+    }
+   }
+  }
+ },
+ "claims": {
+  "headline_climb_vs_ported": {
+   "kind": "ratio",
+   "run": "headline-2026-12-17T105124+0000.json",
+   "metric": "ns",
+   "of": "climb 2",
+   "to": "Rust ported",
+   "exact": false,
+   "compares": "the tuned proved Lean against the plain Rust port, as wholes",
+   "stat": {
+    "median": 1.0827007086614173,
+    "low": 1.0550191282051282,
+    "high": 1.1096018882978724,
+    "min": 1.0013115061728395,
+    "max": 1.1760889945652173,
+    "n": 15
+   }
+  },
+  "headline_tight": {
+   "kind": "ratio",
+   "run": "headline-2026-12-17T105124+0000.json",
+   "metric": "ns",
+   "of": "Rust tight",
+   "to": "Rust ported, read-ahead",
+   "exact": false,
+   "change": "bounds",
+   "stat": {
+    "median": 0.8663484486873508,
+    "low": 0.8450704225352113,
+    "high": 0.8798076923076923,
+    "min": 0.7897091722595078,
+    "max": 0.9223300970873786,
+    "n": 15
+   }
+  },
+  "headline_climb_vs_tight": {
+   "kind": "ratio",
+   "run": "headline-2026-12-17T105124+0000.json",
+   "metric": "ns",
+   "of": "climb 2",
+   "to": "Rust tight",
+   "exact": false,
+   "change": "lang",
+   "stat": {
+    "median": 1.136388347107438,
+    "low": 1.1234135245901637,
+    "high": 1.161114297520661,
+    "min": 1.067187263157895,
+    "max": 1.226064447592068,
+    "n": 15
+   }
+  }
+ }
+}

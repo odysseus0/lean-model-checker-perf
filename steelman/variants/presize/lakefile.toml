@@ -1,0 +1,10 @@
+name = "peterson"
+version = "0.1.0"
+defaultTargets = ["peterson"]
+
+[[lean_lib]]
+name = "Peterson"
+
+[[lean_exe]]
+name = "peterson"
+root = "Main"

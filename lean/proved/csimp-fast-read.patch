@@ -1,0 +1,47 @@
+--- pt0/PackedLoop.lean	2026-12-17 01:52:31.401150544 +0000
++++ pt/PackedLoop.lean	2026-12-17 01:52:23.239524165 +0000
+@@ -40,6 +40,44 @@
+     (w >>> 24).toUInt8).set! (o + 4) (w >>> 32).toUInt8).set! (o + 5) (w >>> 40).toUInt8).set! (o + 6)
+     (w >>> 48).toUInt8).set! (o + 7) (w >>> 56).toUInt8
+ 
++theorem toUSize_toNat_of_lt {o : Nat} (h : o < USize.size) : o.toUSize.toNat = o :=
++  USize.toNat_ofNat_of_lt' h
++
++@[inline] def rdF (t : ByteArray) (o : Nat) : UInt64 :=
++  if h : o < USize.size ∧ o + 8 ≤ t.size then
++    t.ugetUInt64LE o.toUSize (by rw [toUSize_toNat_of_lt h.1]; exact h.2)
++  else rd t o
++
++@[inline] def wrF (t : ByteArray) (o : Nat) (w : UInt64) : ByteArray :=
++  if h : o < USize.size ∧ o + 8 ≤ t.size then
++    t.usetUInt64LE o.toUSize w (by rw [toUSize_toNat_of_lt h.1]; exact h.2)
++  else wr t o w
++
++@[csimp] theorem rd_eq_rdF : @rd = @rdF := by
++  funext t o
++  unfold rdF
++  split
++  · rename_i h
++    have e := toUSize_toNat_of_lt h.1
++    simp only [ByteArray.ugetUInt64LE, rd, e]
++    have g : ∀ k (hk : o + k < t.size), t.get! (o + k) = t[o + k] := by
++      intro k hk
++      show t.data[o + k]! = t.data[o + k]'hk
++      exact getElem!_pos t.data (o + k) hk
++    have h2 := h.2
++    rw [show t.get! o = t.get! (o + 0) from rfl, g 0 (by omega), g 1 (by omega), g 2 (by omega), g 3 (by omega),
++      g 4 (by omega), g 5 (by omega), g 6 (by omega), g 7 (by omega)]
++  · rfl
++
++@[csimp] theorem wr_eq_wrF : @wr = @wrF := by
++  funext t o w
++  unfold wrF
++  split
++  · rename_i h
++    have e := toUSize_toNat_of_lt h.1
++    simp only [ByteArray.usetUInt64LE, wr, e]
++  · rfl
++
+ @[inline] def pushW (t : ByteArray) (w : UInt64) : ByteArray :=
+   (((((((t.push w.toUInt8).push (w >>> 8).toUInt8).push (w >>> 16).toUInt8).push (w >>> 24).toUInt8).push
+     (w >>> 32).toUInt8).push (w >>> 40).toUInt8).push (w >>> 48).toUInt8).push (w >>> 56).toUInt8
