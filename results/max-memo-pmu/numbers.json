@@ -301,6 +301,12 @@
    "sources": [
     "steelman/variants/presize"
    ]
+  },
+  "window": {
+   "summary": "A C microbenchmark of the out-of-order window: two independent misses with a chosen number of instructions between them",
+   "sources": [
+    "window.c"
+   ]
   }
  },
  "experiments": {
@@ -740,6 +746,21 @@
     }
    }
   },
+  "window": {
+   "command": "nix run .#bench -- run window && nix run .#bench -- check",
+   "variants": {
+    "416 between": {
+     "program": "window",
+     "name": "416 instructions apart",
+     "summary": "Two independent pointer-chase misses with 416 no-op instructions between them"
+    },
+    "464 between": {
+     "program": "window",
+     "name": "464 instructions apart",
+     "summary": "Two independent pointer-chase misses with 464 no-op instructions between them"
+    }
+   }
+  },
   "shared_read": {
    "command": "nix run .#bench -- run shared_read && nix run .#bench -- check",
    "variants": {
@@ -988,6 +1009,12 @@
    "machine": "max-memo-pmu",
    "toolchain": "1501c558",
    "started": "2026-12-17T06:26:07+00:00"
+  },
+  "window-2026-12-18T102303+0000.json": {
+   "experiment": "window",
+   "machine": "max-memo-pmu",
+   "toolchain": "1501c558",
+   "started": "2026-12-18T10:23:03+00:00"
   },
   "shared_read-2026-12-17T111119+0000.json": {
    "experiment": "shared_read",
@@ -8383,6 +8410,140 @@
     }
    }
   },
+  "window-2026-12-18T102303+0000.json": {
+   "464 between": {
+    "ns": {
+     "median": 252.8,
+     "low": 246.39,
+     "high": 267.66,
+     "min": 246.39,
+     "max": 267.66,
+     "n": 5
+    },
+    "instructions": {
+     "median": 1200.171259,
+     "low": 1200.1710515,
+     "high": 1200.1713105,
+     "min": 1200.1710515,
+     "max": 1200.1713105,
+     "n": 5
+    },
+    "cycles": {
+     "median": 1664.957291,
+     "low": 1624.128296,
+     "high": 1706.1809,
+     "min": 1624.128296,
+     "max": 1706.1809,
+     "n": 5
+    },
+    "llc": {
+     "median": 4.4769055,
+     "low": 4.3784105,
+     "high": 4.529478,
+     "min": 4.3784105,
+     "max": 4.529478,
+     "n": 5
+    },
+    "l1d": {
+     "median": 4.7281865,
+     "low": 4.723936,
+     "high": 4.7344185,
+     "min": 4.723936,
+     "max": 4.7344185,
+     "n": 5
+    },
+    "ipc": {
+     "median": 0.7208420903572595,
+     "low": 0.7034255623187435,
+     "high": 0.7389633648128989,
+     "min": 0.7034255623187435,
+     "max": 0.7389633648128989,
+     "n": 5
+    },
+    "multiplexed": {
+     "median": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 5
+    },
+    "pressure": {
+     "median": 0.000602,
+     "low": 0.000421,
+     "high": 0.007926,
+     "min": 0.000421,
+     "max": 0.007926,
+     "n": 5
+    }
+   },
+   "416 between": {
+    "ns": {
+     "median": 151.63,
+     "low": 138.99,
+     "high": 156.47,
+     "min": 138.99,
+     "max": 156.47,
+     "n": 5
+    },
+    "instructions": {
+     "median": 1080.170948,
+     "low": 1080.1708735,
+     "high": 1080.17108,
+     "min": 1080.1708735,
+     "max": 1080.17108,
+     "n": 5
+    },
+    "cycles": {
+     "median": 992.3400005,
+     "low": 905.75325,
+     "high": 1010.7060185,
+     "min": 905.75325,
+     "max": 1010.7060185,
+     "n": 5
+    },
+    "llc": {
+     "median": 4.419635,
+     "low": 4.340577,
+     "high": 4.468882,
+     "min": 4.340577,
+     "max": 4.468882,
+     "n": 5
+    },
+    "l1d": {
+     "median": 4.7275645,
+     "low": 4.723818,
+     "high": 4.732284,
+     "min": 4.723818,
+     "max": 4.732284,
+     "n": 5
+    },
+    "ipc": {
+     "median": 1.0885089258275849,
+     "low": 1.0687292449322643,
+     "high": 1.192566408676977,
+     "min": 1.0687292449322643,
+     "max": 1.192566408676977,
+     "n": 5
+    },
+    "multiplexed": {
+     "median": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 5
+    },
+    "pressure": {
+     "median": 0.000639,
+     "low": 0.000439,
+     "high": 0.003425,
+     "min": 0.000439,
+     "max": 0.003425,
+     "n": 5
+    }
+   }
+  },
   "shared_read-2026-12-17T111119+0000.json": {
    "persistent k4": {
     "ns": {
@@ -11055,6 +11216,23 @@
     "min": 1.0007248045253005,
     "max": 1.001189781551662,
     "n": 3
+   }
+  },
+  "window_edge": {
+   "kind": "ratio",
+   "run": "window-2026-12-18T102303+0000.json",
+   "metric": "ns",
+   "of": "464 between",
+   "to": "416 between",
+   "exact": false,
+   "change": "gap",
+   "stat": {
+    "median": 1.6672162500824377,
+    "low": 1.6108519204959415,
+    "high": 1.818835887473919,
+    "min": 1.574678852176136,
+    "max": 1.9257500539607166,
+    "n": 5
    }
   },
   "mlp_independent": {

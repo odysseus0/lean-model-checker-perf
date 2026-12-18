@@ -31,6 +31,8 @@ def units(run: Run, variant: Variant, experiment: Experiment) -> float:
     """What one counter total is divided by: states, iterations or loads."""
     args = variant.args if variant.args is not None else experiment.args
     if experiment.per == "iter":
+        if "iters" in run.output:
+            return float(run.output["iters"])
         return float(args[0]) * float(args[2])
     if experiment.per == "load":
         return float(run.output.get("loads", "1"))

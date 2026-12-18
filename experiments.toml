@@ -45,6 +45,7 @@ PackedU64-O1 = { kind = "ir", dir = "lean", target = "PackedU64", opt = 1 }
 PackedU64-O2 = { kind = "ir", dir = "lean", target = "PackedU64", opt = 2 }
 PackedU64-O3 = { kind = "ir", dir = "lean", target = "PackedU64", opt = 3 }
 membench = { kind = "cc", target = "membench.c" }
+window = { kind = "cc", target = "window.c" }
 steelman = { kind = "lake", dir = "steelman", target = "peterson" }
 steelman-presize = { kind = "lake", dir = "steelman/variants/presize", target = "peterson" }
 steelman-loops = { kind = "lake", dir = "steelman/variants/loops", target = "peterson" }
@@ -233,6 +234,17 @@ variants = [
   { label = "NaturalMT", program = "naturalMT" },
 ]
 
+[experiments.window]
+title = "How far apart two misses can be and still overlap"
+memo = "Waiting on memory"
+rounds = 5
+args = []
+per = "iter"
+variants = [
+  { label = "416 between", program = "window", args = ["416"], factors = { gap = "416" }, name = "416 instructions apart", summary = "Two independent pointer-chase misses with 416 no-op instructions between them" },
+  { label = "464 between", program = "window", args = ["464"], factors = { gap = "464" }, name = "464 instructions apart", summary = "Two independent pointer-chase misses with 464 no-op instructions between them" },
+]
+
 [experiments.shared_read]
 title = "Reading a shared object writes its count"
 memo = "section 4"
@@ -364,6 +376,7 @@ packedshared = "proved Lean, table shared"
 climb = "proved Lean, tuned"
 climbPlain = "proved Lean, tuned, plain step"
 membench = "C memory loads"
+window = "C misses with a gap"
 steelman = "independent Lean checker"
 "steelman-presize" = "independent, presized"
 "steelman-loops" = "independent, loops rewritten"
@@ -416,6 +429,7 @@ packedshared = "The proved Lean checker keeping a second reference to its table,
 climb = "The proved Lean checker after tuning: batches of 256 successors and a read-ahead pass before inserting, still proved"
 climbPlain = "The tuned proved Lean checker with the step written field by field, as the plain Rust variants are: no word-level tricks"
 membench = "A C microbenchmark of memory loads"
+window = "A C microbenchmark of the out-of-order window: two independent misses with a chosen number of instructions between them"
 steelman = "A Lean checker written independently by another AI model from the specification alone"
 "steelman-presize" = "The independent Lean checker with its table sized ahead"
 "steelman-loops" = "The independent Lean checker with its inner loops rewritten to carry less mutable state"

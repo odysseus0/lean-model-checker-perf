@@ -19,6 +19,7 @@ pull = "pull-2026-12-17T061453+0000.json"
 shared_read = "shared_read-2026-12-17T111119+0000.json"
 silent_copy = "silent_copy-2026-12-18T035111+0000.json"
 steelman = "steelman-2026-12-17T060858+0000.json"
+window = "window-2026-12-18T102303+0000.json"
 
 [runs.m4max-mac]
 headline = "headline-2026-12-17T105124+0000.json"
@@ -97,6 +98,15 @@ experiment = "mlp"
 metric = "mlp"
 of = "pointer chase"
 band = { low = 0.95, high = 1.1 }
+
+[claims.window_edge]
+text = "Two independent misses overlap with 416 instructions between them and stop overlapping with 464, so the core's out-of-order window lies between."
+kind = "ratio"
+change = "gap"
+experiment = "window"
+of = "464 between"
+to = "416 between"
+band = { low = 1.3, high = 2.3 }
 
 [claims.mlp_independent]
 text = "Independent loads have about 46 misses in flight."
