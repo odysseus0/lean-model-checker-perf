@@ -184,7 +184,7 @@ showyourwork!, Luger et al. 2021), held to four rules:
 
 ## Requirements
 
-- Nix with flakes; everything else comes from [`flake.nix`](flake.nix)
+- Nix with flakes; everything else comes from [`flake.nix`](../flake.nix)
   (nixpkgs pinned in `flake.lock`) and the toolchain files. Disk: about
   6 GB (two Lean toolchains, Rust, the builds).
 - Linux with `perf_event_paranoid` at most 2 for the counters, and cgroup

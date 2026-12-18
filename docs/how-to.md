@@ -20,7 +20,7 @@ On a machine without perf or delegated cgroups (macOS included), add
 
 `run <experiment>` runs one experiment, `report` prints its table from the
 newest results file, and `check` gives its claims' verdicts. The
-[claims-to-commands table](../README.md#step-by-step-claims-to-commands)
+[evaluation instructions](../README.md#3-evaluation-instructions)
 names every experiment.
 
 ## Add a version or a model
