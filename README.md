@@ -52,7 +52,6 @@ transition counts (`counts`).
 | The example | With the compiler and flags fixed, the plainest layout alone is much slower than one machine word | `layout_at_o3` | 2 |
 | Waiting on memory | Flattening the table runs more instructions but misses less, so it takes less time | `flatten_instructions`, `ipc_packed_hash` | 1, 2 |
 | Waiting on memory | Packing the state into one word, with its table, cuts the time severalfold | `packing_whole` | 1 |
-| Waiting on memory | Independent loads keep many misses in flight at once | `mlp_independent` | 2 |
 | Waiting on memory | The core's out-of-order window holds between 416 and 464 instructions | `window_edge` | 2 |
 | An update that copies | Losing uniqueness turns an in-place update into a copy | `silent_copy` | 3 |
 | Threads that write what they only read | An owned read of a shared table slows as threads are added; borrowing it does not | `owned_read_threads`, `shared_read_k4` | 4 |
