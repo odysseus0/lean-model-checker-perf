@@ -15,7 +15,15 @@ COUNTER_NAMES = {
     "branch": ("branch-misses:u", "branch_misses"),
     "mab": ("r5f:u", "5f:0:0"),
     "mab_busy": ("r100005f:u", "5f:0:1"),
+    "not_halted": ("r76:u",),
+    "ret_ops": ("rc1:u",),
+    "disp_ops": ("r7aa:u",),
+    "fe_slots": ("r1000001a0:u",),
+    "be_slots": ("r100001ea0:u",),
+    "nr_not_complete": ("r2d6:u",),
+    "nr_load": ("ra2d6:u",),
 }
+DISPATCH_WIDTH = 8
 TIMERS = ("ns_per_state", "ns_per_iter", "ns_per_load")
 
 
@@ -25,7 +33,7 @@ def units(run: Run, variant: Variant, experiment: Experiment) -> float:
     if experiment.per == "iter":
         return float(args[0]) * float(args[2])
     if experiment.per == "load":
-        return 1.0
+        return float(run.output.get("loads", "1"))
     return float(run.output.get("states", "nan"))
 
 
@@ -49,10 +57,11 @@ def metrics(run: Run, variant: Variant, experiment: Experiment) -> dict[str, flo
     row["ipc"] = ins / cyc if ins is not None and cyc else None
     mab, busy = counter(run, "mab"), counter(run, "mab_busy")
     row["mlp"] = mab / busy if mab is not None and busy else None
+    row |= topdown(run)
     row["multiplexed"] = float(
         any(v < 100.0 for k, v in run.counters.items() if k.startswith("running:"))
     )
-    for key in ("states", "transitions"):
+    for key in ("states", "transitions", "bytes"):
         row[key] = float(run.output[key]) if key in run.output else None
     row["pressure"] = (
         float(run.executor["pressure-cpu-some"]) if "pressure-cpu-some" in run.executor else None
@@ -60,10 +69,30 @@ def metrics(run: Run, variant: Variant, experiment: Experiment) -> dict[str, flo
     return row
 
 
+def topdown(run: Run) -> dict[str, float | None]:
+    """Shares of dispatch slots, by Linux's amdzen5 PipelineL1 and PipelineL2 formulas."""
+    c = {k: counter(run, k) for k in COUNTER_NAMES}
+    out: dict[str, float | None] = dict.fromkeys(
+        ("retiring", "bad_spec", "frontend", "backend", "backend_memory", "backend_cpu")
+    )
+    if not c["not_halted"]:
+        return out
+    slots = DISPATCH_WIDTH * c["not_halted"]
+    if c["ret_ops"] is not None and c["disp_ops"] is not None and c["fe_slots"] is not None:
+        out["retiring"] = c["ret_ops"] / slots
+        out["bad_spec"] = (c["disp_ops"] - c["ret_ops"]) / slots
+        out["frontend"] = c["fe_slots"] / slots
+    if c["be_slots"] is not None and c["nr_load"] is not None and c["nr_not_complete"]:
+        backend = c["be_slots"] / slots
+        memory = backend * c["nr_load"] / c["nr_not_complete"]
+        out |= {"backend": backend, "backend_memory": memory, "backend_cpu": backend - memory}
+    return out
+
+
 def frame(result: Result, experiment: Experiment) -> pl.DataFrame:
     by_label = {v.label: v for v in experiment.variants}
     rows = [
-        {"round": r.round, "label": r.label, "exitcode": r.exitcode}
+        {"round": r.round, "label": by_label[r.label].part_of or r.label, "exitcode": r.exitcode}
         | metrics(r, by_label[r.label], experiment)
         for r in result.runs
         if r.label in by_label

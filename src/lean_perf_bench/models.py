@@ -35,9 +35,11 @@ class Variant(Frozen):
     args: list[str] | None = None
     cores: int = 1
     pad: int = 0
-    events: Literal["standard", "mlp", "self", "none"] | None = None
+    events: Literal["standard", "mlp", "slots", "stalls", "self", "none"] | None = None
     factors: dict[str, str] = {}
+    name: str = ""
     summary: str = ""
+    part_of: str = ""
 
 
 class Experiment(Frozen):
@@ -47,7 +49,7 @@ class Experiment(Frozen):
     memo: str
     rounds: int = Field(ge=1)
     args: list[str] = []
-    events: Literal["standard", "mlp", "self", "none"] = "standard"
+    events: Literal["standard", "mlp", "slots", "stalls", "self", "none"] = "standard"
     per: Literal["state", "iter", "load"] = "state"
     variants: list[Variant]
 
@@ -56,6 +58,9 @@ class Experiment(Frozen):
         labels = [v.label for v in self.variants]
         if len(set(labels)) != len(labels):
             raise ValueError(f"{self.title}: duplicate variant labels")
+        whole = {v.label for v in self.variants if not v.part_of}
+        if any(v.part_of and v.part_of not in whole for v in self.variants):
+            raise ValueError(f"{self.title}: part_of names no whole variant")
         return self
 
 
@@ -71,6 +76,12 @@ class Config(Frozen):
     experiments: dict[str, Experiment]
     factors: dict[str, dict[str, str]] = {}
     summaries: dict[str, str] = {}
+    names: dict[str, str] = {}
+
+    def name(self, experiment: str, label: str) -> str:
+        """A variant's short name for a reader: its own, else its program's."""
+        v = next(v for v in self.experiments[experiment].variants if v.label == label)
+        return v.name or self.names.get(v.program, "")
 
     def summary(self, experiment: str, label: str) -> str:
         """What a variant is, in plain words: its own summary, else its program's."""

@@ -1,5 +1,16 @@
 import PackedLoop
 
+@[inline] def PackedState.pc (s : PackedState) (i : UInt64) : UInt64 := (s.bits >>> (5 * i)) &&& 3
+@[inline] def PackedState.level (s : PackedState) (i : UInt64) : UInt64 := (s.bits >>> (5 * i + 2)) &&& 7
+@[inline] def PackedState.victim (s : PackedState) (n l : UInt64) : UInt64 := (s.bits >>> (5 * n + 3 * (l - 1))) &&& 7
+@[inline] def PackedState.setPc (s : PackedState) (i v : UInt64) : PackedState :=
+  ⟨(s.bits &&& ~~~(3 <<< (5 * i))) ||| (v <<< (5 * i))⟩
+@[inline] def PackedState.setLevel (s : PackedState) (i v : UInt64) : PackedState :=
+  ⟨(s.bits &&& ~~~(7 <<< (5 * i + 2))) ||| (v <<< (5 * i + 2))⟩
+@[inline] def PackedState.setVictim (s : PackedState) (n l v : UInt64) : PackedState :=
+  let sh := 5 * n + 3 * (l - 1)
+  ⟨(s.bits &&& ~~~(7 <<< sh)) ||| (v <<< sh)⟩
+
 theorem bufOff {b : ByteArray} {cap j : USize}
     (hsz : cap.toNat * 8 ≤ b.size) (hcap : cap.toNat * 8 ≤ 2 ^ 32) (hj : j < cap) :
     (j <<< 3).toNat + 8 ≤ b.size := by
@@ -40,7 +51,7 @@ def mkBuf (capNat : Nat) : U64Buf :=
     hsz := by rw [TF.PLoop.zeros_size, hcn]; exact Nat.le_refl _
     hcap := by rw [hcn]; exact hc.2 }
 
-@[noinline] def growAndPush (bytes : ByteArray) (cap len : USize) (v : UInt64) : U64Buf :=
+@[noinline] def growAndPush (bytes : ByteArray) (cap len : USize) (v : PackedState) : U64Buf :=
   let bytes2 := bytes ++ bytes
   let newCapNat := if cap.toNat == 0 then 1 else cap.toNat * 2
   if h : newCapNat * 8 ≤ bytes2.size ∧ newCapNat * 8 ≤ 2 ^ 32 ∧ len.toNat < newCapNat then
@@ -50,7 +61,7 @@ def mkBuf (capNat : Nat) : U64Buf :=
     have hsz2 : cap2.toNat * 8 ≤ bytes2.size := by rw [hcap2Nat]; exact h.1
     have hcap2 : cap2.toNat * 8 ≤ 2 ^ 32 := by rw [hcap2Nat]; exact h.2.1
     have hlen2 : len < cap2 := USize.lt_iff_toNat_lt.mpr (by rw [hcap2Nat]; exact h.2.2)
-    let bytes3 := bytes2.usetUInt64LE (len <<< 3) v (bufOff hsz2 hcap2 hlen2)
+    let bytes3 := bytes2.usetUInt64LE (len <<< 3) v.bits (bufOff hsz2 hcap2 hlen2)
     { bytes := bytes3, cap := cap2, len := len + 1,
       hsz := by rw [Lean.Runtime.Big.BigNat.size_usetUInt64LE]; exact hsz2,
       hcap := hcap2 }
@@ -68,7 +79,7 @@ partial def expandBatch
     (n pcMask : UInt64)
     (fBytes : ByteArray) (fLen : USize)
     (hfSz : fLen.toNat * 8 ≤ fBytes.size) (hfCap : fLen.toNat * 8 ≤ 2 ^ 32)
-    (j : USize) (s i : UInt64)
+    (j : USize) (s : PackedState) (i : UInt64)
     (bBytes : ByteArray) (bCap bLimit bLen : USize)
     (hbSz : bCap.toNat * 8 ≤ bBytes.size) (hbCap : bCap.toNat * 8 ≤ 2 ^ 32)
     (viol : UInt64) : ExpandOut :=
@@ -76,8 +87,8 @@ partial def expandBatch
     let j' := j + 1
     if hj : j' < fLen then
       if bLen < bLimit then
-        let s' := fBytes.ugetUInt64LE (j' <<< 3) (bufOff hfSz hfCap hj)
-        let m := s' &&& (s' >>> 1) &&& pcMask
+        let s' : PackedState := ⟨fBytes.ugetUInt64LE (j' <<< 3) (bufOff hfSz hfCap hj)⟩
+        let m := s'.bits &&& (s'.bits >>> 1) &&& pcMask
         let viol' := if (m &&& (m - 1)) != 0 then viol + 1 else viol
         expandBatch n pcMask fBytes fLen hfSz hfCap j' s' 0 bBytes bCap bLimit bLen hbSz hbCap viol'
       else
@@ -87,23 +98,23 @@ partial def expandBatch
   else
     if hb : bLen < bCap then
       let sh := 5 * i
-      let pc := (s >>> sh) &&& 3
-      let l := (s >>> (sh + 2)) &&& 7
+      let pc := s.pc i
+      let l := s.level i
       let vsh := 5 * n + 3 * (l - 1)
-      let vic := (s >>> vsh) &&& 7
+      let vic := s.victim n l
       let lvlMask := pcMask * 7
-      let others := ((s >>> 2) &&& lvlMask) &&& ~~~(7 <<< sh)
+      let others := ((s.bits >>> 2) &&& lvlMask) &&& ~~~(7 <<< sh)
       let conflBits := (others + pcMask * ((8 : UInt64) - l)) &&& (pcMask <<< 3)
       let notPc2OrVic := (pc ^^^ 2) ||| (vic ^^^ i)
       let blockedBit := ((notPc2OrVic - 1) &&& ((0 : UInt64) - conflBits)) >>> 63
-      let tClear := s &&& ~~~(31 <<< sh)
+      let tClear := s.bits &&& ~~~(31 <<< sh)
       let tInc := tClear ||| ((((l + 1) <<< 2) ||| 1) <<< sh)
-      let t1 := ((s &&& ~~~(7 <<< vsh)) ||| (i <<< vsh)) ^^^ (3 <<< sh)
-      let t2 := if l == n - 1 then s ||| (3 <<< sh) else tInc
+      let t1 := ((s.bits &&& ~~~(7 <<< vsh)) ||| (i <<< vsh)) ^^^ (3 <<< sh)
+      let t2 := if l == n - 1 then s.bits ||| (3 <<< sh) else tInc
       let t03 := if pc == 0 then tInc else tClear
       let t12 := if pc == 1 then t1 else t2
-      let t := if ((pc ^^^ (pc >>> 1)) &&& 1) == 0 then t03 else t12
-      let bBytes' := bBytes.usetUInt64LE (bLen <<< 3) t (bufOff hbSz hbCap hb)
+      let t : PackedState := ⟨if ((pc ^^^ (pc >>> 1)) &&& 1) == 0 then t03 else t12⟩
+      let bBytes' := bBytes.usetUInt64LE (bLen <<< 3) t.bits (bufOff hbSz hbCap hb)
       let bLen' := bLen + (1 - blockedBit).toUSize
       expandBatch n pcMask fBytes fLen hfSz hfCap j s (i + 1) bBytes' bCap bLimit bLen'
         (by rw [Lean.Runtime.Big.BigNat.size_usetUInt64LE]; exact hbSz) hbCap viol
@@ -119,7 +130,7 @@ partial def prefetchBatch
     (htSz : (tMask.toNat + 1) * 8 ≤ tData.size) (htCap : (tMask.toNat + 1) * 8 ≤ 2 ^ 32)
     (m : USize) (acc : UInt64) : UInt64 :=
   if hm : m < bLen then
-    let t := bBytes.ugetUInt64LE (m <<< 3) (bufOff hbSz hbCap hm)
+    let t : PackedState := ⟨bBytes.ugetUInt64LE (m <<< 3) (bufOff hbSz hbCap hm)⟩
     let x := (TF.PLoop.PRec.hash t).toUSize
     let v := tData.ugetUInt64LE ((x &&& tMask) <<< 3) (maskOff htSz htCap)
     prefetchBatch bBytes bLen hbSz hbCap tData tMask htSz htCap (m + 1) (acc ^^^ v)
@@ -141,7 +152,7 @@ partial def insertBatch
     (nBytes : ByteArray) (nCap nLen : USize)
     (hnSz : nCap.toNat * 8 ≤ nBytes.size) (hnCap : nCap.toNat * 8 ≤ 2 ^ 32) : InsertOut :=
   if hm : m < bLen then
-    let t := bBytes.ugetUInt64LE (m <<< 3) (bufOff hbSz hbCap hm)
+    let t : PackedState := ⟨bBytes.ugetUInt64LE (m <<< 3) (bufOff hbSz hbCap hm)⟩
     let table : TF.PLoop.Tbl :=
       { data := tData, mask := tMask, count := tCount, hasSent := tHasSent, hsz := htSz, hcap := htCap }
     match table.insert t with
@@ -151,7 +162,7 @@ partial def insertBatch
         nBytes nCap nLen hnSz hnCap
     | some (⟨d', m', c', hs', hsz', hcap'⟩, true) =>
       if hn : nLen < nCap then
-        let nBytes' := nBytes.usetUInt64LE (nLen <<< 3) t (bufOff hnSz hnCap hn)
+        let nBytes' := nBytes.usetUInt64LE (nLen <<< 3) t.bits (bufOff hnSz hnCap hn)
         insertBatch bBytes bLen hbSz hbCap (m + 1)
           d' m' c' hs' hsz' hcap'
           nBytes' nCap (nLen + 1)
@@ -183,8 +194,8 @@ partial def levelBatched
     (table : TF.PLoop.Tbl) (next batch : U64Buf)
     (transitions viol acc : UInt64) : LevelOut :=
   if hj : j < fLen then
-    let s0 := fBytes.ugetUInt64LE (j <<< 3) (bufOff hfSz hfCap hj)
-    let m := s0 &&& (s0 >>> 1) &&& pcMask
+    let s0 : PackedState := ⟨fBytes.ugetUInt64LE (j <<< 3) (bufOff hfSz hfCap hj)⟩
+    let m := s0.bits &&& (s0.bits >>> 1) &&& pcMask
     let viol0 := if (m &&& (m - 1)) != 0 then viol + 1 else viol
     let ⟨bBytes, bCap, _, hbSz, hbCap⟩ := batch
     let eo := expandBatch n pcMask fBytes fLen hfSz hfCap j s0 0 bBytes bCap bLimit 0 hbSz hbCap viol0
@@ -235,12 +246,13 @@ def main (args : List String) : IO Unit := do
   let capBits := (args.getD 1 "26").toNat!
   let cap := 1 <<< capBits
   let t0 ← IO.monoNanosNow
-  let table := (TF.PLoop.Tbl.empty 8 cap).insert (0 : UInt64) |>.get!.1
+  let init : PackedState := ⟨0⟩
+  let table := (TF.PLoop.Tbl.empty 8 cap).insert init |>.get!.1
   let f0 := mkBuf 8192
   let f1 :=
     if h : (0 : USize) < f0.cap then
       { f0 with
-        bytes := f0.bytes.usetUInt64LE ((0 : USize) <<< 3) 0 (bufOff f0.hsz f0.hcap h),
+        bytes := f0.bytes.usetUInt64LE ((0 : USize) <<< 3) init.bits (bufOff f0.hsz f0.hcap h),
         len := 1,
         hsz := by rw [Lean.Runtime.Big.BigNat.size_usetUInt64LE]; exact f0.hsz }
     else f0

@@ -44,7 +44,7 @@ def test_factor_bases_exist():
 def test_distinct_commands_have_distinct_factors(experiment):
     seen: dict[tuple, str] = {}
     for v in CONFIG.experiments[experiment].variants:
-        if v.program not in CONFIG.factors:
+        if v.program not in CONFIG.factors or v.part_of:
             continue
         key = tuple(sorted(CONFIG.variant_factors(experiment, v.label).items()))
         assert key not in seen, f"{v.label} and {seen[key]} share every factor"

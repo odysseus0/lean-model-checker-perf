@@ -1,11 +1,11 @@
 [receipts.one_field_raw]
-claim = "St.setPc compiles to a function of three uint64_t to a uint64_t, with no object"
+claim = "PackedState.setPc compiles to a function of three uint64_t to a uint64_t, with no object"
 memo = "section 1, the mechanism"
 kind = "c"
 module = "Layout"
-select = ["lp_bench_St_setPc"]
+select = ["lp_bench_PackedState_setPc"]
 check = '''
-CHECK-LABEL: uint64_t lp_bench_St_setPc(uint64_t {{[^,]+}}, uint64_t {{[^,]+}}, uint64_t {{[^)]+}}){
+CHECK-LABEL: uint64_t lp_bench_PackedState_setPc(uint64_t {{[^,]+}}, uint64_t {{[^,]+}}, uint64_t {{[^)]+}}){
 CHECK-NOT: lean_object
 CHECK: return
 CHECK-NEXT: }
@@ -16,9 +16,9 @@ claim = "A structure with two UInt64 fields is a heap object: setPc takes and re
 memo = "section 1, the mechanism"
 kind = "c"
 module = "Layout"
-select = ["lp_bench_St2_setPc"]
+select = ["lp_bench_PackedStatePair_setPc"]
 check = '''
-CHECK-LABEL: lean_object* lp_bench_St2_setPc(lean_object*
+CHECK-LABEL: lean_object* lp_bench_PackedStatePair_setPc(lean_object*
 CHECK: lean_ctor_get_uint64
 CHECK: lean_is_exclusive
 CHECK: lean_alloc_ctor(0, 0, 16)

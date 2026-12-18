@@ -81,8 +81,10 @@ def collect(
             n: {
                 "command": command(n),
                 "variants": {
-                    v.label: {"program": v.program} | ({"summary": v.summary} if v.summary else {})
+                    v.label: {"program": v.program, "name": config.name(n, v.label)}
+                    | ({"summary": v.summary} if v.summary else {})
                     for v in config.experiments[n].variants
+                    if not v.part_of
                 },
             }
             for n in pinned

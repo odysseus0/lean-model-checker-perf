@@ -223,6 +223,61 @@ instance : PRecLaws UInt64 where
     · rename_i heq; simpa using heq
     · split at hp <;> cases hp
 
+instance : PRecLaws PackedState where
+  nw_pos := by simp [PRec.nw]
+  nw_bound := by simp [PRec.nw]
+  eqAt_iff := by intro ⟨b⟩ d o; simp [PRec.eqAt, PRec.readAt]
+  readAt_write := by
+    intro ⟨b⟩ d o h; simp only [PRec.nw] at h
+    simp only [PRec.readAt, PRec.writeAt]; congr 1; rdw
+  frame_write := by
+    intro ⟨b⟩ d o j h hj; simp only [PRec.nw] at h hj
+    simp only [PRec.writeAt]; gout
+  readAt_congr := by
+    intro d d' o h; simp only [PRec.nw] at h
+    simp only [PRec.readAt]; congr 1
+    exact rd_congr _ _ _ (fun j h1 h2 => h j h1 (by omega))
+  size_write := by intro ⟨b⟩ d o; simp [PRec.writeAt, size_wr]
+  readAtU_eq := by
+    intro d o h
+    simp only [PRec.readAtU, PRec.readAt, Nat.add_zero]
+    rw [ugetUInt64LE_eq_rd d o h]
+  writeAtU_eq := by
+    intro ⟨b⟩ d o h
+    simp only [PRec.writeAtU, PRec.writeAt, Nat.add_zero]
+    exact usetUInt64LE_eq_wr d o b h
+  eqAtU_eq := by
+    intro ⟨b⟩ d o h
+    simp only [PRec.eqAtU, PRec.eqAt, Nat.add_zero]
+    rw [ugetUInt64LE_eq_rd d o h]
+  isSent_iff := by intro ⟨b⟩; simp [PRec.isSent, PRec.sent]
+  readAt_ones := by
+    intro d o h; simp only [PRec.nw] at h
+    simp only [PRec.readAt, PRec.sent, Nat.add_zero]
+    congr 1
+    exact rd_ones d o (fun j h1 h2 => h j h1 (by omega))
+  isEmptyAt_iff := by intro d o; simp [PRec.isEmptyAt, PRec.readAt, PRec.sent]
+  isEmptyAtU_eq := by
+    intro d o h
+    simp only [PRec.isEmptyAtU, PRec.isEmptyAt, Nat.add_zero]
+    rw [ugetUInt64LE_eq_rd d o h]
+  probeSlotU_empty := by
+    intro ⟨b⟩ d o h hp
+    simp only [PRec.probeSlotU, PRec.readAt, PRec.sent, Nat.add_zero] at hp ⊢
+    rw [← ugetUInt64LE_eq_rd d o h]
+    split at hp
+    · cases hp
+    · split at hp
+      · rename_i hs; congr 1; simpa using hs
+      · cases hp
+  probeSlotU_found := by
+    intro ⟨b⟩ d o h hp
+    simp only [PRec.probeSlotU, PRec.readAt, Nat.add_zero] at hp ⊢
+    rw [← ugetUInt64LE_eq_rd d o h]
+    split at hp
+    · rename_i heq; congr 1; simpa using heq
+    · split at hp <;> cases hp
+
 
 /-! ## The table -/
 

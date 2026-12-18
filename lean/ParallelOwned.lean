@@ -1,12 +1,18 @@
 import Std.Sync.Channel
-@[inline] def pcOf (s : UInt64) (i : UInt64) : UInt64 := (s >>> (5 * i)) &&& 3
-@[inline] def levelOf (s : UInt64) (i : UInt64) : UInt64 := (s >>> (5 * i + 2)) &&& 7
-@[inline] def victimOf (n s l : UInt64) : UInt64 := (s >>> (5 * n + 3 * (l - 1))) &&& 7
-@[inline] def setPc (s i v : UInt64) : UInt64 := (s &&& ~~~(3 <<< (5 * i))) ||| (v <<< (5 * i))
-@[inline] def setLevel (s i v : UInt64) : UInt64 := (s &&& ~~~(7 <<< (5 * i + 2))) ||| (v <<< (5 * i + 2))
-@[inline] def setVictim (n s l v : UInt64) : UInt64 :=
+
+structure PackedState where
+  bits : UInt64
+
+@[inline] def PackedState.pc (s : PackedState) (i : UInt64) : UInt64 := (s.bits >>> (5 * i)) &&& 3
+@[inline] def PackedState.level (s : PackedState) (i : UInt64) : UInt64 := (s.bits >>> (5 * i + 2)) &&& 7
+@[inline] def PackedState.victim (s : PackedState) (n l : UInt64) : UInt64 := (s.bits >>> (5 * n + 3 * (l - 1))) &&& 7
+@[inline] def PackedState.setPc (s : PackedState) (i v : UInt64) : PackedState :=
+  ⟨(s.bits &&& ~~~(3 <<< (5 * i))) ||| (v <<< (5 * i))⟩
+@[inline] def PackedState.setLevel (s : PackedState) (i v : UInt64) : PackedState :=
+  ⟨(s.bits &&& ~~~(7 <<< (5 * i + 2))) ||| (v <<< (5 * i + 2))⟩
+@[inline] def PackedState.setVictim (s : PackedState) (n l v : UInt64) : PackedState :=
   let sh := 5 * n + 3 * (l - 1)
-  (s &&& ~~~(7 <<< sh)) ||| (v <<< sh)
+  ⟨(s.bits &&& ~~~(7 <<< sh)) ||| (v <<< sh)⟩
 
 @[inline] def mix (x : UInt64) : UInt64 :=
   let h := x * 0x9E3779B97F4A7C15
@@ -52,20 +58,20 @@ partial def probe (table : Tbl) (key : UInt64) (i : USize) : Tbl × Bool :=
   else if v == key then (table, false)
   else probe table key ((i + 1) &&& table.mask)
 
-@[inline] def insert (table : Tbl) (s : UInt64) : Tbl × Bool :=
-  probe table (s + 1) ((mix s).toUSize &&& table.mask)
+@[inline] def insert (table : Tbl) (s : PackedState) : Tbl × Bool :=
+  probe table (s.bits + 1) ((mix s.bits).toUSize &&& table.mask)
 
-partial def conflict (n s i l k : UInt64) : Bool :=
+partial def conflict (n : UInt64) (s : PackedState) (i l k : UInt64) : Bool :=
   if k == n then false
-  else if k != i && levelOf s k >= l then true
+  else if k != i && s.level k >= l then true
   else conflict n s i l (k + 1)
 
-partial def critCount (n s i acc : UInt64) : UInt64 :=
-  if i == n then acc else critCount n s (i + 1) (if pcOf s i == 3 then acc + 1 else acc)
+partial def critCount (n : UInt64) (s : PackedState) (i acc : UInt64) : UInt64 :=
+  if i == n then acc else critCount n s (i + 1) (if s.pc i == 3 then acc + 1 else acc)
 
 
 
-@[inline] def shardOf (k : Nat) (s : UInt64) : Nat := ((mix s) >>> 40).toNat % k
+@[inline] def shardOf (k : Nat) (s : PackedState) : Nat := ((mix s.bits) >>> 40).toNat % k
 
 structure Report where
   bufs : Array (Array Nat)
@@ -80,29 +86,29 @@ structure Work where
   transitions : Nat
   viol : Nat
 
-@[inline] def route (k : Nat) (t : UInt64) (w : Work) : Work :=
+@[inline] def route (k : Nat) (t : PackedState) (w : Work) : Work :=
   let ⟨table, bufs, tr, v⟩ := w
-  ⟨table, bufs.modify (shardOf k t) (·.push t.toNat), tr + 1, v⟩
+  ⟨table, bufs.modify (shardOf k t) (·.push t.bits.toNat), tr + 1, v⟩
 
-partial def expand (k : Nat) (n s i : UInt64) (w : Work) : Work :=
+partial def expand (k : Nat) (n : UInt64) (s : PackedState) (i : UInt64) (w : Work) : Work :=
   if i == n then w else
-  let pc := pcOf s i
+  let pc := s.pc i
   let w :=
-    if pc == 0 then route k (setPc (setLevel s i 1) i 1) w
+    if pc == 0 then route k ((s.setLevel i 1).setPc i 1) w
     else if pc == 1 then
-      let l := levelOf s i
-      route k (setPc (setVictim n s l i) i 2) w
+      let l := s.level i
+      route k ((s.setVictim n l i).setPc i 2) w
     else if pc == 2 then
-      let l := levelOf s i
-      if conflict n s i l 0 && victimOf n s l == i then w
-      else if l == n - 1 then route k (setPc s i 3) w
-      else route k (setPc (setLevel s i (l + 1)) i 1) w
-    else route k (setPc (setLevel s i 0) i 0) w
+      let l := s.level i
+      if conflict n s i l 0 && s.victim n l == i then w
+      else if l == n - 1 then route k (s.setPc i 3) w
+      else route k ((s.setLevel i (l + 1)).setPc i 1) w
+    else route k ((s.setLevel i 0).setPc i 0) w
   expand k n s (i + 1) w
 
 partial def absorb (k : Nat) (n : UInt64) (buf : Array Nat) (i : Nat) (w : Work) (fresh : Nat) : Work × Nat :=
   if h : i < buf.size then
-    let s := buf[i].toUInt64
+    let s : PackedState := ⟨buf[i].toUInt64⟩
     let ⟨table, bufs, tr, v⟩ := w
     let (table, isNew) := insert table s
     let w : Work := ⟨table, bufs, tr, v⟩
@@ -145,9 +151,10 @@ def main (args : List String) : IO Unit := do
         workerLoop k n inbox outbox ⟨bytes, m, h.1, h.2⟩
       else pure ()
     workers := workers.push t
-  let j0 := shardOf k 0
+  let init : PackedState := ⟨0⟩
+  let j0 := shardOf k init
   for (inbox, j) in inboxes.zipIdx do
-    inbox.send (some (if j == j0 then #[#[0]] else #[]))
+    inbox.send (some (if j == j0 then #[#[init.bits.toNat]] else #[]))
   let mut count := 0
   let mut transitions := 0
   let mut viol := 0

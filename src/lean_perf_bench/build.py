@@ -11,11 +11,22 @@ from pathlib import Path
 
 from lean_perf_bench.models import Config, Machine, Program
 
-EXPECTED_AXIOMS = [
-    "'TF.PLoopProof.run_sound' depends on axioms: [propext, Classical.choice, Quot.sound]",
-    "'TF.PLoopProof.runW_sound' depends on axioms: [propext, Classical.choice, Quot.sound]",
-    "'TF.PLoop.tblVSet' depends on axioms: [propext, Classical.choice, Quot.sound]",
-]
+STANDARD_AXIOMS = "[propext, Classical.choice, Quot.sound]"
+LOOP_THEOREMS = ["TF.PLoopProof.run_sound", "TF.PLoopProof.runW_sound", "TF.PLoop.tblVSet"]
+EXPECTED_THEOREMS = {
+    "proved": [
+        *LOOP_THEOREMS,
+        "driver_sound",
+        "driver_refines_runW",
+        "peterson_sound",
+        "packedproved_sound",
+    ],
+    "climb": [*LOOP_THEOREMS, "peterson_sound", "packedplain_sound"],
+}
+
+
+def expected_axioms(package: str) -> list[str]:
+    return [f"'{t}' depends on axioms: {STANDARD_AXIOMS}" for t in EXPECTED_THEOREMS[package]]
 
 
 def sh(argv: list[str], cwd: Path) -> str:
@@ -66,10 +77,10 @@ def axioms(root: Path, packages: tuple[str, ...] = PROVED) -> None:
         d = root / "lean" / package
         sh(["lake", "build"], d)
         got = sh(["lake", "env", "lean", "Axioms.lean"], d).splitlines()
-        if got != EXPECTED_AXIOMS:
+        if got != expected_axioms(package):
             raise SystemExit(f"axiom check failed in lean/{package}:\n" + "\n".join(got))
         print(
-            f"axioms: lean/{package}'s three soundness results use only propext, Classical.choice, Quot.sound"
+            f"axioms: lean/{package}'s {len(EXPECTED_THEOREMS[package])} soundness results use only propext, Classical.choice, Quot.sound"
         )
 
 

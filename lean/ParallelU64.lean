@@ -1,11 +1,16 @@
-@[inline] def pcOf (s : UInt64) (i : UInt64) : UInt64 := (s >>> (5 * i)) &&& 3
-@[inline] def levelOf (s : UInt64) (i : UInt64) : UInt64 := (s >>> (5 * i + 2)) &&& 7
-@[inline] def victimOf (n s l : UInt64) : UInt64 := (s >>> (5 * n + 3 * (l - 1))) &&& 7
-@[inline] def setPc (s i v : UInt64) : UInt64 := (s &&& ~~~(3 <<< (5 * i))) ||| (v <<< (5 * i))
-@[inline] def setLevel (s i v : UInt64) : UInt64 := (s &&& ~~~(7 <<< (5 * i + 2))) ||| (v <<< (5 * i + 2))
-@[inline] def setVictim (n s l v : UInt64) : UInt64 :=
+structure PackedState where
+  bits : UInt64
+
+@[inline] def PackedState.pc (s : PackedState) (i : UInt64) : UInt64 := (s.bits >>> (5 * i)) &&& 3
+@[inline] def PackedState.level (s : PackedState) (i : UInt64) : UInt64 := (s.bits >>> (5 * i + 2)) &&& 7
+@[inline] def PackedState.victim (s : PackedState) (n l : UInt64) : UInt64 := (s.bits >>> (5 * n + 3 * (l - 1))) &&& 7
+@[inline] def PackedState.setPc (s : PackedState) (i v : UInt64) : PackedState :=
+  ⟨(s.bits &&& ~~~(3 <<< (5 * i))) ||| (v <<< (5 * i))⟩
+@[inline] def PackedState.setLevel (s : PackedState) (i v : UInt64) : PackedState :=
+  ⟨(s.bits &&& ~~~(7 <<< (5 * i + 2))) ||| (v <<< (5 * i + 2))⟩
+@[inline] def PackedState.setVictim (s : PackedState) (n l v : UInt64) : PackedState :=
   let sh := 5 * n + 3 * (l - 1)
-  (s &&& ~~~(7 <<< sh)) ||| (v <<< sh)
+  ⟨(s.bits &&& ~~~(7 <<< sh)) ||| (v <<< sh)⟩
 
 @[inline] def mix (x : UInt64) : UInt64 :=
   let h := x * 0x9E3779B97F4A7C15
@@ -51,66 +56,66 @@ partial def probe (table : Tbl) (key : UInt64) (i : USize) : Tbl × Bool :=
   else if v == key then (table, false)
   else probe table key ((i + 1) &&& table.mask)
 
-@[inline] def insert (table : Tbl) (s : UInt64) : Tbl × Bool :=
-  probe table (s + 1) ((mix s).toUSize &&& table.mask)
+@[inline] def insert (table : Tbl) (s : PackedState) : Tbl × Bool :=
+  probe table (s.bits + 1) ((mix s.bits).toUSize &&& table.mask)
 
-partial def conflict (n s i l k : UInt64) : Bool :=
+partial def conflict (n : UInt64) (s : PackedState) (i l k : UInt64) : Bool :=
   if k == n then false
-  else if k != i && levelOf s k >= l then true
+  else if k != i && s.level k >= l then true
   else conflict n s i l (k + 1)
 
-partial def critCount (n s i acc : UInt64) : UInt64 :=
-  if i == n then acc else critCount n s (i + 1) (if pcOf s i == 3 then acc + 1 else acc)
+partial def critCount (n : UInt64) (s : PackedState) (i acc : UInt64) : UInt64 :=
+  if i == n then acc else critCount n s (i + 1) (if s.pc i == 3 then acc + 1 else acc)
 
 
-@[inline] def shardOf (k : Nat) (s : UInt64) : Nat := ((mix s) >>> 40).toNat % k
+@[inline] def shardOf (k : Nat) (s : PackedState) : Nat := ((mix s.bits) >>> 40).toNat % k
 
 structure Out where
-  bufs : Array (Array UInt64)
+  bufs : Array (Array PackedState)
   transitions : Nat
   viol : Nat
 
-@[inline] def route (k : Nat) (t : UInt64) (o : Out) : Out :=
+@[inline] def route (k : Nat) (t : PackedState) (o : Out) : Out :=
   let ⟨bufs, tr, v⟩ := o
   let j := shardOf k t
   ⟨bufs.modify j (·.push t), tr + 1, v⟩
 
-partial def expand (k : Nat) (n s i : UInt64) (o : Out) : Out :=
+partial def expand (k : Nat) (n : UInt64) (s : PackedState) (i : UInt64) (o : Out) : Out :=
   if i == n then o else
-  let pc := pcOf s i
+  let pc := s.pc i
   let o :=
-    if pc == 0 then route k (setPc (setLevel s i 1) i 1) o
+    if pc == 0 then route k ((s.setLevel i 1).setPc i 1) o
     else if pc == 1 then
-      let l := levelOf s i
-      route k (setPc (setVictim n s l i) i 2) o
+      let l := s.level i
+      route k ((s.setVictim n l i).setPc i 2) o
     else if pc == 2 then
-      let l := levelOf s i
-      if conflict n s i l 0 && victimOf n s l == i then o
-      else if l == n - 1 then route k (setPc s i 3) o
-      else route k (setPc (setLevel s i (l + 1)) i 1) o
-    else route k (setPc (setLevel s i 0) i 0) o
+      let l := s.level i
+      if conflict n s i l 0 && s.victim n l == i then o
+      else if l == n - 1 then route k (s.setPc i 3) o
+      else route k ((s.setLevel i (l + 1)).setPc i 1) o
+    else route k ((s.setLevel i 0).setPc i 0) o
   expand k n s (i + 1) o
 
-partial def expandSlice (k : Nat) (n : UInt64) (frontier : Array UInt64) (j hi : Nat) (o : Out) : Out :=
+partial def expandSlice (k : Nat) (n : UInt64) (frontier : Array PackedState) (j hi : Nat) (o : Out) : Out :=
   if h : j < hi ∧ j < frontier.size then
     let s := frontier[j]
     let o := if critCount n s 0 0 > 1 then { o with viol := o.viol + 1 } else o
     expandSlice k n frontier (j + 1) hi (expand k n s 0 o)
   else o
 
-def phase1 (k : Nat) (n : UInt64) (frontier : Array UInt64) (lo hi : Nat) : Out :=
+def phase1 (k : Nat) (n : UInt64) (frontier : Array PackedState) (lo hi : Nat) : Out :=
   expandSlice k n frontier lo hi ⟨Array.replicate k #[], 0, 0⟩
 
-partial def insertAll (cands : Array UInt64) (i : Nat) (table : Tbl) (next : Array UInt64) : Tbl × Array UInt64 :=
+partial def insertAll (cands : Array PackedState) (i : Nat) (table : Tbl) (next : Array PackedState) : Tbl × Array PackedState :=
   if h : i < cands.size then
     let t := cands[i]
     let (table, fresh) := insert table t
     insertAll cands (i + 1) table (if fresh then next.push t else next)
   else (table, next)
 
-def phase2 (j : Nat) (outs : Array Out) (table : Tbl) : Tbl × Array UInt64 := Id.run do
+def phase2 (j : Nat) (outs : Array Out) (table : Tbl) : Tbl × Array PackedState := Id.run do
   let mut table := table
-  let mut next : Array UInt64 := #[]
+  let mut next : Array PackedState := #[]
   for o in outs do
     let (t', nx) := insertAll (o.bufs[j]!) 0 table next
     table := t'
@@ -123,7 +128,7 @@ def runJobs {α : Type} (useTasks : Bool) (jobs : Array (Unit → α)) : Array �
     ts.map Task.get
   else jobs.map fun f => f ()
 
-partial def bfs (useTasks : Bool) (k : Nat) (n : UInt64) (frontier : Array UInt64)
+partial def bfs (useTasks : Bool) (k : Nat) (n : UInt64) (frontier : Array PackedState)
     (tables : Array Tbl) (count transitions viol : Nat) : Nat × Nat × Nat :=
   if frontier.isEmpty then (count, transitions, viol) else
   let sz := frontier.size
@@ -150,9 +155,10 @@ def main (args : List String) : IO Unit := do
   let m : USize := (cap - 1).toUSize
   if h : bytes.size = (m.toNat + 1) * 8 ∧ (m.toNat + 1) * 8 ≤ 2 ^ 32 then
     let empty : Tbl := ⟨bytes, m, h.1, h.2⟩
+    let init : PackedState := ⟨0⟩
     let tables := (Array.range k).map fun j =>
-      if j == shardOf k 0 then (insert empty 0).1 else empty
-    let (count, transitions, viol) := bfs useTasks k n #[0] tables 1 0 0
+      if j == shardOf k init then (insert empty init).1 else empty
+    let (count, transitions, viol) := bfs useTasks k n #[init] tables 1 0 0
     let t1 ← IO.monoNanosNow
     let dt := (t1 - t0).toFloat / 1e9
     IO.println s!"n={n} states={count} transitions={transitions} violations={viol} k={k} mode={if useTasks then "task" else "seq"} time={dt}s ns_per_state={dt * 1e9 / count.toFloat}"

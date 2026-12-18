@@ -5,12 +5,12 @@ core loop of an explicit-state model checker (breadth-first search over a
 visited table) on Peterson's filter lock. Versions of the same search change
 one thing at a time (data layout, uniqueness, intermediate structures,
 threads, a proved table) against a Rust floor, and every version must report
-the same state and transition counts. It is the artifact behind a memo on
+the same state and transition counts. It is the artifact behind a post on
 Lean performance, *Making Lean fast without trusting more*.
 
 The harness is one Python program. It builds every version from source,
-runs each table of the memo as an experiment under one protocol, writes the
-raw measurements as JSON, and checks each claim of the memo against them.
+runs each table of the post as an experiment under one protocol, writes the
+raw measurements as JSON, and checks each claim of the post against them.
 
 ## Getting started (about 15 minutes)
 
@@ -28,8 +28,8 @@ nix run .#bench -- check
 mode (`-O3 -DNDEBUG`), the Rust ones with Cargo, and checks that the three
 soundness results of the proved table depend only on `propext`,
 `Classical.choice` and `Quot.sound`. One round of the ladder takes under a
-minute and prints a table like the memo's; `check` then reports PASS or FAIL
-for each ladder claim and MISSING for experiments not yet run.
+minute and prints a table like the post's. `check` then reports PASS or
+FAIL for each ladder claim and MISSING for experiments not yet run.
 
 On a machine without perf or delegated cgroups (macOS included), add
 `--plain` to `run`: no isolation and no counters, times only.
@@ -38,41 +38,43 @@ On a machine without perf or delegated cgroups (macOS included), add
 are built, and `check` then prints one line per claim:
 
 ```
-PASS    presize: Natural/NaturalSized ns = 1.8 (95% CI 1.74 to 1.86), band 1.6 to 2
-PASS    climb_vs_rust: climb 2/Rust tight ns = 0.81 (95% CI 0.78 to 0.868), band 0.78 to 0.96
+PASS    presize: Natural/NaturalSized ns = 1.72 (95% CI 1.66 to 1.78), band 1.5 to 1.9
+PASS    plainstep_lean_vs_rust_readahead: climb plain/Rust plain read-ahead ns = 0.954 (95% CI 0.923 to 0.981), band 0.8 to 1
 SKIP    tokenizer: not reproduced here: LambdaClass, blog.lambdaclass.com, 2026-12-13 (their measurement)
 ```
 
 ## Step by step: claims to commands
 
-[`experiments.toml`](experiments.toml) declares every table of the memo: its
+[`experiments.toml`](experiments.toml) declares every table of the post: its
 programs, arguments, rounds and the counters it reads.
-[`claims.toml`](claims.toml) states each sentence of the memo that carries a
+[`claims.toml`](claims.toml) states each sentence of the post that carries a
 number, the experiment that measures it and the band it must fall in (a
 ratio, a value, an order or a level). `check` evaluates every claim against
 the newest results on this machine; claims taken from other work print
 SKIP, "not reproduced here".
 
-| Experiment | Memo | Command |
+| Experiment | Section of the post | Command |
 |---|---|---|
-| `ladder` | sections 1 and 3, Where it lands | `run ladder` |
-| `backend` | section 1, the backend suspect | `run backend` |
-| `mlp` | section 1, misses in flight | `run mlp` |
-| `silent_copy` | section 2 | `run silent_copy` |
-| `pull` | section 3, the generic checker as a pull iterator | `run pull` |
-| receipts | sections 1, 2, 3 and 5, the mechanisms | `receipts` |
-| `steelman` | the baseline's check, section 3 | `run steelman` |
-| `climb`, `climb_n4`, `climb_n5` | Where it lands, the tuned proved checker | `run climb climb_n4 climb_n5` |
-| `headline` | the headline on a second architecture (Apple Silicon), timing only | `--machine <name> run headline --plain` |
-| `atomics` | section 4 | `run atomics` |
-| `parallel` | section 4 | `run parallel` |
-| `shared_read` | section 4 | `run shared_read` |
-| `env_padding` | threats to validity | `run env_padding` |
+| `ladder` | The example; Waiting on memory | `run ladder` |
+| `backend` | Waiting on memory, the backend suspect | `run backend` |
+| `mlp` | Waiting on memory, misses in flight | `run mlp` |
+| `hierarchy` | Waiting on memory, load latency at each cache level | `run hierarchy` |
+| `topdown` | Waiting on memory, where the cycles go | `run topdown` |
+| `boxing` | Waiting on memory, a boxed state | `run boxing` |
+| `silent_copy` | An update that copies | `run silent_copy` |
+| `pull` | A collection built only to be read once | `run pull` |
+| `atomics`, `parallel`, `shared_read` | Threads that write what they only read | `run atomics parallel shared_read` |
+| `plainstep` | Against Rust: the step written field by field, batched and not | `run plainstep` |
+| `climb`, `climb_n4`, `climb_n5` | Against Rust, with word-level tricks | `run climb climb_n4 climb_n5` |
+| `headline` | Against Rust on a second architecture (Apple silicon), timing only | `--machine <name> run headline --plain` |
+| `steelman` | the methods page, the baseline's check | `run steelman` |
+| `env_padding` | the methods page, threats to validity | `run env_padding` |
+| receipts | the mechanism in each section | `receipts` |
 
 `run all` runs every experiment; the results files record how long each
 took. Results land in `results/<machine>/<experiment>-<time>.json`;
 `report` prints each table from the newest file, `check` the verdicts. The
-results the memo cites are committed under `results/`.
+results the post cites are committed under `results/`.
 
 ## Receipts: claims about compiler output
 
@@ -112,7 +114,7 @@ to these rules, after the identical-and-idiomatic rules of Are We Fast Yet
   printing are outside.
 - **One change a rung.** Each version of the ladder differs from the one
   before it in one named respect (layout, width of the read, uniqueness,
-  genericity); the memo's tables name it. `experiments.toml`'s `[factors]`
+  genericity); the post's tables name it. `experiments.toml`'s `[factors]`
   declares each program as the one it is built from plus that change, every
   ratio claim names its `change`, and `tests/test_changes.py` fails unless
   the claim's two variants differ in exactly that factor. A contrast of two
@@ -126,7 +128,8 @@ to these rules, after the identical-and-idiomatic rules of Are We Fast Yet
   by a release profile with the usual benchmark settings: `opt-level = 3`,
   `codegen-units = 1`, `lto = "fat"`, `panic = "abort"`; no PGO and no
   `target-cpu`, as Lean's C gets neither.
-- **One Rust, and references.** The memo's Rust is `filtermc4`: native
+- **Rust with the tricks, and references.** The Rust with the word-level
+  tricks is `filtermc4`: native
   safe Rust given the same representation as the fastest Lean versions
   (all-ones empty slots, one-multiply hash, branchless successors written
   into a batch of 256, a pass reading each batched key's first probe slot,
@@ -146,6 +149,13 @@ to these rules, after the identical-and-idiomatic rules of Are We Fast Yet
   makes Rust about 15 percent faster on the M4 Max and no faster on the AMD
   reference machine, where the loop waits on memory rather than on
   branches.
+- **Rust built the same way.** The post's headline comparison leaves out
+  word-level tricks on both sides. `filtermc6` writes the successor step
+  field by field and inserts one state at a time, as `packedproved` does;
+  `filtermc5` adds batching and `filtermc7` the read-ahead pass, as the
+  climb's `packedplain` does. All three keep a bounds check per probe
+  through a stored mask, and none uses unchecked indexing, SIMD or explicit
+  prefetching.
 - **Executor.** Each run goes through BenchExec's `RunExecutor` (Beyer,
   Löwe and Wendler 2019), in a container with `/` read-only, pinned to one
   core (the last; CPU 0 takes most interrupts on a cloud guest), or to `k`
@@ -183,6 +193,17 @@ to these rules, after the identical-and-idiomatic rules of Are We Fast Yet
   mask 0 and 1; their ratio is the average number of misses in flight while
   any is. `membench.c` calibrates that ratio with a pure pointer chase
   (expected 1.0) and independent loads, counting only its timed loop.
+- **Top-down.** The `topdown` experiment splits the core's dispatch slots
+  by Yasin's top-down method (ISPASS 2014) as AMD implements it, with the
+  formulas of Linux's `amdzen5` PipelineL1 and PipelineL2 metrics:
+  retiring, bad speculation, frontend and backend bound, and backend split
+  into memory and CPU bound by `ex_no_retire.load_not_complete` over
+  `ex_no_retire.not_complete`. The VM reports CPU family 23, so perf offers
+  none of these metric groups; the events are read raw. The slots add up to
+  one only at eight a cycle, Zen 5's dispatch width, so the host is a Zen 5
+  part behind QEMU's EPYC-v4 model. The seven events need two runs of four
+  counters, so each program runs twice (`slots`, `stalls`); the second is a
+  variant with `part_of` naming the first, and its rows join the first's.
 - **Time.** Each checker times its own search (`ns_per_state`, excluding
   process start and exit); the steelman prints no time, so its time is the
   run's wall time over its states.
@@ -205,8 +226,8 @@ is.
 
 ## On other hardware
 
-The claims are ratios, orders and levels wherever the memo allows, because
-those are what should carry to another machine: a run reproduces the memo if
+The claims are ratios, orders and levels wherever the post allows, because
+those are what should carry to another machine: a run reproduces the post if
 every ratio falls in its band and every order holds. Absolute times and
 per-state counters are the reference machine's; on another x86-64 CPU expect
 the same ladder and the same factors within the bands, but other
@@ -227,12 +248,12 @@ elsewhere. On Apple silicon with `--plain` only the time claims are checked.
   runs report no `mlp` and those claims print MISSING.
 - At least 4 cores for `parallel` and `shared_read`, and 2 GB of memory.
 
-The memo's numbers come from `max-memo-pmu`, a cloud KVM guest: AMD EPYC-v4,
-4 vCPU, 12 GB, Linux 6.12, Ubuntu 24.04, with a virtual PMU.
+The post's numbers come from the machine `max-memo-pmu`, a cloud KVM
+guest: AMD EPYC-v4, 4 vCPU, 12 GB, Linux 6.12, Ubuntu 24.04, with a virtual PMU.
 
 ## Where the misses come from: a tally from the code
 
-A check that the counters measure what the memo says they measure: count,
+A check that the counters measure what the post says they measure: count,
 from the code alone (the sources, `lean.h`, `Std.DHashMap` on the pinned
 nightly), the cache lines each version touches a state, and compare with
 the measured last-level misses at N=6 (the ladder run in `results/`). Not
@@ -296,14 +317,14 @@ that undercounted; the harness's counts replace it.
 
 ## Numbers
 
-The memo types no measurement. `claims.toml` pins, per machine, the run
+The post types no measurement. `claims.toml` pins, per machine, the run
 each experiment's numbers come from (`[runs.<machine>]`), and
 `lean-perf-bench numbers` writes `results/<machine>/numbers.json` from those
 runs: every variant's median and 95 percent interval for every metric, and
 the value of every ratio and value claim, each with its run. The file is
 a normalised model of the evidence (machines, toolchains, programs,
 experiments, runs, measurements, claims), each fact stored once and
-referred to by id; [DESIGN.md](DESIGN.md) describes it. The memo's
+referred to by id; [DESIGN.md](DESIGN.md) describes it. The post's
 prose refers to these by key and its build fills them in, formatted once,
 so a rerun changes no number until its run is pinned, and then changes all
 of them; `check` reads the same pinned runs.
@@ -326,18 +347,26 @@ showyourwork!, Luger et al. 2021), held to four rules:
 
 ## Layout
 
-- `lean/`: the Lean versions, one file each, built by `lean/lakefile.lean`;
-  `proved/`, the set-proved table (a Lake package, with `Axioms.lean`);
-  `proved-table/`, veil-fast's proved table as it was copied, the source
-  `proved/` started from; `climb/`, the proved checker after an agent's
-  tuning search on the same proofs (its `PackedLoopProof.lean` is
-  byte-identical to `proved/`'s; the axioms of both are checked at build),
-  and `ParallelClimb.lean`, the sharded parallel checker on the climb's
-  proved table: each task owns one shard's table, inserts its incoming
-  states in blocks of 256 after the read-ahead pass, and routes its
-  successors through the climb's branchless batch, as `parallel2` does in
-  Rust. Its stages are copied from `PackedProved.lean`, which stays the
-  climb's frozen snapshot.
+- `lean/`: the Lean versions, one file each, built by `lean/lakefile.lean`.
+- `lean/proved/`: the proved checkers, a Lake package whose `Axioms.lean`
+  checks at build that each theorem depends only on `propext`,
+  `Classical.choice` and `Quot.sound`. `PackedDriverProof.lean` proves
+  `driver_sound` for a generic search driver; `PetersonRefine.lean` proves
+  `peterson_sound`, that a finished batched search over packed words proves
+  mutual exclusion for every reachable state of the plain model; and
+  `PackedProvedSound.lean` proves `packedproved_sound`, that the program
+  that runs reports exactly the reachable states. All hold for N other than
+  1, up to 8.
+- `lean/climb/`: the proved checker after an agent's tuning search.
+  `packedplain` batches and reads ahead with the step written field by
+  field, and `PackedPlainSound.lean` proves `packedplain_sound` for it.
+  `packedproved` there adds word-level tricks and is not proved.
+  `ParallelClimb.lean` is the sharded parallel checker on the climb's
+  table: each task owns one shard's table, inserts its incoming states in
+  blocks of 256 after the read-ahead pass, and routes its successors
+  through the climb's branchless batch, as `parallel2` does in Rust.
+- `lean/proved-table/`: veil-fast's proved table as it was copied, the
+  source `proved/` started from.
 - `lean/PackedPair.lean`: `PackedU64` with one change, the state carried
   through the search as a two-field structure (the word and its BFS depth)
   instead of one word, so it is boxed: the `boxing` experiment times the
@@ -347,9 +376,10 @@ showyourwork!, Luger et al. 2021), held to four rules:
 - `rust/`: the Rust floor: `filtermc` as first written, `filtermc2` with
   the proved Lean table's tricks ported (branchless expansion into a batch,
   then a tight insert loop; all-ones empty slots; safe Rust throughout),
-  `filtermc3` with the climb's read-ahead pass as well, the parallel
-  version as first written, and `parallel2`, the parallel version on
-  `filtermc3`'s table, batching and read-ahead.
+  `filtermc3` with the climb's read-ahead pass as well, `filtermc4` with
+  bounds-free indexing, `filtermc5` to `filtermc7` with the plain step, the
+  parallel version as first written, and `parallel2` and `parallel3`, the
+  parallel version on `filtermc3`'s and `filtermc4`'s tables.
 - `steelman/`: a checker another model wrote from the specification alone,
   and three variants of it.
 - `membench.c`: the calibration for misses in flight.

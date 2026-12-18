@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 
 import pytest
@@ -7,6 +8,7 @@ from lean_perf_bench.models import Claims, Config, Receipts
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = Config.load(ROOT / "experiments.toml")
 CLAIMS = Claims.load(ROOT / "claims.toml")
+NAME_MAX = 34
 METRICS = {
     "ns",
     "instructions",
@@ -16,6 +18,12 @@ METRICS = {
     "branch",
     "ipc",
     "mlp",
+    "retiring",
+    "bad_spec",
+    "frontend",
+    "backend",
+    "backend_memory",
+    "backend_cpu",
     "states",
     "transitions",
 }
@@ -64,10 +72,25 @@ def test_every_receipt_names_real_sources():
 @pytest.mark.parametrize("experiment", sorted(CONFIG.experiments))
 def test_every_variant_has_its_own_summary(experiment: str):
     summaries = [
-        CONFIG.summary(experiment, v.label) for v in CONFIG.experiments[experiment].variants
+        CONFIG.summary(experiment, v.label)
+        for v in CONFIG.experiments[experiment].variants
+        if not v.part_of
     ]
     assert all(summaries), experiment
     assert len(set(summaries)) == len(summaries), experiment
+
+
+@pytest.mark.parametrize("experiment", sorted(CONFIG.experiments))
+def test_every_variant_has_a_short_plain_name(experiment: str):
+    names = [
+        CONFIG.name(experiment, v.label)
+        for v in CONFIG.experiments[experiment].variants
+        if not v.part_of
+    ]
+    for n in names:
+        assert 0 < len(n) <= NAME_MAX, (experiment, n)
+        assert not re.search(r"[a-z][A-Z]|\d[A-Za-z]|_", n), (experiment, n)
+    assert len(set(names)) == len(names), experiment
 
 
 @pytest.mark.parametrize("name", sorted(CONFIG.programs))

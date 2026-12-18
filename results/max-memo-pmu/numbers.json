@@ -9,25 +9,25 @@
  },
  "programs": {
   "Natural-O0": {
-   "summary": "The newcomer's Lean, its generated C compiled at -O0",
+   "summary": "Lean as first written, its generated C compiled at -O0",
    "sources": [
     "lean/Natural.lean"
    ]
   },
   "Natural-O1": {
-   "summary": "The newcomer's Lean, its generated C compiled at -O1",
+   "summary": "Lean as first written, its generated C compiled at -O1",
    "sources": [
     "lean/Natural.lean"
    ]
   },
   "Natural-O2": {
-   "summary": "The newcomer's Lean, its generated C compiled at -O2",
+   "summary": "Lean as first written, its generated C compiled at -O2",
    "sources": [
     "lean/Natural.lean"
    ]
   },
   "Natural-O3": {
-   "summary": "The newcomer's Lean, its generated C compiled at -O3",
+   "summary": "Lean as first written, its generated C compiled at -O3",
    "sources": [
     "lean/Natural.lean"
    ]
@@ -86,6 +86,12 @@
     "lean/climb/PackedProved.lean"
    ]
   },
+  "climbPlain": {
+   "summary": "The tuned proved Lean checker with the step written field by field, as the plain Rust variants are: no word-level tricks",
+   "sources": [
+    "lean/climb/PackedPlain.lean"
+   ]
+  },
   "filtermc": {
    "summary": "Rust as first written: each state packed into one 64-bit word, a flat open-addressing table of words, successors checked one at a time",
    "sources": [
@@ -93,13 +99,13 @@
    ]
   },
   "filtermc2": {
-   "summary": "Rust ported to the Lean climb's design: one-word states, a flat table, successors collected in a batch of 2,048 then inserted, indexing bounds-checked",
+   "summary": "Rust ported to the tuned Lean's design: one-word states, a flat table, successors collected in a batch of 2,048 then inserted, indexing bounds-checked",
    "sources": [
     "rust/src/bin/filtermc2.rs"
    ]
   },
   "filtermc3": {
-   "summary": "Rust ported with the climb's read-ahead: batches of 256, and a pass that touches each new state's table slot before inserting",
+   "summary": "Rust ported with the tuned Lean's read-ahead: batches of 256, and a pass that touches each new state's table slot before inserting",
    "sources": [
     "rust/src/bin/filtermc3.rs"
    ]
@@ -110,6 +116,24 @@
     "rust/src/bin/filtermc4.rs"
    ]
   },
+  "filtermc5": {
+   "summary": "Rust ported with batches of 2,048, the step written field by field: each process's fields read and written with shifts and masks, conflicts found by a loop over the other processes",
+   "sources": [
+    "rust/src/bin/filtermc5.rs"
+   ]
+  },
+  "filtermc6": {
+   "summary": "Rust with the field-by-field step and successors checked one at a time, as the plain Lean searches do",
+   "sources": [
+    "rust/src/bin/filtermc6.rs"
+   ]
+  },
+  "filtermc7": {
+   "summary": "Rust ported with batches of 256, read-ahead, and the field-by-field step",
+   "sources": [
+    "rust/src/bin/filtermc7.rs"
+   ]
+  },
   "membench": {
    "summary": "A C microbenchmark of memory loads",
    "sources": [
@@ -117,19 +141,19 @@
    ]
   },
   "natural": {
-   "summary": "Lean as a newcomer writes it: each state a record of three arrays of numbers, kept in the standard library's hash set, grown as it fills",
+   "summary": "Lean as first written: each state a record of three arrays of numbers, kept in the standard library's hash set, grown as it fills",
    "sources": [
     "lean/Natural.lean"
    ]
   },
   "naturalMT": {
-   "summary": "The newcomer's Lean with its data marked as shared between threads, so every reference count is updated atomically",
+   "summary": "Lean as first written with its data marked as shared between threads, so every reference count is updated atomically",
    "sources": [
     "lean/NaturalMT.lean"
    ]
   },
   "naturalSized": {
-   "summary": "The newcomer's Lean with the hash set sized ahead for every state, so it never grows",
+   "summary": "Lean as first written with the hash set sized ahead for every state, so it never grows",
    "sources": [
     "lean/NaturalSized.lean"
    ]
@@ -231,7 +255,7 @@
    ]
   },
   "parallelClimb": {
-   "summary": "The proved Lean checker in parallel: one shard of the table per thread, with the climb's batch and read-ahead",
+   "summary": "The proved Lean checker in parallel: one shard of the table per thread, with the tuned Lean's batch and read-ahead",
    "sources": [
     "lean/climb/ParallelClimb.lean"
    ]
@@ -284,52 +308,68 @@
    "command": "nix run .#bench -- run ladder && nix run .#bench -- check",
    "variants": {
     "Rust": {
-     "program": "filtermc"
+     "program": "filtermc",
+     "name": "Rust as first written"
     },
     "Rust ported": {
-     "program": "filtermc2"
+     "program": "filtermc2",
+     "name": "Rust ported to Lean's design"
     },
     "Rust ported, read-ahead": {
-     "program": "filtermc3"
+     "program": "filtermc3",
+     "name": "Rust ported, with read-ahead"
     },
     "Rust tight": {
-     "program": "filtermc4"
+     "program": "filtermc4",
+     "name": "Rust, no bounds checks"
     },
     "Natural": {
-     "program": "natural"
+     "program": "natural",
+     "name": "Lean as first written"
     },
     "NaturalSized": {
-     "program": "naturalSized"
+     "program": "naturalSized",
+     "name": "Lean as written, presized"
     },
     "PackedHash": {
-     "program": "packedHash"
+     "program": "packedHash",
+     "name": "packed state, std hash set"
     },
     "Packed": {
-     "program": "packed"
+     "program": "packed",
+     "name": "packed, flat array table"
     },
     "PackedBytes": {
-     "program": "packedBytes"
+     "program": "packedBytes",
+     "name": "packed, byte-array table"
     },
     "PackedU64": {
-     "program": "packedU64"
+     "program": "packedU64",
+     "name": "packed, 64-bit reads"
     },
     "PackedFloat": {
-     "program": "packedFloat"
+     "program": "packedFloat",
+     "name": "packed, float-array table"
     },
     "PackedGeneric": {
-     "program": "packedGeneric"
+     "program": "packedGeneric",
+     "name": "generic search"
     },
     "PackedGenericSpec": {
-     "program": "packedGenericSpec"
+     "program": "packedGenericSpec",
+     "name": "generic search, specialised"
     },
     "PackedGenericFold": {
-     "program": "packedGenericFold"
+     "program": "packedGenericFold",
+     "name": "generic, successors by fold"
     },
     "PackedGenericForIn": {
-     "program": "packedGenericForIn"
+     "program": "packedGenericForIn",
+     "name": "generic, successors by for-in"
     },
     "packedproved": {
-     "program": "packedproved"
+     "program": "packedproved",
+     "name": "proved Lean"
     }
    }
   },
@@ -337,13 +377,16 @@
    "command": "nix run .#bench -- run pull && nix run .#bench -- check",
    "variants": {
     "PackedGenericSpec": {
-     "program": "packedGenericSpec"
+     "program": "packedGenericSpec",
+     "name": "generic search, specialised"
     },
     "PackedGenericForIn": {
-     "program": "packedGenericForIn"
+     "program": "packedGenericForIn",
+     "name": "generic, successors by for-in"
     },
     "PackedGenericIter": {
-     "program": "packedGenericIter"
+     "program": "packedGenericIter",
+     "name": "generic, pull iterator"
     }
    }
   },
@@ -351,10 +394,12 @@
    "command": "nix run .#bench -- run boxing && nix run .#bench -- check",
    "variants": {
     "PackedU64": {
-     "program": "packedU64"
+     "program": "packedU64",
+     "name": "packed, 64-bit reads"
     },
     "PackedPair": {
-     "program": "packedPair"
+     "program": "packedPair",
+     "name": "packed, two-field state"
     }
    }
   },
@@ -362,10 +407,12 @@
    "command": "nix run .#bench -- run silent_copy && nix run .#bench -- check",
    "variants": {
     "packedproved": {
-     "program": "packedproved"
+     "program": "packedproved",
+     "name": "proved Lean"
     },
     "packedshared": {
-     "program": "packedshared"
+     "program": "packedshared",
+     "name": "proved Lean, table shared"
     }
    }
   },
@@ -374,32 +421,95 @@
    "variants": {
     "pointer chase": {
      "program": "membench",
+     "name": "pointer chase",
      "summary": "C loads where each address depends on the last, so one miss is in flight at a time"
     },
     "independent loads": {
      "program": "membench",
+     "name": "independent loads",
      "summary": "C loads from random addresses known in advance, so many misses overlap"
     },
     "Rust": {
-     "program": "filtermc"
+     "program": "filtermc",
+     "name": "Rust as first written"
     },
     "Natural": {
-     "program": "natural"
+     "program": "natural",
+     "name": "Lean as first written"
     },
     "NaturalSized": {
-     "program": "naturalSized"
+     "program": "naturalSized",
+     "name": "Lean as written, presized"
     },
     "PackedHash": {
-     "program": "packedHash"
+     "program": "packedHash",
+     "name": "packed state, std hash set"
     },
     "Packed": {
-     "program": "packed"
+     "program": "packed",
+     "name": "packed, flat array table"
     },
     "PackedU64": {
-     "program": "packedU64"
+     "program": "packedU64",
+     "name": "packed, 64-bit reads"
     },
     "packedproved": {
-     "program": "packedproved"
+     "program": "packedproved",
+     "name": "proved Lean"
+    }
+   }
+  },
+  "hierarchy": {
+   "command": "nix run .#bench -- run hierarchy && nix run .#bench -- check",
+   "variants": {
+    "L1": {
+     "program": "membench",
+     "name": "nearest cache (L1), 16 KB",
+     "summary": "C pointer chase over 16 KB, well inside the L1 cache"
+    },
+    "L2": {
+     "program": "membench",
+     "name": "L2 cache, 256 KB",
+     "summary": "C pointer chase over 256 KB, too big for L1, inside L2"
+    },
+    "L3": {
+     "program": "membench",
+     "name": "L3 cache, 4 MB",
+     "summary": "C pointer chase over 4 MB, too big for L2, inside L3"
+    },
+    "DRAM": {
+     "program": "membench",
+     "name": "main memory, 1 GB",
+     "summary": "C pointer chase over 1 GB, far larger than every cache"
+    }
+   }
+  },
+  "topdown": {
+   "command": "nix run .#bench -- run topdown && nix run .#bench -- check",
+   "variants": {
+    "NaturalSized": {
+     "program": "naturalSized",
+     "name": "Lean as written, presized"
+    },
+    "PackedHash": {
+     "program": "packedHash",
+     "name": "packed state, std hash set"
+    },
+    "Packed": {
+     "program": "packed",
+     "name": "packed, flat array table"
+    },
+    "PackedBytes": {
+     "program": "packedBytes",
+     "name": "packed, byte-array table"
+    },
+    "PackedU64": {
+     "program": "packedU64",
+     "name": "packed, 64-bit reads"
+    },
+    "Rust ported": {
+     "program": "filtermc2",
+     "name": "Rust ported to Lean's design"
     }
    }
   },
@@ -408,26 +518,32 @@
    "variants": {
     "PackedU64 pad 0": {
      "program": "packedU64",
+     "name": "packed, 64-bit, pad 0 B",
      "summary": "The 64-bit packed Lean, its environment padded by 0 bytes to shift its stack"
     },
     "packedproved pad 0": {
      "program": "packedproved",
+     "name": "proved Lean, pad 0 B",
      "summary": "The proved Lean checker, its environment padded by 0 bytes to shift its stack"
     },
     "PackedU64 pad 1024": {
      "program": "packedU64",
+     "name": "packed, 64-bit, pad 1024 B",
      "summary": "The 64-bit packed Lean, its environment padded by 1024 bytes to shift its stack"
     },
     "packedproved pad 1024": {
      "program": "packedproved",
+     "name": "proved Lean, pad 1024 B",
      "summary": "The proved Lean checker, its environment padded by 1024 bytes to shift its stack"
     },
     "PackedU64 pad 4096": {
      "program": "packedU64",
+     "name": "packed, 64-bit, pad 4096 B",
      "summary": "The 64-bit packed Lean, its environment padded by 4096 bytes to shift its stack"
     },
     "packedproved pad 4096": {
      "program": "packedproved",
+     "name": "proved Lean, pad 4096 B",
      "summary": "The proved Lean checker, its environment padded by 4096 bytes to shift its stack"
     }
    }
@@ -436,40 +552,52 @@
    "command": "nix run .#bench -- run backend && nix run .#bench -- check",
    "variants": {
     "Natural -O0": {
-     "program": "Natural-O0"
+     "program": "Natural-O0",
+     "name": "Lean as written, C at -O0"
     },
     "Natural -O1": {
-     "program": "Natural-O1"
+     "program": "Natural-O1",
+     "name": "Lean as written, C at -O1"
     },
     "Natural -O2": {
-     "program": "Natural-O2"
+     "program": "Natural-O2",
+     "name": "Lean as written, C at -O2"
     },
     "Natural -O3": {
-     "program": "Natural-O3"
+     "program": "Natural-O3",
+     "name": "Lean as written, C at -O3"
     },
     "Packed -O0": {
-     "program": "Packed-O0"
+     "program": "Packed-O0",
+     "name": "packed, C at -O0"
     },
     "Packed -O1": {
-     "program": "Packed-O1"
+     "program": "Packed-O1",
+     "name": "packed, C at -O1"
     },
     "Packed -O2": {
-     "program": "Packed-O2"
+     "program": "Packed-O2",
+     "name": "packed, C at -O2"
     },
     "Packed -O3": {
-     "program": "Packed-O3"
+     "program": "Packed-O3",
+     "name": "packed, C at -O3"
     },
     "PackedU64 -O0": {
-     "program": "PackedU64-O0"
+     "program": "PackedU64-O0",
+     "name": "64-bit packed, C at -O0"
     },
     "PackedU64 -O1": {
-     "program": "PackedU64-O1"
+     "program": "PackedU64-O1",
+     "name": "64-bit packed, C at -O1"
     },
     "PackedU64 -O2": {
-     "program": "PackedU64-O2"
+     "program": "PackedU64-O2",
+     "name": "64-bit packed, C at -O2"
     },
     "PackedU64 -O3": {
-     "program": "PackedU64-O3"
+     "program": "PackedU64-O3",
+     "name": "64-bit packed, C at -O3"
     }
    }
   },
@@ -477,99 +605,124 @@
    "command": "nix run .#bench -- run parallel && nix run .#bench -- check",
    "variants": {
     "PackedU64": {
-     "program": "packedU64"
+     "program": "packedU64",
+     "name": "packed, 64-bit reads"
     },
     "Rust": {
-     "program": "filtermc"
+     "program": "filtermc",
+     "name": "Rust as first written"
     },
     "Rust ported, read-ahead": {
-     "program": "filtermc3"
+     "program": "filtermc3",
+     "name": "Rust ported, with read-ahead"
     },
     "climb 2": {
-     "program": "climb"
+     "program": "climb",
+     "name": "proved Lean, tuned"
     },
     "seq k1": {
      "program": "parallelU64",
+     "name": "no tasks, 1 thread",
      "summary": "The 64-bit Lean search run level by level on one thread, without tasks"
     },
     "task k1": {
      "program": "parallelU64",
+     "name": "tasks, 1 thread",
      "summary": "The 64-bit Lean search passing each level's table between tasks, on one thread"
     },
     "owned k1": {
      "program": "parallelOwned",
+     "name": "owned shards, 1 thread",
      "summary": "Lean in parallel on one thread, each owning one shard of the table"
     },
     "owned climb k1": {
      "program": "parallelClimb",
+     "name": "proved Lean, tuned, 1 thread",
      "summary": "The tuned proved Lean in parallel on one thread, each owning one shard"
     },
     "Rust k1": {
      "program": "parallel",
+     "name": "Rust as written, 1 thread",
      "summary": "Rust in parallel as first written, on one thread"
     },
     "Rust ported k1": {
      "program": "parallel2",
+     "name": "Rust ported, 1 thread",
      "summary": "Rust in parallel, ported with batch and read-ahead, on one thread"
     },
     "Rust tight k1": {
      "program": "parallel3",
+     "name": "Rust, no bounds checks, 1 thread",
      "summary": "Rust in parallel with batch, read-ahead and no bounds checks, on one thread"
     },
     "seq k2": {
      "program": "parallelU64",
+     "name": "no tasks, 2 threads",
      "summary": "The 64-bit Lean search run level by level on two threads, without tasks"
     },
     "task k2": {
      "program": "parallelU64",
+     "name": "tasks, 2 threads",
      "summary": "The 64-bit Lean search passing each level's table between tasks, on two threads"
     },
     "owned k2": {
      "program": "parallelOwned",
+     "name": "owned shards, 2 threads",
      "summary": "Lean in parallel on two threads, each owning one shard of the table"
     },
     "owned climb k2": {
      "program": "parallelClimb",
+     "name": "proved Lean, tuned, 2 threads",
      "summary": "The tuned proved Lean in parallel on two threads, each owning one shard"
     },
     "Rust k2": {
      "program": "parallel",
+     "name": "Rust as written, 2 threads",
      "summary": "Rust in parallel as first written, on two threads"
     },
     "Rust ported k2": {
      "program": "parallel2",
+     "name": "Rust ported, 2 threads",
      "summary": "Rust in parallel, ported with batch and read-ahead, on two threads"
     },
     "Rust tight k2": {
      "program": "parallel3",
+     "name": "Rust, no bounds checks, 2 threads",
      "summary": "Rust in parallel with batch, read-ahead and no bounds checks, on two threads"
     },
     "seq k4": {
      "program": "parallelU64",
+     "name": "no tasks, 4 threads",
      "summary": "The 64-bit Lean search run level by level on four threads, without tasks"
     },
     "task k4": {
      "program": "parallelU64",
+     "name": "tasks, 4 threads",
      "summary": "The 64-bit Lean search passing each level's table between tasks, on four threads"
     },
     "owned k4": {
      "program": "parallelOwned",
+     "name": "owned shards, 4 threads",
      "summary": "Lean in parallel on four threads, each owning one shard of the table"
     },
     "owned climb k4": {
      "program": "parallelClimb",
+     "name": "proved Lean, tuned, 4 threads",
      "summary": "The tuned proved Lean in parallel on four threads, each owning one shard"
     },
     "Rust k4": {
      "program": "parallel",
+     "name": "Rust as written, 4 threads",
      "summary": "Rust in parallel as first written, on four threads"
     },
     "Rust ported k4": {
      "program": "parallel2",
+     "name": "Rust ported, 4 threads",
      "summary": "Rust in parallel, ported with batch and read-ahead, on four threads"
     },
     "Rust tight k4": {
      "program": "parallel3",
+     "name": "Rust, no bounds checks, 4 threads",
      "summary": "Rust in parallel with batch, read-ahead and no bounds checks, on four threads"
     }
    }
@@ -578,10 +731,12 @@
    "command": "nix run .#bench -- run atomics && nix run .#bench -- check",
    "variants": {
     "Natural": {
-     "program": "natural"
+     "program": "natural",
+     "name": "Lean as first written"
     },
     "NaturalMT": {
-     "program": "naturalMT"
+     "program": "naturalMT",
+     "name": "Lean as written, atomic counts"
     }
    }
   },
@@ -590,38 +745,47 @@
    "variants": {
     "owned k1": {
      "program": "sharedRead",
+     "name": "owned parameter, 1 thread",
      "summary": "One thread reading one shared table through an owned parameter, so each call updates its reference count"
     },
     "persistent k1": {
      "program": "sharedRead",
+     "name": "persistent table, 1 thread",
      "summary": "One thread reading one table marked persistent, which Lean never reference-counts"
     },
     "borrowed k1": {
      "program": "sharedRead",
+     "name": "borrowed (@&), 1 thread",
      "summary": "One thread reading one shared table through a borrowed parameter (@&), with no reference-count update"
     },
     "owned k2": {
      "program": "sharedRead",
+     "name": "owned parameter, 2 threads",
      "summary": "Two threads reading one shared table through an owned parameter, so each call updates its reference count"
     },
     "persistent k2": {
      "program": "sharedRead",
+     "name": "persistent table, 2 threads",
      "summary": "Two threads reading one table marked persistent, which Lean never reference-counts"
     },
     "borrowed k2": {
      "program": "sharedRead",
+     "name": "borrowed (@&), 2 threads",
      "summary": "Two threads reading one shared table through a borrowed parameter (@&), with no reference-count update"
     },
     "owned k4": {
      "program": "sharedRead",
+     "name": "owned parameter, 4 threads",
      "summary": "Four threads reading one shared table through an owned parameter, so each call updates its reference count"
     },
     "persistent k4": {
      "program": "sharedRead",
+     "name": "persistent table, 4 threads",
      "summary": "Four threads reading one table marked persistent, which Lean never reference-counts"
     },
     "borrowed k4": {
      "program": "sharedRead",
+     "name": "borrowed (@&), 4 threads",
      "summary": "Four threads reading one shared table through a borrowed parameter (@&), with no reference-count update"
     }
    }
@@ -630,19 +794,24 @@
    "command": "nix run .#bench -- run steelman && nix run .#bench -- check",
    "variants": {
     "steelman": {
-     "program": "steelman"
+     "program": "steelman",
+     "name": "independent Lean checker"
     },
     "presize": {
-     "program": "steelman-presize"
+     "program": "steelman-presize",
+     "name": "independent, presized"
     },
     "loops": {
-     "program": "steelman-loops"
+     "program": "steelman-loops",
+     "name": "independent, loops rewritten"
     },
     "both": {
-     "program": "steelman-both"
+     "program": "steelman-both",
+     "name": "independent, both fixes"
     },
     "PackedU64": {
-     "program": "packedU64"
+     "program": "packedU64",
+     "name": "packed, 64-bit reads"
     }
    }
   },
@@ -650,25 +819,69 @@
    "command": "nix run .#bench -- run climb && nix run .#bench -- check",
    "variants": {
     "Rust": {
-     "program": "filtermc"
+     "program": "filtermc",
+     "name": "Rust as first written"
     },
     "Rust ported": {
-     "program": "filtermc2"
+     "program": "filtermc2",
+     "name": "Rust ported to Lean's design"
     },
     "Rust ported, read-ahead": {
-     "program": "filtermc3"
+     "program": "filtermc3",
+     "name": "Rust ported, with read-ahead"
     },
     "Rust tight": {
-     "program": "filtermc4"
+     "program": "filtermc4",
+     "name": "Rust, no bounds checks"
     },
     "PackedU64": {
-     "program": "packedU64"
+     "program": "packedU64",
+     "name": "packed, 64-bit reads"
     },
     "climb 1": {
-     "program": "packedproved"
+     "program": "packedproved",
+     "name": "proved Lean"
     },
     "climb 2": {
-     "program": "climb"
+     "program": "climb",
+     "name": "proved Lean, tuned"
+    }
+   }
+  },
+  "plainstep": {
+   "command": "nix run .#bench -- run plainstep && nix run .#bench -- check",
+   "variants": {
+    "climb plain": {
+     "program": "climbPlain",
+     "name": "proved Lean, tuned, plain step"
+    },
+    "Rust plain batched": {
+     "program": "filtermc5",
+     "name": "Rust plain step, batched"
+    },
+    "Rust plain read-ahead": {
+     "program": "filtermc7",
+     "name": "Rust plain step, read-ahead"
+    },
+    "PackedU64": {
+     "program": "packedU64",
+     "name": "packed, 64-bit reads"
+    },
+    "packedproved": {
+     "program": "packedproved",
+     "name": "proved Lean"
+    },
+    "Rust plain unbatched": {
+     "program": "filtermc6",
+     "name": "Rust plain step, one at a time"
+    },
+    "climb 2": {
+     "program": "climb",
+     "name": "proved Lean, tuned"
+    },
+    "Rust ported": {
+     "program": "filtermc2",
+     "name": "Rust ported to Lean's design"
     }
    }
   },
@@ -676,10 +889,12 @@
    "command": "nix run .#bench -- run climb_n4 && nix run .#bench -- check",
    "variants": {
     "Rust": {
-     "program": "filtermc"
+     "program": "filtermc",
+     "name": "Rust as first written"
     },
     "climb 2": {
-     "program": "climb"
+     "program": "climb",
+     "name": "proved Lean, tuned"
     }
    }
   },
@@ -687,10 +902,12 @@
    "command": "nix run .#bench -- run climb_n5 && nix run .#bench -- check",
    "variants": {
     "Rust": {
-     "program": "filtermc"
+     "program": "filtermc",
+     "name": "Rust as first written"
     },
     "climb 2": {
-     "program": "climb"
+     "program": "climb",
+     "name": "proved Lean, tuned"
     }
    }
   }
@@ -706,11 +923,11 @@
   }
  },
  "runs": {
-  "ladder-2026-12-17T073547+0000.json": {
+  "ladder-2026-12-18T034742+0000.json": {
    "experiment": "ladder",
    "machine": "max-memo-pmu",
    "toolchain": "1501c558",
-   "started": "2026-12-17T07:35:47+00:00"
+   "started": "2026-12-18T03:47:42+00:00"
   },
   "pull-2026-12-17T061453+0000.json": {
    "experiment": "pull",
@@ -724,23 +941,35 @@
    "toolchain": "1501c558",
    "started": "2026-12-17T10:34:10+00:00"
   },
-  "silent_copy-2026-12-17T062646+0000.json": {
+  "silent_copy-2026-12-18T035111+0000.json": {
    "experiment": "silent_copy",
    "machine": "max-memo-pmu",
    "toolchain": "1501c558",
-   "started": "2026-12-17T06:26:46+00:00"
+   "started": "2026-12-18T03:51:11+00:00"
   },
-  "mlp-2026-12-17T065005+0000.json": {
+  "mlp-2026-12-18T035003+0000.json": {
    "experiment": "mlp",
    "machine": "max-memo-pmu",
    "toolchain": "1501c558",
-   "started": "2026-12-17T06:50:05+00:00"
+   "started": "2026-12-18T03:50:03+00:00"
   },
-  "env_padding-2026-12-17T060617+0000.json": {
+  "hierarchy-2026-12-17T231816+0000.json": {
+   "experiment": "hierarchy",
+   "machine": "max-memo-pmu",
+   "toolchain": "1501c558",
+   "started": "2026-12-17T23:18:16+00:00"
+  },
+  "topdown-2026-12-17T232742+0000.json": {
+   "experiment": "topdown",
+   "machine": "max-memo-pmu",
+   "toolchain": "1501c558",
+   "started": "2026-12-17T23:27:42+00:00"
+  },
+  "env_padding-2026-12-18T035050+0000.json": {
    "experiment": "env_padding",
    "machine": "max-memo-pmu",
    "toolchain": "1501c558",
-   "started": "2026-12-17T06:06:17+00:00"
+   "started": "2026-12-18T03:50:50+00:00"
   },
   "backend-2026-12-17T060628+0000.json": {
    "experiment": "backend",
@@ -772,11 +1001,17 @@
    "toolchain": "1501c558",
    "started": "2026-12-17T06:08:58+00:00"
   },
-  "climb-2026-12-17T073754+0000.json": {
+  "climb-2026-12-18T034705+0000.json": {
    "experiment": "climb",
    "machine": "max-memo-pmu",
    "toolchain": "1501c558",
-   "started": "2026-12-17T07:37:54+00:00"
+   "started": "2026-12-18T03:47:05+00:00"
+  },
+  "plainstep-2026-12-18T034626+0000.json": {
+   "experiment": "plainstep",
+   "machine": "max-memo-pmu",
+   "toolchain": "1501c558",
+   "started": "2026-12-18T03:46:26+00:00"
   },
   "climb_n4-2026-12-17T064626+0000.json": {
    "experiment": "climb_n4",
@@ -792,54 +1027,54 @@
   }
  },
  "measurements": {
-  "ladder-2026-12-17T073547+0000.json": {
+  "ladder-2026-12-18T034742+0000.json": {
    "PackedGenericFold": {
     "ns": {
-     "median": 177.4665245,
-     "low": 173.605718,
-     "high": 182.069779,
-     "min": 169.450771,
-     "max": 185.404855,
+     "median": 192.57165049999998,
+     "low": 184.73019,
+     "high": 196.886328,
+     "min": 182.493296,
+     "max": 213.199774,
      "n": 10
     },
     "instructions": {
-     "median": 1399.4089292513522,
-     "low": 1399.4073266241269,
-     "high": 1399.4118048990774,
-     "min": 1399.4069546198555,
-     "max": 1399.413566448716,
+     "median": 1399.4070320295677,
+     "low": 1399.3999623072143,
+     "high": 1399.4092284959647,
+     "min": 1399.3892559695744,
+     "max": 1399.413967994503,
      "n": 10
     },
     "cycles": {
-     "median": 1103.0416171572747,
-     "low": 1083.6293929327942,
-     "high": 1136.824930686851,
-     "min": 1048.738379790102,
-     "max": 1216.3865283029602,
+     "median": 1282.2980336838928,
+     "low": 1209.4861346349107,
+     "high": 1312.0884549568475,
+     "min": 1145.5115414325228,
+     "max": 1465.5669629571275,
      "n": 10
     },
     "llc": {
-     "median": 6.755245260227929,
-     "low": 6.708238691070147,
-     "high": 6.792782132416015,
-     "min": 6.670771843215517,
-     "max": 6.8519056465871895,
+     "median": 6.75813759343872,
+     "low": 6.648542399733907,
+     "high": 6.802730237820143,
+     "min": 6.562272967981373,
+     "max": 6.8462582935069936,
      "n": 10
     },
     "l1d": {
-     "median": 15.263442483763107,
-     "low": 15.21888238975544,
-     "high": 15.329704103425941,
-     "min": 15.17843786653362,
-     "max": 15.414573048509357,
+     "median": 15.260851036360135,
+     "low": 15.21192344808571,
+     "high": 15.38576405300842,
+     "min": 15.163150679236034,
+     "max": 15.414994288640303,
      "n": 10
     },
     "ipc": {
-     "median": 1.2687096916710154,
-     "low": 1.2310188523302021,
-     "high": 1.291501492318671,
-     "min": 1.150465087508393,
-     "max": 1.3343719758293875,
+     "median": 1.091370975041817,
+     "low": 1.066733457714268,
+     "high": 1.157031840151622,
+     "min": 0.9548575659629251,
+     "max": 1.221642880992329,
      "n": 10
     },
     "multiplexed": {
@@ -867,61 +1102,61 @@
      "n": 10
     },
     "pressure": {
-     "median": 0.0066365,
-     "low": 0.0049195,
-     "high": 0.007537,
-     "min": 0.002211,
-     "max": 0.011624,
+     "median": 0.0018549999999999999,
+     "low": 0.000732,
+     "high": 0.004119,
+     "min": 0.000577,
+     "max": 0.011695,
      "n": 10
     }
    },
    "Rust ported": {
     "ns": {
-     "median": 56.65,
-     "low": 54.4,
-     "high": 58.150000000000006,
-     "min": 53.9,
-     "max": 59.2,
+     "median": 62.25,
+     "low": 60.1,
+     "high": 63.95,
+     "min": 57.3,
+     "max": 75.0,
      "n": 10
     },
     "instructions": {
-     "median": 625.1350681861948,
-     "low": 625.1349779204523,
-     "high": 625.1355403033805,
-     "min": 625.1349024254679,
-     "max": 625.1357646000736,
+     "median": 625.1350731097807,
+     "low": 625.1348427953714,
+     "high": 625.1353305039127,
+     "min": 625.1347487001733,
+     "max": 625.1357569411621,
      "n": 10
     },
     "cycles": {
-     "median": 289.46760389860475,
-     "low": 281.4113935061184,
-     "high": 296.9110707377063,
-     "min": 279.3765268587084,
-     "max": 299.3637052938396,
+     "median": 303.9119780451832,
+     "low": 297.6500287756245,
+     "high": 311.8465263554085,
+     "min": 292.4153504280237,
+     "max": 320.1288327381265,
      "n": 10
     },
     "llc": {
-     "median": 2.2722026372914588,
-     "low": 2.267155961696689,
-     "high": 2.301529429914395,
-     "min": 2.2478358104441294,
-     "max": 2.4075941389632898,
+     "median": 2.2777304566461845,
+     "low": 2.2521494187980324,
+     "high": 2.2973687262573748,
+     "min": 2.1941889650403517,
+     "max": 2.3277592869772246,
      "n": 10
     },
     "l1d": {
-     "median": 4.178083915410605,
-     "low": 4.163850101972935,
-     "high": 4.184969003291144,
-     "min": 4.12383092187035,
-     "max": 4.303448260770618,
+     "median": 4.149539699420549,
+     "low": 4.12019129772596,
+     "high": 4.170758987185547,
+     "min": 4.070690658753917,
+     "max": 4.187872551336589,
      "n": 10
     },
     "ipc": {
-     "median": 2.159636370224095,
-     "low": 2.105461749446578,
-     "high": 2.221427391875876,
-     "min": 2.088212604470352,
-     "max": 2.2376101944893496,
+     "median": 2.0570299188245036,
+     "low": 2.004623396327048,
+     "high": 2.1005285173978328,
+     "min": 1.952763053531448,
+     "max": 2.137832981132824,
      "n": 10
     },
     "multiplexed": {
@@ -949,61 +1184,61 @@
      "n": 10
     },
     "pressure": {
-     "median": 0.0004445,
-     "low": 0.000407,
-     "high": 0.000532,
-     "min": 0.000387,
-     "max": 0.005643,
+     "median": 0.0005285,
+     "low": 0.000479,
+     "high": 0.0021270000000000004,
+     "min": 0.00043,
+     "max": 0.00542,
      "n": 10
     }
    },
    "packedproved": {
     "ns": {
-     "median": 117.9029755,
-     "low": 113.792145,
-     "high": 123.093676,
-     "min": 112.266276,
-     "max": 161.976117,
+     "median": 111.408071,
+     "low": 109.303577,
+     "high": 116.4725315,
+     "min": 99.38404,
+     "max": 122.522075,
      "n": 10
     },
     "instructions": {
-     "median": 1024.6194426391296,
-     "low": 1024.6190873203439,
-     "high": 1024.644481261926,
-     "min": 1024.6167863645117,
-     "max": 1024.7491608021287,
+     "median": 902.8590481285996,
+     "low": 902.8577143838734,
+     "high": 902.8775690177337,
+     "min": 902.8501971622638,
+     "max": 902.8809039266145,
      "n": 10
     },
     "cycles": {
-     "median": 629.2235173988586,
-     "low": 613.4225727815416,
-     "high": 654.9932344458449,
-     "min": 605.6749503264884,
-     "max": 854.6487360607812,
+     "median": 577.6350908893966,
+     "low": 556.3668758096564,
+     "high": 595.999013915148,
+     "min": 519.6937376363286,
+     "max": 627.4689091959456,
      "n": 10
     },
     "llc": {
-     "median": 4.573144245750398,
-     "low": 4.508331254485934,
-     "high": 4.604961005199307,
-     "min": 4.490592668452287,
-     "max": 4.763225298916374,
+     "median": 4.398139486283983,
+     "low": 4.377282355618577,
+     "high": 4.4816005593193635,
+     "min": 4.363216764700733,
+     "max": 4.604565477128302,
      "n": 10
     },
     "l1d": {
-     "median": 9.43588342261436,
-     "low": 9.395712158412548,
-     "high": 9.475116196628328,
-     "min": 9.380945503562488,
-     "max": 9.511236717259248,
+     "median": 8.4888056802864,
+     "low": 8.469208714090648,
+     "high": 8.537783598550497,
+     "min": 8.446202164627207,
+     "max": 8.764190868826917,
      "n": 10
     },
     "ipc": {
-     "median": 1.6286418636204112,
-     "low": 1.5643209316404831,
-     "high": 1.6703321049215778,
-     "min": 1.1988778005825358,
-     "max": 1.6916979755692785,
+     "median": 1.5631122699980833,
+     "low": 1.5149978314976642,
+     "high": 1.6232542200769258,
+     "min": 1.4388912960364977,
+     "max": 1.7373326606418196,
      "n": 10
     },
     "multiplexed": {
@@ -1031,61 +1266,61 @@
      "n": 10
     },
     "pressure": {
-     "median": 0.000874,
-     "low": 0.000662,
-     "high": 0.001811,
-     "min": 0.000646,
-     "max": 0.00215,
+     "median": 0.0008975000000000001,
+     "low": 0.00075,
+     "high": 0.0010425,
+     "min": 0.000713,
+     "max": 0.002749,
      "n": 10
     }
    },
    "PackedU64": {
     "ns": {
-     "median": 137.559037,
-     "low": 131.0442615,
-     "high": 139.78988650000002,
-     "min": 125.087601,
-     "max": 174.357657,
+     "median": 151.4469385,
+     "low": 145.653791,
+     "high": 154.113078,
+     "min": 140.112628,
+     "max": 157.137412,
      "n": 10
     },
     "instructions": {
-     "median": 1195.3593599557098,
-     "low": 1195.3472410959685,
-     "high": 1195.3614119969188,
-     "min": 1195.3354012394307,
-     "max": 1195.440600765016,
+     "median": 1195.357935945241,
+     "low": 1195.3465085757925,
+     "high": 1195.3601466353307,
+     "min": 1195.3345089762443,
+     "max": 1195.3615673634088,
      "n": 10
     },
     "cycles": {
-     "median": 735.9823027173818,
-     "low": 706.43982858262,
-     "high": 747.1446267812439,
-     "min": 677.5485388985172,
-     "max": 860.7606956698703,
+     "median": 780.3729545235719,
+     "low": 762.175907963955,
+     "high": 794.6151744371793,
+     "min": 744.8554473460778,
+     "max": 814.4161770433976,
      "n": 10
     },
     "llc": {
-     "median": 2.446438770285174,
-     "low": 2.3957986357290406,
-     "high": 2.533397504070164,
-     "min": 2.3829056378341473,
-     "max": 2.630380932374,
+     "median": 2.431989686728638,
+     "low": 2.408909830541113,
+     "high": 2.4752507746441887,
+     "min": 2.396057630026434,
+     "max": 2.659092003221119,
      "n": 10
     },
     "l1d": {
-     "median": 6.096426789559372,
-     "low": 6.066983198536492,
-     "high": 6.184712156224288,
-     "min": 6.054186798662535,
-     "max": 6.240034114979956,
+     "median": 6.087701648197749,
+     "low": 6.060897646307092,
+     "high": 6.108216042574795,
+     "min": 6.045147641930571,
+     "max": 6.381734918509182,
      "n": 10
     },
     "ipc": {
-     "median": 1.6243413976916279,
-     "low": 1.5999309628046539,
-     "high": 1.6933398093489354,
-     "min": 1.3887268533854495,
-     "max": 1.764242312194292,
+     "median": 1.5317792813122164,
+     "low": 1.504552721111524,
+     "high": 1.5684850678579996,
+     "min": 1.4677503610062577,
+     "max": 1.6048170886233266,
      "n": 10
     },
     "multiplexed": {
@@ -1113,61 +1348,61 @@
      "n": 10
     },
     "pressure": {
-     "median": 0.005169,
-     "low": 0.001878,
-     "high": 0.006158,
-     "min": 0.000682,
-     "max": 0.006263,
+     "median": 0.0019075,
+     "low": 0.000773,
+     "high": 0.0039135,
+     "min": 0.000733,
+     "max": 0.007815,
      "n": 10
     }
    },
    "PackedHash": {
     "ns": {
-     "median": 313.01577299999997,
-     "low": 309.767142,
-     "high": 323.327848,
-     "min": 309.627318,
-     "max": 395.780541,
+     "median": 364.404314,
+     "low": 353.050256,
+     "high": 397.6541125,
+     "min": 337.820735,
+     "max": 522.01295,
      "n": 10
     },
     "instructions": {
-     "median": 1170.0085853662272,
-     "low": 1170.004235925109,
-     "high": 1170.0149802837736,
-     "min": 1170.0019814698107,
-     "max": 1170.0463035904977,
+     "median": 1170.011477699438,
+     "low": 1170.0089934767957,
+     "high": 1170.0280816724435,
+     "min": 1170.0029979167762,
+     "max": 1170.0605322068168,
      "n": 10
     },
     "cycles": {
-     "median": 2333.9849420329815,
-     "low": 2311.0518984253276,
-     "high": 2386.5877555341103,
-     "min": 2266.612907125851,
-     "max": 2614.1104212620135,
+     "median": 2552.4654760888784,
+     "low": 2525.315863082734,
+     "high": 2725.9744712068696,
+     "min": 2434.9314926780808,
+     "max": 3027.3606893239153,
      "n": 10
     },
     "llc": {
-     "median": 12.750760967561227,
-     "low": 12.607170054093798,
-     "high": 12.921715530521857,
-     "min": 12.463450033261559,
-     "max": 13.08633945608599,
+     "median": 12.866347344764804,
+     "low": 12.771305997584161,
+     "high": 12.971539484971027,
+     "min": 12.617364612327783,
+     "max": 13.335934080843092,
      "n": 10
     },
     "l1d": {
-     "median": 26.09098650062147,
-     "low": 26.01246788727833,
-     "high": 26.14327689809709,
-     "min": 25.97458280815083,
-     "max": 26.533022490940603,
+     "median": 26.02507035257252,
+     "low": 25.965002604029902,
+     "high": 26.057231763037656,
+     "min": 25.870841211070847,
+     "max": 26.26533697022215,
      "n": 10
     },
     "ipc": {
-     "median": 0.5013011442792076,
-     "low": 0.4903281036484271,
-     "high": 0.5062687886915461,
-     "min": 0.44757475666183977,
-     "max": 0.5161926133689269,
+     "median": 0.4583834757260326,
+     "low": 0.43086989339971704,
+     "high": 0.4633581354912357,
+     "min": 0.38648988399831835,
+     "max": 0.4805106038564817,
      "n": 10
     },
     "multiplexed": {
@@ -1195,61 +1430,61 @@
      "n": 10
     },
     "pressure": {
-     "median": 0.006791,
-     "low": 0.003921,
-     "high": 0.0093785,
-     "min": 0.000662,
-     "max": 0.011994,
+     "median": 0.004365,
+     "low": 0.0024345,
+     "high": 0.00878,
+     "min": 0.001334,
+     "max": 0.011839,
      "n": 10
     }
    },
    "PackedFloat": {
     "ns": {
-     "median": 138.247119,
-     "low": 134.965162,
-     "high": 144.33694450000002,
-     "min": 131.470596,
-     "max": 177.719503,
+     "median": 154.5582585,
+     "low": 151.334928,
+     "high": 156.540484,
+     "min": 143.743669,
+     "max": 173.76182,
      "n": 10
     },
     "instructions": {
-     "median": 1335.7297700794775,
-     "low": 1335.7249720449731,
-     "high": 1335.771227220209,
-     "min": 1335.720061862122,
-     "max": 1335.8129278049123,
+     "median": 1335.7215599999126,
+     "low": 1335.720684148679,
+     "high": 1335.729990546715,
+     "min": 1335.7196302277541,
+     "max": 1335.7322925966773,
      "n": 10
     },
     "cycles": {
-     "median": 747.5542759702746,
-     "low": 733.4175436120302,
-     "high": 766.2988003956375,
-     "min": 714.664263956725,
-     "max": 940.2534645633108,
+     "median": 820.9671222077798,
+     "low": 784.4145063065665,
+     "high": 829.8363484826602,
+     "min": 768.7875445310996,
+     "max": 856.7345060220927,
      "n": 10
     },
     "llc": {
-     "median": 2.2450022867321393,
-     "low": 2.217386166692926,
-     "high": 2.295629879820738,
-     "min": 2.1795812326033297,
-     "max": 2.329807498730809,
+     "median": 2.2787490918719255,
+     "low": 2.259941814155419,
+     "high": 2.2959665983929414,
+     "min": 2.2430385965372968,
+     "max": 2.388152539257392,
      "n": 10
     },
     "l1d": {
-     "median": 5.762376253873221,
-     "low": 5.7174261024456,
-     "high": 5.8261180916618525,
-     "min": 5.674681717521839,
-     "max": 9.469442584423087,
+     "median": 5.790970526320397,
+     "low": 5.761680934124608,
+     "high": 5.842589127846927,
+     "min": 5.731729666684172,
+     "max": 5.954489653904732,
      "n": 10
     },
     "ipc": {
-     "median": 1.787006208321844,
-     "low": 1.7430805607978526,
-     "high": 1.8212416056279304,
-     "min": 1.4206058550242713,
-     "max": 1.8691475076831316,
+     "median": 1.6270121860685864,
+     "low": 1.6096604899057123,
+     "high": 1.702839864336361,
+     "min": 1.5590836911955184,
+     "max": 1.7374388737436604,
      "n": 10
     },
     "multiplexed": {
@@ -1277,61 +1512,61 @@
      "n": 10
     },
     "pressure": {
-     "median": 0.005525499999999999,
-     "low": 0.000725,
-     "high": 0.0067209999999999995,
-     "min": 0.000667,
-     "max": 0.007879,
+     "median": 0.0013449999999999998,
+     "low": 0.000742,
+     "high": 0.006069,
+     "min": 0.000555,
+     "max": 0.008502,
      "n": 10
     }
    },
    "Packed": {
     "ns": {
-     "median": 170.728286,
-     "low": 168.80097849999999,
-     "high": 176.2086895,
-     "min": 165.923862,
-     "max": 177.999946,
+     "median": 188.11570749999998,
+     "low": 182.632808,
+     "high": 198.764046,
+     "min": 174.132901,
+     "max": 212.727324,
      "n": 10
     },
     "instructions": {
-     "median": 1354.9379726642508,
-     "low": 1354.935689214502,
-     "high": 1354.9432337893668,
-     "min": 1354.9321885448944,
-     "max": 1354.9448569315336,
+     "median": 1354.937304424225,
+     "low": 1354.936586127742,
+     "high": 1354.9402957762197,
+     "min": 1354.9334785244123,
+     "max": 1354.9432901370726,
      "n": 10
     },
     "cycles": {
-     "median": 1056.447254444357,
-     "low": 1036.2467170623042,
-     "high": 1083.7536390770792,
-     "min": 1011.0872694667647,
-     "max": 1101.369400241584,
+     "median": 1247.9254771501846,
+     "low": 1189.5286016578261,
+     "high": 1283.9893459070777,
+     "min": 1177.778085775432,
+     "max": 1320.2634392013724,
      "n": 10
     },
     "llc": {
-     "median": 6.781482502669678,
-     "low": 6.745125923445897,
-     "high": 6.862691035134709,
-     "min": 6.7044026705530175,
-     "max": 6.909091456156014,
+     "median": 6.8259692899532585,
+     "low": 6.739441096406001,
+     "high": 6.9687149878332715,
+     "min": 6.7271523729496,
+     "max": 7.128445416032071,
      "n": 10
     },
     "l1d": {
-     "median": 15.299227653484586,
-     "low": 15.256117008472945,
-     "high": 15.34149937415752,
-     "min": 15.246505895173573,
-     "max": 15.347418071529857,
+     "median": 15.287857178807137,
+     "low": 15.244758569227807,
+     "high": 15.398446663340511,
+     "min": 15.208868363006145,
+     "max": 15.532427284106227,
      "n": 10
     },
     "ipc": {
-     "median": 1.2825859675030198,
-     "low": 1.2504820577080888,
-     "high": 1.3075504458752054,
-     "min": 1.2302306909193694,
-     "max": 1.3400825783504011,
+     "median": 1.0858426070336296,
+     "low": 1.0556035679971194,
+     "high": 1.1390555696218245,
+     "min": 1.0262622194568167,
+     "max": 1.1504176391437295,
      "n": 10
     },
     "multiplexed": {
@@ -1359,61 +1594,61 @@
      "n": 10
     },
     "pressure": {
-     "median": 0.0045675,
-     "low": 0.0019825,
-     "high": 0.006265,
-     "min": 0.000846,
-     "max": 0.01163,
+     "median": 0.0027495,
+     "low": 0.000906,
+     "high": 0.005801,
+     "min": 0.000657,
+     "max": 0.007581,
      "n": 10
     }
    },
    "PackedGenericForIn": {
     "ns": {
-     "median": 168.417917,
-     "low": 164.107936,
-     "high": 171.088396,
-     "min": 161.979471,
-     "max": 193.39379,
+     "median": 189.4826765,
+     "low": 182.65672,
+     "high": 192.485721,
+     "min": 175.61443,
+     "max": 196.708505,
      "n": 10
     },
     "instructions": {
-     "median": 1346.7565598576755,
-     "low": 1346.75135343907,
-     "high": 1346.7586687936557,
-     "min": 1346.7499338051223,
-     "max": 1346.760308894841,
+     "median": 1346.7553738205277,
+     "low": 1346.7541845009891,
+     "high": 1346.756388352765,
+     "min": 1346.7519951464383,
+     "max": 1346.7576381229978,
      "n": 10
     },
     "cycles": {
-     "median": 1038.5889434859864,
-     "low": 1022.5500061271292,
-     "high": 1088.5594438207902,
-     "min": 1008.2936705661467,
-     "max": 1163.9273360774118,
+     "median": 1222.646962749243,
+     "low": 1160.681151309455,
+     "high": 1288.5878701442502,
+     "min": 1046.0647905615951,
+     "max": 1367.8220200269593,
      "n": 10
     },
     "llc": {
-     "median": 6.824226887593438,
-     "low": 6.794699322076922,
-     "high": 6.967046439262644,
-     "min": 6.777948462090577,
-     "max": 7.262676592615934,
+     "median": 6.669981334138614,
+     "low": 6.580346904924461,
+     "high": 6.745845040526583,
+     "min": 6.544544776184725,
+     "max": 6.833320750835916,
      "n": 10
     },
     "l1d": {
-     "median": 15.324302109045394,
-     "low": 15.287688409222204,
-     "high": 15.461033920224779,
-     "min": 15.27979043029953,
-     "max": 15.807137120774469,
+     "median": 15.163685435376294,
+     "low": 15.069852007947762,
+     "high": 15.254962974633685,
+     "min": 15.051087674842007,
+     "max": 18.660144556483377,
      "n": 10
     },
     "ipc": {
-     "median": 1.29672669756062,
-     "low": 1.239452855264068,
-     "high": 1.3172640735946546,
-     "min": 1.1570828067614602,
-     "max": 1.3356737156575453,
+     "median": 1.1019544920036763,
+     "low": 1.0461800419288227,
+     "high": 1.161450730443002,
+     "min": 0.9845981270680133,
+     "max": 1.2874491725953787,
      "n": 10
     },
     "multiplexed": {
@@ -1441,61 +1676,61 @@
      "n": 10
     },
     "pressure": {
-     "median": 0.004089499999999999,
-     "low": 0.000933,
-     "high": 0.0101395,
-     "min": 0.000782,
-     "max": 0.015183,
+     "median": 0.0034475,
+     "low": 0.000798,
+     "high": 0.011435,
+     "min": 0.000746,
+     "max": 0.02371,
      "n": 10
     }
    },
    "PackedBytes": {
     "ns": {
-     "median": 167.96167000000003,
-     "low": 166.622911,
-     "high": 170.67984,
-     "min": 165.29458,
-     "max": 185.096076,
+     "median": 193.214655,
+     "low": 184.372083,
+     "high": 195.118131,
+     "min": 181.075576,
+     "max": 203.991102,
      "n": 10
     },
     "instructions": {
-     "median": 2150.6691683953923,
-     "low": 2150.668132527616,
-     "high": 2150.6698196764,
-     "min": 2150.6674150517306,
-     "max": 2150.670467127952,
+     "median": 2150.6677643528,
+     "low": 2150.6672908679516,
+     "high": 2150.669524534776,
+     "min": 2150.666849933477,
+     "max": 2150.670060111514,
      "n": 10
     },
     "cycles": {
-     "median": 908.0093597368837,
-     "low": 903.138918156872,
-     "high": 922.2225810969312,
-     "min": 885.3006171988516,
-     "max": 1000.0606016840852,
+     "median": 1004.6885016762075,
+     "low": 973.278294207237,
+     "high": 1015.8601800063022,
+     "min": 966.256119470266,
+     "max": 1022.355157401572,
      "n": 10
     },
     "llc": {
-     "median": 2.1514098414824154,
-     "low": 2.1255530828212805,
-     "high": 2.160501242931919,
-     "min": 2.1120028272324634,
-     "max": 2.201944707035695,
+     "median": 2.222106517952488,
+     "low": 2.1510578050872677,
+     "high": 2.24163072448926,
+     "min": 2.097163686255974,
+     "max": 2.253176807065455,
      "n": 10
     },
     "l1d": {
-     "median": 5.8144396193302175,
-     "low": 5.785378700348371,
-     "high": 5.833615618927578,
-     "min": 5.777022280867602,
-     "max": 5.856952869247063,
+     "median": 5.789629122682632,
+     "low": 5.782758258494827,
+     "high": 5.800211823608704,
+     "min": 5.769406040474065,
+     "max": 5.829876428934055,
      "n": 10
     },
     "ipc": {
-     "median": 2.36856527571316,
-     "low": 2.3320493947047827,
-     "high": 2.381332424930893,
-     "min": 2.1505394816002235,
-     "max": 2.4293074841137936,
+     "median": 2.140814030541331,
+     "low": 2.1170982887040113,
+     "high": 2.2097174805108506,
+     "min": 2.1036404939207087,
+     "max": 2.2257735070280753,
      "n": 10
     },
     "multiplexed": {
@@ -1523,61 +1758,61 @@
      "n": 10
     },
     "pressure": {
-     "median": 0.006175,
-     "low": 0.0059685,
-     "high": 0.0063535,
-     "min": 0.005491,
-     "max": 0.007792,
+     "median": 0.004751,
+     "low": 0.001898,
+     "high": 0.006182,
+     "min": 0.001154,
+     "max": 0.006588,
      "n": 10
     }
    },
    "Rust ported, read-ahead": {
     "ns": {
-     "median": 56.7,
-     "low": 55.8,
-     "high": 58.0,
-     "min": 53.9,
+     "median": 60.15,
+     "low": 57.1,
+     "high": 62.6,
+     "min": 56.7,
      "max": 67.9,
      "n": 10
     },
     "instructions": {
-     "median": 663.3667554553333,
-     "low": 663.3665669914045,
-     "high": 663.3669417310016,
-     "min": 663.366465237295,
-     "max": 663.3674182247081,
+     "median": 663.3668098883111,
+     "low": 663.3666435805193,
+     "high": 663.3669597841499,
+     "min": 663.3665084554383,
+     "max": 663.3674220541639,
      "n": 10
     },
     "cycles": {
-     "median": 287.0952598996902,
-     "low": 283.7910977189573,
-     "high": 293.0534039484971,
-     "min": 278.2116146298339,
-     "max": 341.95700122980236,
+     "median": 297.97528223088773,
+     "low": 290.43547202965533,
+     "high": 306.44530114839904,
+     "min": 289.62353113019276,
+     "max": 312.0162243098227,
      "n": 10
     },
     "llc": {
-     "median": 1.931473804334506,
-     "low": 1.9039132114034627,
-     "high": 1.9600114555433013,
-     "min": 1.8869210957057578,
-     "max": 1.984995098296658,
+     "median": 1.9153621899234985,
+     "low": 1.907105609824414,
+     "high": 1.931580755562558,
+     "min": 1.8657622586348757,
+     "max": 1.9666235579363829,
      "n": 10
     },
     "l1d": {
-     "median": 3.1022393563013146,
-     "low": 3.0841101657826093,
-     "high": 3.121809789839469,
-     "min": 3.072802330059696,
-     "max": 3.167061100607461,
+     "median": 3.106698210440628,
+     "low": 3.0859327131803305,
+     "high": 3.117418224708086,
+     "min": 3.065741907812965,
+     "max": 3.12332269838769,
      "n": 10
     },
     "ipc": {
-     "median": 2.310614924091972,
-     "low": 2.2636386558168566,
-     "high": 2.337703907514113,
-     "min": 1.939913110946005,
-     "max": 2.384398721481602,
+     "median": 2.2267144167640645,
+     "low": 2.1648483777884,
+     "high": 2.2840409396952186,
+     "min": 2.1260653975066686,
+     "max": 2.2904445677872767,
      "n": 10
     },
     "multiplexed": {
@@ -1605,61 +1840,61 @@
      "n": 10
     },
     "pressure": {
-     "median": 0.00044799999999999994,
-     "low": 0.000371,
-     "high": 0.0012475,
-     "min": 0.000283,
-     "max": 0.011539,
+     "median": 0.0005605,
+     "low": 0.000477,
+     "high": 0.0082115,
+     "min": 0.000411,
+     "max": 0.011108,
      "n": 10
     }
    },
    "Rust tight": {
     "ns": {
-     "median": 57.4,
-     "low": 56.35,
-     "high": 60.75,
-     "min": 55.9,
-     "max": 63.1,
+     "median": 62.4,
+     "low": 60.7,
+     "high": 64.4,
+     "min": 60.2,
+     "max": 75.3,
      "n": 10
     },
     "instructions": {
-     "median": 632.6553629339321,
-     "low": 632.6552702063967,
-     "high": 632.6558681485566,
-     "min": 632.6551892407612,
-     "max": 632.6562768061901,
+     "median": 632.6554307700051,
+     "low": 632.6552346471649,
+     "high": 632.6556679227282,
+     "min": 632.6551843171752,
+     "max": 632.6559053489838,
      "n": 10
     },
     "cycles": {
-     "median": 295.4998429923148,
-     "low": 291.45804557708806,
-     "high": 306.3301991973461,
-     "min": 288.63795668994976,
-     "max": 316.3169624100625,
+     "median": 310.0852097666439,
+     "low": 306.52884510179786,
+     "high": 314.1950131186212,
+     "min": 297.7393448129475,
+     "max": 319.3641752227649,
      "n": 10
     },
     "llc": {
-     "median": 1.8791278797507134,
-     "low": 1.865680198869107,
-     "high": 1.9000498376310768,
-     "min": 1.8607467657510985,
-     "max": 1.918043629536264,
+     "median": 1.9059912382052762,
+     "low": 1.8940107859356126,
+     "high": 1.9177443849237612,
+     "min": 1.8781330418570452,
+     "max": 1.973239763317753,
      "n": 10
     },
     "l1d": {
-     "median": 3.0704302557638776,
-     "low": 3.055133768359505,
-     "high": 3.091917058365282,
-     "min": 3.0412219027362006,
-     "max": 3.1166145860686587,
+     "median": 3.0637462143094725,
+     "low": 3.0407588121247136,
+     "high": 3.101406176146211,
+     "min": 3.010558903593999,
+     "max": 3.14626004411533,
      "n": 10
     },
     "ipc": {
-     "median": 2.1409673095814536,
-     "low": 2.0657326924037136,
-     "high": 2.170659029271753,
-     "min": 2.0000693713301505,
-     "max": 2.191867916684912,
+     "median": 2.0402848502772795,
+     "low": 2.013723926595471,
+     "high": 2.06398847292697,
+     "min": 1.9809835711093193,
+     "max": 2.124862653953971,
      "n": 10
     },
     "multiplexed": {
@@ -1687,61 +1922,61 @@
      "n": 10
     },
     "pressure": {
-     "median": 0.000473,
-     "low": 0.00040300000000000004,
-     "high": 0.0019085,
-     "min": 0.000387,
-     "max": 0.003347,
+     "median": 0.0004925,
+     "low": 0.000453,
+     "high": 0.001702,
+     "min": 0.000431,
+     "max": 0.003389,
      "n": 10
     }
    },
    "Rust": {
     "ns": {
-     "median": 93.0,
-     "low": 89.1,
-     "high": 98.8,
-     "min": 86.4,
-     "max": 104.9,
+     "median": 108.69999999999999,
+     "low": 105.2,
+     "high": 115.35,
+     "min": 99.4,
+     "max": 123.0,
      "n": 10
     },
     "instructions": {
-     "median": 452.3790083460252,
-     "low": 452.3787928023738,
-     "high": 452.3791144766556,
-     "min": 452.37867518337623,
-     "max": 452.3791648066453,
+     "median": 452.3790586760149,
+     "low": 452.37895692190534,
+     "high": 452.3793393204138,
+     "min": 452.3788135908478,
+     "max": 452.3797321131593,
      "n": 10
     },
     "cycles": {
-     "median": 487.4693036298864,
-     "low": 466.5421272954852,
-     "high": 508.6678242564291,
-     "min": 448.55545927209704,
-     "max": 549.369910653327,
+     "median": 557.0254861220524,
+     "low": 539.2581627584335,
+     "high": 571.0173835407804,
+     "min": 513.1297167953364,
+     "max": 584.9759460943928,
      "n": 10
     },
     "llc": {
-     "median": 2.2836305538049473,
-     "low": 2.268952523501917,
-     "high": 2.293323179804982,
-     "min": 2.2354075853859214,
-     "max": 2.295162412688409,
+     "median": 2.2896819144652767,
+     "low": 2.2839013510319837,
+     "high": 2.3099129291178686,
+     "min": 2.247998288780351,
+     "max": 2.3259649134324176,
      "n": 10
     },
     "l1d": {
-     "median": 3.450480760814383,
-     "low": 3.446463114682352,
-     "high": 3.465483200724752,
-     "min": 3.4094678369483398,
-     "max": 3.4769034583267686,
+     "median": 3.44996050189941,
+     "low": 3.4344788329569527,
+     "high": 3.4784311376328274,
+     "min": 3.3979127277979098,
+     "max": 3.4992691210195543,
      "n": 10
     },
     "ipc": {
-     "median": 0.9280426574536207,
-     "low": 0.889340419601365,
-     "high": 0.9696423906802596,
-     "min": 0.8234506449650882,
-     "max": 1.0085241414166783,
+     "median": 0.8121626591203797,
+     "low": 0.7922338553145104,
+     "high": 0.8388918870127776,
+     "min": 0.7733292627147957,
+     "max": 0.8816076117593067,
      "n": 10
     },
     "multiplexed": {
@@ -1769,61 +2004,61 @@
      "n": 10
     },
     "pressure": {
-     "median": 0.0019450000000000001,
-     "low": 0.000462,
-     "high": 0.006732,
-     "min": 0.000404,
-     "max": 0.010183,
+     "median": 0.0005675000000000001,
+     "low": 0.000465,
+     "high": 0.0037065,
+     "min": 0.000446,
+     "max": 0.007656,
      "n": 10
     }
    },
    "PackedGeneric": {
     "ns": {
-     "median": 221.5476215,
-     "low": 216.943432,
-     "high": 227.394173,
-     "min": 215.722785,
-     "max": 256.320467,
+     "median": 249.295556,
+     "low": 241.9182845,
+     "high": 258.8303995,
+     "min": 233.157187,
+     "max": 270.42016,
      "n": 10
     },
     "instructions": {
-     "median": 2348.2433342852264,
-     "low": 2348.2324364748,
-     "high": 2348.294759772771,
-     "min": 2348.2085166001434,
-     "max": 2348.309606025594,
+     "median": 2348.2681434142114,
+     "low": 2348.24158258276,
+     "high": 2348.287779769095,
+     "min": 2348.2097130315283,
+     "max": 2348.3466193564764,
      "n": 10
     },
     "cycles": {
-     "median": 1371.9445866813717,
-     "low": 1346.07912694974,
-     "high": 1547.9931958777552,
-     "min": 1328.081941599706,
-     "max": 1818.5956685573237,
+     "median": 1550.5265285546102,
+     "low": 1502.646835556606,
+     "high": 1605.145495520631,
+     "min": 1404.8306144197609,
+     "max": 1684.647200449031,
      "n": 10
     },
     "llc": {
-     "median": 8.129626256061481,
-     "low": 8.082952576020167,
-     "high": 8.20635022232726,
-     "min": 8.074976366787459,
-     "max": 8.34344254941092,
+     "median": 8.1068125470476,
+     "low": 8.022804408907096,
+     "high": 8.195688196960944,
+     "min": 8.016678373859916,
+     "max": 8.300133046233567,
      "n": 10
     },
     "l1d": {
-     "median": 18.567370794163473,
-     "low": 18.530018009383262,
-     "high": 18.584315862262137,
-     "min": 18.495229045218213,
-     "max": 18.599129291178684,
+     "median": 18.526895361763213,
+     "low": 18.489055689039443,
+     "high": 18.648342173905434,
+     "min": 18.468681069796755,
+     "max": 18.704386805664967,
      "n": 10
     },
     "ipc": {
-     "median": 1.7118016581176465,
-     "low": 1.526856983696245,
-     "high": 1.7445629441431159,
-     "min": 1.2912404790425596,
-     "max": 1.7681963231854503,
+     "median": 1.5145660466564035,
+     "low": 1.4631389982750114,
+     "high": 1.5637135859946505,
+     "min": 1.3939344565100484,
+     "max": 1.6715648193141477,
      "n": 10
     },
     "multiplexed": {
@@ -1851,61 +2086,61 @@
      "n": 10
     },
     "pressure": {
-     "median": 0.0039835,
-     "low": 0.001255,
-     "high": 0.006011,
-     "min": 0.000769,
-     "max": 0.019455,
+     "median": 0.0032749999999999997,
+     "low": 0.000903,
+     "high": 0.0064884999999999995,
+     "min": 0.000727,
+     "max": 0.008794,
      "n": 10
     }
    },
    "Natural": {
     "ns": {
-     "median": 1354.481822,
-     "low": 1344.0073710000001,
-     "high": 1386.2534215,
-     "min": 1326.667447,
-     "max": 1523.714652,
+     "median": 1446.654528,
+     "low": 1425.797528,
+     "high": 1473.4509709999998,
+     "min": 1398.203002,
+     "max": 1521.341803,
      "n": 10
     },
     "instructions": {
-     "median": 10200.87341952891,
-     "low": 10200.818555737182,
-     "high": 10200.940324497138,
-     "min": 10200.69405602822,
-     "max": 10200.961794067189,
+     "median": 10200.874469346847,
+     "low": 10200.782695346008,
+     "high": 10200.96540223509,
+     "min": 10200.735901585176,
+     "max": 10201.003130853596,
      "n": 10
     },
     "cycles": {
-     "median": 9088.46145023677,
-     "low": 9051.515461154,
-     "high": 9214.232982992839,
-     "min": 9030.867571950002,
-     "max": 10108.915886004761,
+     "median": 9493.477779583092,
+     "low": 9394.113868278213,
+     "high": 9556.243725436776,
+     "min": 9294.896062553613,
+     "max": 9581.532584291792,
      "n": 10
     },
     "llc": {
-     "median": 47.7676535174098,
-     "low": 47.49415898587259,
-     "high": 47.838807266775206,
-     "min": 47.10286519878158,
-     "max": 47.87372752656548,
+     "median": 47.75688344668522,
+     "low": 47.55660400582953,
+     "high": 48.009381893020326,
+     "min": 47.417351592178285,
+     "max": 49.51142217232989,
      "n": 10
     },
     "l1d": {
-     "median": 75.42678053279765,
-     "low": 75.3249594077692,
-     "high": 75.50382945573587,
-     "min": 75.19634166622902,
-     "max": 75.69674211788596,
+     "median": 75.22725522118937,
+     "low": 75.01729819862402,
+     "high": 75.5633539686291,
+     "min": 74.87691527493304,
+     "max": 75.79348073455526,
      "n": 10
     },
     "ipc": {
-     "median": 1.1224003900003718,
-     "low": 1.107216341081213,
-     "high": 1.1269598002462793,
-     "min": 1.00909843328061,
-     "max": 1.1295532311659202,
+     "median": 1.0745156424249231,
+     "low": 1.0674613480139412,
+     "high": 1.085872673530483,
+     "min": 1.0646523698992785,
+     "max": 1.0974556178934507,
      "n": 10
     },
     "multiplexed": {
@@ -1933,61 +2168,61 @@
      "n": 10
     },
     "pressure": {
-     "median": 0.007417,
-     "low": 0.0058855,
-     "high": 0.009475,
-     "min": 0.003184,
-     "max": 0.012602,
+     "median": 0.005385,
+     "low": 0.002117,
+     "high": 0.011766,
+     "min": 0.00166,
+     "max": 0.012848,
      "n": 10
     }
    },
    "NaturalSized": {
     "ns": {
-     "median": 757.0899320000001,
-     "low": 746.238486,
-     "high": 826.1467815000001,
-     "min": 738.565444,
-     "max": 884.068136,
+     "median": 843.1515795,
+     "low": 817.204879,
+     "high": 867.653172,
+     "min": 784.756181,
+     "max": 887.177332,
      "n": 10
     },
     "instructions": {
-     "median": 9466.27346909301,
-     "low": 9466.1767914741,
-     "high": 9466.397885921608,
-     "min": 9466.088731224725,
-     "max": 9466.458198755317,
+     "median": 9466.269011880066,
+     "low": 9466.2511797459,
+     "high": 9466.3559533813,
+     "min": 9466.124604471928,
+     "max": 9466.394188855627,
      "n": 10
     },
     "cycles": {
-     "median": 5719.088353749803,
-     "low": 5667.176214867479,
-     "high": 5856.133531753847,
-     "min": 5630.326015790487,
-     "max": 6320.299902184759,
+     "median": 6016.231407171805,
+     "low": 5872.105339574252,
+     "high": 6120.796794034364,
+     "min": 5832.796468257095,
+     "max": 6189.479221373177,
      "n": 10
     },
     "llc": {
-     "median": 26.42108476445565,
-     "low": 26.21827925047704,
-     "high": 26.6210819197171,
-     "min": 26.107118629973915,
-     "max": 26.935102760709345,
+     "median": 26.825395692190536,
+     "low": 26.554745899199972,
+     "high": 27.11927879313061,
+     "min": 26.423075534373194,
+     "max": 27.601593272412163,
      "n": 10
     },
     "l1d": {
-     "median": 56.270672496192425,
-     "low": 56.14972241916566,
-     "high": 56.43024318138053,
-     "min": 56.11384151305079,
-     "max": 56.49210202107732,
+     "median": 56.72742727316492,
+     "low": 56.61771582812527,
+     "high": 56.99057789769445,
+     "min": 56.468757111846365,
+     "max": 57.48247859881309,
      "n": 10
     },
     "ipc": {
-     "median": 1.655232619060457,
-     "low": 1.6171731654345822,
-     "high": 1.6703591381590692,
-     "min": 1.4977444988267197,
-     "max": 1.6813066918627635,
+     "median": 1.5735337134922385,
+     "low": 1.5466422742631085,
+     "high": 1.612076047155505,
+     "min": 1.529433067028771,
+     "max": 1.6229135811592126,
      "n": 10
     },
     "multiplexed": {
@@ -2015,61 +2250,61 @@
      "n": 10
     },
     "pressure": {
-     "median": 0.002196,
-     "low": 0.0015660000000000001,
-     "high": 0.006439,
-     "min": 0.001528,
-     "max": 0.01263,
+     "median": 0.0028535,
+     "low": 0.002192,
+     "high": 0.007209,
+     "min": 0.001372,
+     "max": 0.01181,
      "n": 10
     }
    },
    "PackedGenericSpec": {
     "ns": {
-     "median": 215.400279,
-     "low": 213.245382,
-     "high": 224.77623549999998,
-     "min": 211.801912,
-     "max": 270.069582,
+     "median": 242.39210500000002,
+     "low": 238.0072255,
+     "high": 246.441235,
+     "min": 230.983433,
+     "max": 255.707036,
      "n": 10
     },
     "instructions": {
-     "median": 2124.4133005750746,
-     "low": 2124.38980631707,
-     "high": 2124.4506536333874,
-     "min": 2124.380042846139,
-     "max": 2124.509674299319,
+     "median": 2124.415184120232,
+     "low": 2124.3992634315423,
+     "high": 2124.451400377256,
+     "min": 2124.355726349281,
+     "max": 2124.468942019852,
      "n": 10
     },
     "cycles": {
-     "median": 1339.2245352134867,
-     "low": 1311.5288489312536,
-     "high": 1416.9618159497927,
-     "min": 1291.6231241137546,
-     "max": 1570.2004659900565,
+     "median": 1501.3180983907532,
+     "low": 1436.5001854550706,
+     "high": 1535.8912751868775,
+     "min": 1401.9534064649965,
+     "max": 1565.6248741750258,
      "n": 10
     },
     "llc": {
-     "median": 8.197633286942212,
-     "low": 8.121446812142219,
-     "high": 8.322504179577404,
-     "min": 8.067298308037042,
-     "max": 8.435069936803039,
+     "median": 8.297901294137212,
+     "low": 8.240759796841903,
+     "high": 8.371857658036168,
+     "min": 8.065043852738826,
+     "max": 8.454802575144862,
      "n": 10
     },
     "l1d": {
-     "median": 18.625094642263186,
-     "low": 18.540515915218037,
-     "high": 18.757406714458273,
-     "min": 18.511281576597867,
-     "max": 22.211954904329254,
+     "median": 18.621523948322043,
+     "low": 18.571717499956236,
+     "high": 18.67556905712235,
+     "min": 18.479149707648407,
+     "max": 18.756112905484656,
      "n": 10
     },
     "ipc": {
-     "median": 1.5864101360592862,
-     "low": 1.4993190844076563,
-     "high": 1.61984501035029,
-     "min": 1.3529355575032622,
-     "max": 1.6447443272391993,
+     "median": 1.4150882510113125,
+     "low": 1.383167694668236,
+     "high": 1.478901761348827,
+     "min": 1.35693477848148,
+     "max": 1.51532615781548,
      "n": 10
     },
     "multiplexed": {
@@ -2097,11 +2332,11 @@
      "n": 10
     },
     "pressure": {
-     "median": 0.006278499999999999,
-     "low": 0.002221,
-     "high": 0.007094,
-     "min": 0.0008,
-     "max": 0.008111,
+     "median": 0.005875999999999999,
+     "low": 0.004169,
+     "high": 0.0088495,
+     "min": 0.000947,
+     "max": 0.011951,
      "n": 10
     }
    }
@@ -2520,54 +2755,54 @@
     }
    }
   },
-  "silent_copy-2026-12-17T062646+0000.json": {
+  "silent_copy-2026-12-18T035111+0000.json": {
    "packedshared": {
     "ns": {
-     "median": 1531630.682374,
-     "low": 1499519.638076,
-     "high": 1540617.640391,
-     "min": 1499519.638076,
-     "max": 1540617.640391,
+     "median": 1418923.396601,
+     "low": 1412451.066802,
+     "high": 1424597.019275,
+     "min": 1412451.066802,
+     "max": 1424597.019275,
      "n": 3
     },
     "instructions": {
-     "median": 1783958.1261178863,
-     "low": 1783957.987296748,
-     "high": 1783958.3015695573,
-     "min": 1783957.987296748,
-     "max": 1783958.3015695573,
+     "median": 1783957.7895212285,
+     "low": 1783957.7343383017,
+     "high": 1783957.8264453479,
+     "min": 1783957.7343383017,
+     "max": 1783957.8264453479,
      "n": 3
     },
     "cycles": {
-     "median": 5270242.947877145,
-     "low": 5160075.258705962,
-     "high": 5300742.1306007225,
-     "min": 5160075.258705962,
-     "max": 5300742.1306007225,
+     "median": 4972994.148373984,
+     "low": 4970971.8277326105,
+     "high": 4980304.006639566,
+     "min": 4970971.8277326105,
+     "max": 4980304.006639566,
      "n": 3
     },
     "llc": {
-     "median": 65975.27513550136,
-     "low": 64108.78153794038,
-     "high": 69576.11901535682,
-     "min": 64108.78153794038,
-     "max": 69576.11901535682,
+     "median": 48936.889893857275,
+     "low": 47928.477292231255,
+     "high": 56701.512556458896,
+     "min": 47928.477292231255,
+     "max": 56701.512556458896,
      "n": 3
     },
     "l1d": {
-     "median": 286752.6506436314,
-     "low": 286602.18080397474,
-     "high": 287020.64464769646,
-     "min": 286602.1808039747,
-     "max": 287020.64464769646,
+     "median": 287106.29156504065,
+     "low": 286637.2067750677,
+     "high": 287280.24732384825,
+     "min": 286637.2067750677,
+     "max": 287280.24732384825,
      "n": 3
     },
     "ipc": {
-     "median": 0.338496347310768,
-     "low": 0.3365487808340876,
-     "high": 0.345723276634005,
-     "min": 0.3365487808340876,
-     "max": 0.345723276634005,
+     "median": 0.35872912237965277,
+     "low": 0.35820257798720556,
+     "high": 0.3588750552897295,
+     "min": 0.35820257798720556,
+     "max": 0.3588750552897295,
      "n": 3
     },
     "multiplexed": {
@@ -2595,61 +2830,61 @@
      "n": 3
     },
     "pressure": {
-     "median": 0.055132,
-     "low": 0.054402,
-     "high": 0.057047,
-     "min": 0.054402,
-     "max": 0.057047,
+     "median": 0.049716,
+     "low": 0.049203,
+     "high": 0.064336,
+     "min": 0.049203,
+     "max": 0.064336,
      "n": 3
     }
    },
    "packedproved": {
     "ns": {
-     "median": 170.523566,
-     "low": 167.385456,
-     "high": 170.587602,
-     "min": 167.385456,
-     "max": 170.587602,
+     "median": 151.35437,
+     "low": 146.098577,
+     "high": 159.941949,
+     "min": 146.098577,
+     "max": 159.941949,
      "n": 3
     },
     "instructions": {
-     "median": 1001.8889340560072,
-     "low": 1001.8602077687443,
-     "high": 1001.898995031617,
-     "min": 1001.8602077687443,
-     "max": 1001.898995031617,
+     "median": 901.5522583559169,
+     "low": 901.5140130984644,
+     "high": 905.9990740740741,
+     "min": 901.5140130984644,
+     "max": 905.9990740740741,
      "n": 3
     },
     "cycles": {
-     "median": 765.4451445347787,
-     "low": 760.4303635953027,
-     "high": 776.0068766937669,
-     "min": 760.4303635953027,
-     "max": 776.0068766937669,
+     "median": 668.0357271906053,
+     "low": 667.3677958446251,
+     "high": 672.8894421860886,
+     "min": 667.3677958446251,
+     "max": 672.8894421860886,
      "n": 3
     },
     "llc": {
-     "median": 6.432509033423668,
-     "low": 5.623498193315267,
-     "high": 6.947933604336043,
-     "min": 5.623498193315267,
-     "max": 6.947933604336043,
+     "median": 5.824435411020777,
+     "low": 5.408773712737127,
+     "high": 5.942682926829268,
+     "min": 5.408773712737127,
+     "max": 5.942682926829268,
      "n": 3
     },
     "l1d": {
-     "median": 24.091723125564588,
-     "low": 24.089769647696478,
-     "high": 24.25242773261066,
-     "min": 24.089769647696478,
-     "max": 24.25242773261066,
+     "median": 23.43539972899729,
+     "low": 23.37626467931346,
+     "high": 23.449074074074073,
+     "min": 23.37626467931346,
+     "max": 23.449074074074073,
      "n": 3
     },
     "ipc": {
-     "median": 1.308910249395533,
-     "low": 1.2910455278917652,
-     "high": 1.31752883895784,
-     "min": 1.2910455278917652,
-     "max": 1.31752883895784,
+     "median": 1.3508503387663504,
+     "low": 1.3398222677219407,
+     "high": 1.3562135035564837,
+     "min": 1.3398222677219407,
+     "max": 1.3562135035564837,
      "n": 3
     },
     "multiplexed": {
@@ -2677,71 +2912,71 @@
      "n": 3
     },
     "pressure": {
-     "median": 0.001908,
-     "low": 0.000806,
-     "high": 0.015545,
-     "min": 0.000806,
-     "max": 0.015545,
+     "median": 0.000625,
+     "low": 0.000585,
+     "high": 0.011155,
+     "min": 0.000585,
+     "max": 0.011155,
      "n": 3
     }
    }
   },
-  "mlp-2026-12-17T065005+0000.json": {
+  "mlp-2026-12-18T035003+0000.json": {
    "PackedU64": {
     "ns": {
-     "median": 139.7593,
-     "low": 136.291745,
-     "high": 143.957453,
-     "min": 136.291745,
-     "max": 143.957453,
+     "median": 143.713042,
+     "low": 131.395726,
+     "high": 154.718534,
+     "min": 131.395726,
+     "max": 154.718534,
      "n": 3
     },
     "instructions": {
-     "median": 1195.3586684654167,
-     "low": 1195.3570475115102,
-     "high": 1195.3610454632985,
-     "min": 1195.3570475115102,
-     "max": 1195.3610454632985,
+     "median": 1195.359409191569,
+     "low": 1195.359195289113,
+     "high": 1195.3595147751344,
+     "min": 1195.359195289113,
+     "max": 1195.3595147751344,
      "n": 3
     },
     "cycles": {
-     "median": 733.956613907708,
-     "low": 723.1024226231116,
-     "high": 752.7261736734765,
-     "min": 723.1024226231116,
-     "max": 752.7261736734765,
+     "median": 763.7587869597185,
+     "low": 704.5460585053306,
+     "high": 804.4760215893773,
+     "min": 704.5460585053306,
+     "max": 804.4760215893773,
      "n": 3
     },
     "mab": {
-     "median": 790.5005733242301,
-     "low": 764.5440994651891,
-     "high": 827.5523125536124,
-     "min": 764.5440994651891,
-     "max": 827.5523125536124,
+     "median": 883.4505606323197,
+     "low": 775.6500812938747,
+     "high": 941.973954230345,
+     "min": 775.6500812938747,
+     "max": 941.973954230345,
      "n": 3
     },
     "mab_busy": {
-     "median": 384.4492411112862,
-     "low": 381.3192677424155,
-     "high": 412.83632140293753,
-     "min": 381.3192677424155,
-     "max": 412.83632140293753,
+     "median": 423.35640689827216,
+     "low": 363.36316315232045,
+     "high": 469.65295447980674,
+     "min": 363.36316315232045,
+     "max": 469.65295447980674,
      "n": 3
     },
     "ipc": {
-     "median": 1.6286503123135943,
-     "low": 1.5880370436408415,
-     "high": 1.6531005955242568,
-     "min": 1.5880370436408415,
-     "max": 1.6531005955242568,
+     "median": 1.565100696189586,
+     "low": 1.4858858221945523,
+     "high": 1.6966374034155054,
+     "min": 1.4858858221945523,
+     "max": 1.6966374034155054,
      "n": 3
     },
     "mlp": {
-     "median": 2.0045530629217643,
-     "low": 1.9886737121790214,
-     "high": 2.073067479659119,
-     "min": 1.9886737121790214,
-     "max": 2.073067479659119,
+     "median": 2.0867773493849664,
+     "low": 2.0056808868022276,
+     "high": 2.134641482545453,
+     "min": 2.0056808868022276,
+     "max": 2.134641482545453,
      "n": 3
     },
     "multiplexed": {
@@ -2769,69 +3004,69 @@
      "n": 3
     },
     "pressure": {
-     "median": 0.001209,
-     "low": 0.000859,
-     "high": 0.007984,
-     "min": 0.000859,
-     "max": 0.007984,
+     "median": 0.000914,
+     "low": 0.000913,
+     "high": 0.007087,
+     "min": 0.000913,
+     "max": 0.007087,
      "n": 3
     }
    },
    "packedproved": {
     "ns": {
-     "median": 122.084593,
-     "low": 119.693695,
-     "high": 125.925515,
-     "min": 119.693695,
-     "max": 125.925515,
+     "median": 106.106847,
+     "low": 100.108055,
+     "high": 106.737429,
+     "min": 100.108055,
+     "max": 106.737429,
      "n": 3
     },
     "instructions": {
-     "median": 1024.6177738170263,
-     "low": 1024.617594926737,
-     "high": 1024.6194330654903,
-     "min": 1024.617594926737,
-     "max": 1024.6194330654903,
+     "median": 902.8790942352467,
+     "low": 902.8782353430317,
+     "high": 902.9575236769778,
+     "min": 902.8782353430317,
+     "max": 902.9575236769778,
      "n": 3
     },
     "cycles": {
-     "median": 649.7432109220454,
-     "low": 649.5020755650088,
-     "high": 660.3528619163909,
-     "min": 649.5020755650088,
-     "max": 660.3528619163909,
+     "median": 559.3347387435884,
+     "low": 536.5074455560807,
+     "high": 563.4976837263449,
+     "min": 536.5074455560807,
+     "max": 563.4976837263449,
      "n": 3
     },
     "mab": {
-     "median": 1063.0266070584528,
-     "low": 1012.4358670106612,
-     "high": 1063.6694402867497,
-     "min": 1012.4358670106612,
-     "max": 1063.6694402867497,
+     "median": 1007.5519137431507,
+     "low": 954.9557954983106,
+     "high": 1079.1241591609335,
+     "min": 954.9557954983106,
+     "max": 1079.1241591609335,
      "n": 3
     },
     "mab_busy": {
-     "median": 418.9854699508079,
-     "low": 418.202466607146,
-     "high": 428.4784308641003,
-     "min": 418.202466607146,
-     "max": 428.4784308641003,
+     "median": 392.4742157274653,
+     "low": 366.0998120284299,
+     "high": 400.79025906815116,
+     "min": 366.0998120284299,
+     "max": 400.79025906815116,
      "n": 3
     },
     "ipc": {
-     "median": 1.5769605835687934,
-     "low": 1.5516216146069433,
-     "high": 1.5775432188348455,
-     "min": 1.5516216146069433,
-     "max": 1.5775432188348455,
+     "median": 1.6142017144569787,
+     "low": 1.6022749718728257,
+     "high": 1.6830288771502095,
+     "min": 1.6022749718728257,
+     "max": 1.6830288771502095,
      "n": 3
     },
     "mlp": {
-     "median": 2.482434035574854,
-     "low": 2.4209227535755558,
-     "high": 2.5371443243205074,
-     "min": 2.4209227535755558,
-     "max": 2.5371443243205074,
+     "median": 2.608457486517782,
+     "low": 2.5671798894498497,
+     "high": 2.692490984361566,
+     "min": 2.5671798894498497,
+     "max": 2.692490984361566,
      "n": 3
     },
     "multiplexed": {
@@ -2859,29 +3094,29 @@
      "n": 3
     },
     "pressure": {
-     "median": 0.000638,
-     "low": 0.000518,
-     "high": 0.000684,
-     "min": 0.000518,
-     "max": 0.000684,
+     "median": 0.001782,
+     "low": 0.000698,
+     "high": 0.013503,
+     "min": 0.000698,
+     "max": 0.013503,
      "n": 3
     }
    },
    "independent loads": {
     "ns": {
-     "median": 3.29,
-     "low": 3.29,
-     "high": 3.85,
-     "min": 3.29,
-     "max": 3.85,
+     "median": 3.54,
+     "low": 3.42,
+     "high": 3.59,
+     "min": 3.42,
+     "max": 3.59,
      "n": 3
     },
     "mlp": {
-     "median": 37.61650663641617,
-     "low": 36.923327807333585,
-     "high": 38.29249778025899,
-     "min": 36.923327807333585,
-     "max": 38.29249778025899,
+     "median": 37.59437738180994,
+     "low": 35.58108480375129,
+     "high": 38.1865245544136,
+     "min": 35.58108480375129,
+     "max": 38.1865245544136,
      "n": 3
     },
     "multiplexed": {
@@ -2892,70 +3127,78 @@
      "max": 0.0,
      "n": 3
     },
+    "bytes": {
+     "median": 1073741824.0,
+     "low": 1073741824.0,
+     "high": 1073741824.0,
+     "min": 1073741824.0,
+     "max": 1073741824.0,
+     "n": 3
+    },
     "pressure": {
-     "median": 0.000298,
-     "low": 0.000229,
-     "high": 0.000434,
-     "min": 0.000229,
-     "max": 0.000434,
+     "median": 0.000335,
+     "low": 0.0003,
+     "high": 0.000399,
+     "min": 0.0003,
+     "max": 0.000399,
      "n": 3
     }
    },
    "Rust": {
     "ns": {
-     "median": 94.5,
-     "low": 90.8,
-     "high": 95.6,
-     "min": 90.8,
-     "max": 95.6,
+     "median": 105.3,
+     "low": 89.4,
+     "high": 107.6,
+     "min": 89.4,
+     "max": 107.6,
      "n": 3
     },
     "instructions": {
-     "median": 452.3790170990669,
-     "low": 452.3788732209443,
-     "high": 452.3790274933039,
-     "min": 452.3788732209443,
-     "max": 452.3790274933039,
+     "median": 452.3791046294837,
+     "low": 452.3789788045096,
+     "high": 452.37969928925304,
+     "min": 452.3789788045096,
+     "max": 452.37969928925304,
      "n": 3
     },
     "cycles": {
-     "median": 484.2800891278469,
-     "low": 469.9246023930816,
-     "high": 494.8292604336257,
-     "min": 469.9246023930816,
-     "max": 494.8292604336257,
+     "median": 541.3837103706038,
+     "low": 457.30297067293384,
+     "high": 547.9727528753742,
+     "min": 457.30297067293384,
+     "max": 547.9727528753742,
      "n": 3
     },
     "mab": {
-     "median": 401.91846213434167,
-     "low": 386.74095044903106,
-     "high": 436.4584777585211,
-     "min": 386.74095044903106,
-     "max": 436.4584777585211,
+     "median": 576.4173991868424,
+     "low": 364.5717842418991,
+     "high": 637.4844748393817,
+     "min": 364.5717842418991,
+     "max": 637.4844748393817,
      "n": 3
     },
     "mab_busy": {
-     "median": 264.68103533165277,
-     "low": 251.19783898342175,
-     "high": 280.0293155777883,
-     "min": 251.19783898342175,
-     "max": 280.0293155777883,
+     "median": 338.3754748525113,
+     "low": 234.7801405519668,
+     "high": 361.4484686553577,
+     "min": 234.7801405519668,
+     "max": 361.4484686553577,
      "n": 3
     },
     "ipc": {
-     "median": 0.9341268147401404,
-     "low": 0.9142123630621155,
-     "high": 0.9626626716652288,
-     "min": 0.9142123630621155,
-     "max": 0.9626626716652288,
+     "median": 0.8355976918752024,
+     "low": 0.8255514474314346,
+     "high": 0.989232814218975,
+     "min": 0.8255514474314346,
+     "max": 0.989232814218975,
      "n": 3
     },
     "mlp": {
-     "median": 1.5395870920472159,
-     "low": 1.5185011711576788,
-     "high": 1.5586170928496197,
-     "min": 1.5185011711576788,
-     "max": 1.5586170928496197,
+     "median": 1.703484566776263,
+     "low": 1.5528220716828638,
+     "high": 1.7636939429040026,
+     "min": 1.5528220716828638,
+     "max": 1.7636939429040026,
      "n": 3
     },
     "multiplexed": {
@@ -2983,69 +3226,69 @@
      "n": 3
     },
     "pressure": {
-     "median": 0.003383,
-     "low": 0.000393,
-     "high": 0.003463,
-     "min": 0.000393,
-     "max": 0.003463,
+     "median": 0.000447,
+     "low": 0.00016,
+     "high": 0.000504,
+     "min": 0.00016,
+     "max": 0.000504,
      "n": 3
     }
    },
    "Packed": {
     "ns": {
-     "median": 168.709507,
-     "low": 167.35404,
-     "high": 176.390239,
-     "min": 167.35404,
-     "max": 176.390239,
+     "median": 176.748589,
+     "low": 176.290809,
+     "high": 180.52181,
+     "min": 176.290809,
+     "max": 180.52181,
      "n": 3
     },
     "instructions": {
-     "median": 1354.939670207272,
-     "low": 1354.9353483929415,
-     "high": 1354.9408277970344,
-     "min": 1354.9353483929415,
-     "max": 1354.9408277970344,
+     "median": 1354.940008293507,
+     "low": 1354.9376482546436,
+     "high": 1354.940065188278,
+     "min": 1354.9376482546436,
+     "max": 1354.940065188278,
      "n": 3
     },
     "cycles": {
-     "median": 1121.274781502197,
-     "low": 1034.8585152871874,
-     "high": 1156.7332625431088,
-     "min": 1034.8585152871874,
-     "max": 1156.7332625431088,
+     "median": 1177.0734943674177,
+     "low": 1123.6870552360695,
+     "high": 1203.791194549481,
+     "min": 1123.6870552360695,
+     "max": 1203.791194549481,
      "n": 3
     },
     "mab": {
-     "median": 1612.6820282548185,
-     "low": 1433.0128193766084,
-     "high": 1634.4076942518775,
-     "min": 1433.0128193766084,
-     "max": 1634.4076942518775,
+     "median": 1733.7266922911963,
+     "low": 1633.8179930807205,
+     "high": 1810.2526149712025,
+     "min": 1633.8179930807205,
+     "max": 1810.2526149712025,
      "n": 3
     },
     "mab_busy": {
-     "median": 815.7305687945311,
-     "low": 725.4139592414614,
-     "high": 849.8422898832345,
-     "min": 725.4139592414614,
-     "max": 849.8422898832345,
+     "median": 874.264441424645,
+     "low": 814.3394161502372,
+     "high": 898.9255920338568,
+     "min": 814.3394161502372,
+     "max": 898.9255920338568,
      "n": 3
     },
     "ipc": {
-     "median": 1.2083921734082248,
-     "low": 1.1713511417646632,
-     "high": 1.3092952595717187,
-     "min": 1.1713511417646632,
-     "max": 1.3092952595717187,
+     "median": 1.1511090979256806,
+     "low": 1.12556070464975,
+     "high": 1.2057962596801401,
+     "min": 1.12556070464975,
+     "max": 1.2057962596801401,
      "n": 3
     },
     "mlp": {
-     "median": 1.975441471894278,
-     "low": 1.9231894125631708,
-     "high": 1.9769787843527857,
-     "min": 1.9231894125631708,
-     "max": 1.9769787843527857,
+     "median": 2.0063108338836666,
+     "low": 1.9286654064087407,
+     "high": 2.0706007578454537,
+     "min": 1.9286654064087407,
+     "max": 2.0706007578454537,
      "n": 3
     },
     "multiplexed": {
@@ -3073,29 +3316,29 @@
      "n": 3
     },
     "pressure": {
-     "median": 0.003782,
-     "low": 0.000721,
-     "high": 0.006691,
-     "min": 0.000721,
-     "max": 0.006691,
+     "median": 0.005999,
+     "low": 0.000734,
+     "high": 0.006249,
+     "min": 0.000734,
+     "max": 0.006249,
      "n": 3
     }
    },
    "pointer chase": {
     "ns": {
-     "median": 121.07,
-     "low": 119.34,
-     "high": 121.89,
-     "min": 119.34,
-     "max": 121.89,
+     "median": 121.92,
+     "low": 120.95,
+     "high": 128.71,
+     "min": 120.95,
+     "max": 128.71,
      "n": 3
     },
     "mlp": {
-     "median": 1.0000847720444734,
-     "low": 1.0000546537980013,
-     "high": 1.0001219211047405,
-     "min": 1.0000546537980013,
-     "max": 1.0001219211047405,
+     "median": 1.0011151704351267,
+     "low": 1.0007248045253005,
+     "high": 1.001189781551662,
+     "min": 1.0007248045253005,
+     "max": 1.001189781551662,
      "n": 3
     },
     "multiplexed": {
@@ -3106,70 +3349,78 @@
      "max": 0.0,
      "n": 3
     },
+    "bytes": {
+     "median": 1073741824.0,
+     "low": 1073741824.0,
+     "high": 1073741824.0,
+     "min": 1073741824.0,
+     "max": 1073741824.0,
+     "n": 3
+    },
     "pressure": {
-     "median": 0.002381,
-     "low": 0.002059,
-     "high": 0.002631,
-     "min": 0.002059,
-     "max": 0.002631,
+     "median": 0.00254,
+     "low": 0.001899,
+     "high": 0.005547,
+     "min": 0.001899,
+     "max": 0.005547,
      "n": 3
     }
    },
    "Natural": {
     "ns": {
-     "median": 1342.717453,
-     "low": 1332.522124,
-     "high": 1353.88084,
-     "min": 1332.522124,
-     "max": 1353.88084,
+     "median": 1412.192923,
+     "low": 1351.521853,
+     "high": 1472.925763,
+     "min": 1351.521853,
+     "max": 1472.925763,
      "n": 3
     },
     "instructions": {
-     "median": 10200.903089604888,
-     "low": 10200.73709473417,
-     "high": 10200.962382709242,
-     "min": 10200.73709473417,
-     "max": 10200.962382709242,
+     "median": 10200.865423625335,
+     "low": 10200.807452230276,
+     "high": 10200.869050119916,
+     "min": 10200.807452230276,
+     "max": 10200.869050119916,
      "n": 3
     },
     "cycles": {
-     "median": 9065.792554006268,
-     "low": 9017.176663734397,
-     "high": 9166.189841985715,
-     "min": 9017.176663734397,
-     "max": 9166.189841985715,
+     "median": 9392.13168787091,
+     "low": 9080.453815669694,
+     "high": 9535.568668706126,
+     "min": 9080.453815669694,
+     "max": 9535.568668706126,
      "n": 3
     },
     "mab": {
-     "median": 20549.790591683734,
-     "low": 20204.802326777306,
-     "high": 20728.753535681775,
-     "min": 20204.802326777306,
-     "max": 20728.753535681775,
+     "median": 21140.271432369624,
+     "low": 20429.513328147157,
+     "high": 21767.828270792852,
+     "min": 20429.513328147157,
+     "max": 21767.828270792852,
      "n": 3
     },
     "mab_busy": {
-     "median": 7421.800655493409,
-     "low": 7349.968298671289,
-     "high": 7504.54902031581,
-     "min": 7349.968298671289,
-     "max": 7504.54902031581,
+     "median": 7730.470818453163,
+     "low": 7415.097583285192,
+     "high": 7893.635596104021,
+     "min": 7415.097583285192,
+     "max": 7893.635596104021,
      "n": 3
     },
     "ipc": {
-     "median": 1.1252146265139644,
-     "low": 1.1128655712551045,
-     "high": 1.1312746184325349,
-     "min": 1.1128655712551045,
-     "max": 1.1312746184325349,
+     "median": 1.086101408203603,
+     "low": 1.0697703938305405,
+     "high": 1.1233871820395365,
+     "min": 1.0697703938305405,
+     "max": 1.1233871820395365,
      "n": 3
     },
     "mlp": {
-     "median": 2.762158456099932,
-     "low": 2.7489645540960885,
-     "high": 2.768841625579549,
-     "min": 2.7489645540960885,
-     "max": 2.768841625579549,
+     "median": 2.7551240019010033,
+     "low": 2.7346680336605567,
+     "high": 2.7576429144431964,
+     "min": 2.7346680336605567,
+     "max": 2.7576429144431964,
      "n": 3
     },
     "multiplexed": {
@@ -3197,69 +3448,69 @@
      "n": 3
     },
     "pressure": {
-     "median": 0.008549,
-     "low": 0.00187,
-     "high": 0.011404,
-     "min": 0.00187,
-     "max": 0.011404,
+     "median": 0.007254,
+     "low": 0.003572,
+     "high": 0.008201,
+     "min": 0.003572,
+     "max": 0.008201,
      "n": 3
     }
    },
    "NaturalSized": {
     "ns": {
-     "median": 760.637777,
-     "low": 749.502254,
-     "high": 780.135366,
-     "min": 749.502254,
-     "max": 780.135366,
+     "median": 795.779109,
+     "low": 778.922798,
+     "high": 796.558333,
+     "min": 778.922798,
+     "max": 796.558333,
      "n": 3
     },
     "instructions": {
-     "median": 9466.233863220594,
-     "low": 9466.105851080125,
-     "high": 9466.273318103042,
-     "min": 9466.105851080125,
-     "max": 9466.273318103042,
+     "median": 9466.152247671691,
+     "low": 9466.123132319732,
+     "high": 9466.271088265672,
+     "min": 9466.123132319732,
+     "max": 9466.271088265672,
      "n": 3
     },
     "cycles": {
-     "median": 5730.032667992752,
-     "low": 5656.895443822978,
-     "high": 5743.935252109483,
-     "min": 5656.895443822978,
-     "max": 5743.935252109483,
+     "median": 5881.6044691936695,
+     "low": 5833.286931818182,
+     "high": 5890.760650263466,
+     "min": 5833.286931818182,
+     "max": 5890.760650263466,
      "n": 3
     },
     "mab": {
-     "median": 10278.6335128801,
-     "low": 10054.038312063441,
-     "high": 10479.408413095425,
-     "min": 10054.038312063441,
-     "max": 10479.408413095425,
+     "median": 10727.093212782067,
+     "low": 10431.886144810322,
+     "high": 10741.170541528807,
+     "min": 10431.886144810322,
+     "max": 10741.170541528807,
      "n": 3
     },
     "mab_busy": {
-     "median": 4088.837550658229,
-     "low": 3999.121377334874,
-     "high": 4099.922516980901,
-     "min": 3999.121377334874,
-     "max": 4099.922516980901,
+     "median": 4212.190653283266,
+     "low": 4133.778004262731,
+     "high": 4215.549416390946,
+     "min": 4133.778004262731,
+     "max": 4215.549416390946,
      "n": 3
     },
     "ipc": {
-     "median": 1.652045261623108,
-     "low": 1.6480175063957518,
-     "high": 1.6733973532350161,
-     "min": 1.6480175063957518,
-     "max": 1.6733973532350161,
+     "median": 1.6094506689888721,
+     "low": 1.606944110332569,
+     "high": 1.6228022380711389,
+     "min": 1.606944110332569,
+     "max": 1.6228022380711389,
      "n": 3
     },
     "mlp": {
-     "median": 2.5140618059369166,
-     "low": 2.5138278020425213,
-     "high": 2.5560015755644687,
-     "min": 2.5138278020425213,
-     "max": 2.5560015755644687,
+     "median": 2.546677986766968,
+     "low": 2.5235719320323957,
+     "high": 2.547988288256062,
+     "min": 2.5235719320323957,
+     "max": 2.547988288256062,
      "n": 3
     },
     "multiplexed": {
@@ -3287,69 +3538,69 @@
      "n": 3
     },
     "pressure": {
-     "median": 0.00715,
-     "low": 0.001691,
-     "high": 0.008466,
-     "min": 0.001691,
-     "max": 0.008466,
+     "median": 0.00256,
+     "low": 0.001502,
+     "high": 0.003259,
+     "min": 0.001502,
+     "max": 0.003259,
      "n": 3
     }
    },
    "PackedHash": {
     "ns": {
-     "median": 318.505321,
-     "low": 311.891382,
-     "high": 319.371572,
-     "min": 311.891382,
-     "max": 319.371572,
+     "median": 326.129095,
+     "low": 310.131723,
+     "high": 329.890335,
+     "min": 310.131723,
+     "max": 329.890335,
      "n": 3
     },
     "instructions": {
-     "median": 1170.011276653012,
-     "low": 1170.0068399550094,
-     "high": 1170.0604014582568,
-     "min": 1170.0068399550094,
-     "max": 1170.0604014582568,
+     "median": 1170.006412150097,
+     "low": 1170.0016105596694,
+     "high": 1170.0268040018907,
+     "min": 1170.0016105596694,
+     "max": 1170.0268040018907,
      "n": 3
     },
     "cycles": {
-     "median": 2330.6656928907796,
-     "low": 2270.228107548623,
-     "high": 2371.102395269856,
-     "min": 2270.228107548623,
-     "max": 2371.102395269856,
+     "median": 2367.8280054662746,
+     "low": 2300.546735771931,
+     "high": 2396.8723997995553,
+     "min": 2300.546735771931,
+     "max": 2396.8723997995553,
      "n": 3
     },
     "mab": {
-     "median": 3635.570128822891,
-     "low": 3547.545092388355,
-     "high": 3647.2103908451936,
-     "min": 3547.545092388355,
-     "max": 3647.2103908451936,
+     "median": 3736.9960162719044,
+     "low": 3576.8264299187717,
+     "high": 3855.4215049104564,
+     "min": 3576.8264299187717,
+     "max": 3855.4215049104564,
      "n": 3
     },
     "mab_busy": {
-     "median": 2098.443187288833,
-     "low": 2038.0959349780298,
-     "high": 2134.9642815722214,
-     "min": 2038.0959349780298,
-     "max": 2134.9642815722214,
+     "median": 2134.791193455351,
+     "low": 2064.6543943551633,
+     "high": 2172.195166570383,
+     "min": 2064.6543943551633,
+     "max": 2172.195166570383,
      "n": 3
     },
     "ipc": {
-     "median": 0.5020054328357244,
-     "low": 0.4934461198247208,
-     "high": 0.5153933199786167,
-     "min": 0.4934461198247208,
-     "max": 0.5153933199786167,
+     "median": 0.4941244076253215,
+     "low": 0.4881387979802103,
+     "high": 0.5085864093994583,
+     "min": 0.4881387979802103,
+     "max": 0.5085864093994583,
      "n": 3
     },
     "mlp": {
-     "median": 1.7325082474689297,
-     "low": 1.708323845193012,
-     "high": 1.7406173239958875,
-     "min": 1.708323845193012,
-     "max": 1.7406173239958875,
+     "median": 1.7505206259649413,
+     "low": 1.7324092786172538,
+     "high": 1.774896456931939,
+     "min": 1.7324092786172538,
+     "max": 1.774896456931939,
      "n": 3
     },
     "multiplexed": {
@@ -3377,63 +3628,1111 @@
      "n": 3
     },
     "pressure": {
-     "median": 0.002592,
-     "low": 0.001299,
-     "high": 0.006178,
-     "min": 0.001299,
-     "max": 0.006178,
+     "median": 0.000963,
+     "low": 0.000872,
+     "high": 0.001227,
+     "min": 0.000872,
+     "max": 0.001227,
      "n": 3
     }
    }
   },
-  "env_padding-2026-12-17T060617+0000.json": {
-   "PackedU64 pad 1024": {
+  "hierarchy-2026-12-17T231816+0000.json": {
+   "L3": {
     "ns": {
-     "median": 138.221252,
-     "low": 126.797591,
-     "high": 140.010042,
-     "min": 126.797591,
-     "max": 140.010042,
-     "n": 5
-    },
-    "instructions": {
-     "median": 1195.3611089228507,
-     "low": 1195.3368164968576,
-     "high": 1195.4403381737654,
-     "min": 1195.3368164968576,
-     "max": 1195.4403381737654,
+     "median": 9.49,
+     "low": 8.85,
+     "high": 10.58,
+     "min": 8.85,
+     "max": 10.58,
      "n": 5
     },
     "cycles": {
-     "median": 733.1118458195473,
-     "low": 684.1837154036027,
-     "high": 739.8832322357019,
-     "min": 684.1837154036027,
-     "max": 739.8832322357019,
+     "median": 50.28976985,
+     "low": 49.50685415,
+     "high": 53.20653835,
+     "min": 49.50685415,
+     "max": 53.20653835,
+     "n": 5
+    },
+    "multiplexed": {
+     "median": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 5
+    },
+    "bytes": {
+     "median": 4194304.0,
+     "low": 4194304.0,
+     "high": 4194304.0,
+     "min": 4194304.0,
+     "max": 4194304.0,
+     "n": 5
+    },
+    "pressure": {
+     "median": 0.000325,
+     "low": 0.000289,
+     "high": 0.00043,
+     "min": 0.000289,
+     "max": 0.00043,
+     "n": 5
+    }
+   },
+   "DRAM": {
+    "ns": {
+     "median": 123.82,
+     "low": 120.6,
+     "high": 125.25,
+     "min": 120.6,
+     "max": 125.25,
+     "n": 5
+    },
+    "cycles": {
+     "median": 671.51388505,
+     "low": 659.0872676,
+     "high": 677.9430183,
+     "min": 659.0872676,
+     "max": 677.9430183,
+     "n": 5
+    },
+    "multiplexed": {
+     "median": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 5
+    },
+    "bytes": {
+     "median": 1073741824.0,
+     "low": 1073741824.0,
+     "high": 1073741824.0,
+     "min": 1073741824.0,
+     "max": 1073741824.0,
+     "n": 5
+    },
+    "pressure": {
+     "median": 0.001236,
+     "low": 0.001085,
+     "high": 0.001572,
+     "min": 0.001085,
+     "max": 0.001572,
+     "n": 5
+    }
+   },
+   "L2": {
+    "ns": {
+     "median": 2.48,
+     "low": 2.39,
+     "high": 2.53,
+     "min": 2.39,
+     "max": 2.53,
+     "n": 5
+    },
+    "cycles": {
+     "median": 13.35520515,
+     "low": 13.33774765,
+     "high": 13.36412055,
+     "min": 13.33774765,
+     "max": 13.36412055,
+     "n": 5
+    },
+    "multiplexed": {
+     "median": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 5
+    },
+    "bytes": {
+     "median": 262144.0,
+     "low": 262144.0,
+     "high": 262144.0,
+     "min": 262144.0,
+     "max": 262144.0,
+     "n": 5
+    },
+    "pressure": {
+     "median": 0.000261,
+     "low": 0.000203,
+     "high": 0.000281,
+     "min": 0.000203,
+     "max": 0.000281,
+     "n": 5
+    }
+   },
+   "L1": {
+    "ns": {
+     "median": 0.91,
+     "low": 0.9,
+     "high": 1.38,
+     "min": 0.9,
+     "max": 1.38,
+     "n": 5
+    },
+    "cycles": {
+     "median": 5.0028022,
+     "low": 5.0018368,
+     "high": 5.00710135,
+     "min": 5.0018368,
+     "max": 5.00710135,
+     "n": 5
+    },
+    "multiplexed": {
+     "median": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 5
+    },
+    "bytes": {
+     "median": 16384.0,
+     "low": 16384.0,
+     "high": 16384.0,
+     "min": 16384.0,
+     "max": 16384.0,
+     "n": 5
+    },
+    "pressure": {
+     "median": 0.000205,
+     "low": 6e-06,
+     "high": 0.000221,
+     "min": 6e-06,
+     "max": 0.000221,
+     "n": 5
+    }
+   }
+  },
+  "topdown-2026-12-17T232742+0000.json": {
+   "Rust ported": {
+    "ns": {
+     "median": 56.3,
+     "low": 55.3,
+     "high": 57.2,
+     "min": 52.0,
+     "max": 68.2,
+     "n": 20
+    },
+    "not_halted": {
+     "median": 285.82033916942385,
+     "low": 282.0913478371234,
+     "high": 291.90647785261626,
+     "min": 267.8375172872573,
+     "max": 340.13058061113736,
+     "n": 20
+    },
+    "ret_ops": {
+     "median": 552.5596776911227,
+     "low": 552.5575452313428,
+     "high": 552.5636611456856,
+     "min": 552.5517244586243,
+     "max": 552.5782450807906,
+     "n": 10
+    },
+    "disp_ops": {
+     "median": 1084.3812105566058,
+     "low": 1047.8068206436112,
+     "high": 1118.1383907861107,
+     "min": 1023.4532959578454,
+     "max": 1125.7922285025297,
+     "n": 10
+    },
+    "fe_slots": {
+     "median": 965.4481612047687,
+     "low": 827.285350800028,
+     "high": 1172.2597973889679,
+     "min": 814.8322030968261,
+     "max": 1227.4359764236822,
+     "n": 10
+    },
+    "be_slots": {
+     "median": 287.8093959525935,
+     "low": 149.54364923060763,
+     "high": 331.0630322943473,
+     "min": 142.64582403322655,
+     "max": 349.31189330479845,
+     "n": 10
+    },
+    "nr_not_complete": {
+     "median": 115.85958698772824,
+     "low": 107.85876365474502,
+     "high": 123.65122110402115,
+     "min": 98.91215830313534,
+     "max": 171.49082298286154,
+     "n": 10
+    },
+    "nr_load": {
+     "median": 107.3363151116888,
+     "low": 99.15072081298251,
+     "high": 115.10512321000297,
+     "min": 90.39479008017786,
+     "max": 162.87390532272465,
+     "n": 10
+    },
+    "retiring": {
+     "median": 0.24082779797391335,
+     "low": 0.23189450592462613,
+     "high": 0.24496662722590007,
+     "min": 0.22814218685262563,
+     "max": 0.24667526255453856,
+     "n": 10
+    },
+    "bad_spec": {
+     "median": 0.23108952581862646,
+     "low": 0.20825775871829072,
+     "high": 0.24727058433576415,
+     "min": 0.20461124212690984,
+     "max": 0.25148743289248193,
+     "n": 10
+    },
+    "frontend": {
+     "median": 0.427954007064276,
+     "low": 0.3623320908319997,
+     "high": 0.49479953624359624,
+     "min": 0.3579030823830231,
+     "max": 0.5067874974808058,
+     "n": 10
+    },
+    "backend": {
+     "median": 0.13352392221446374,
+     "low": 0.0634319334902534,
+     "high": 0.1439793053188298,
+     "min": 0.054958175534346135,
+     "max": 0.1542447323502625,
+     "n": 10
+    },
+    "backend_memory": {
+     "median": 0.12206049021803586,
+     "low": 0.05858864617737229,
+     "high": 0.13355896193532896,
+     "min": 0.05219668623075734,
+     "max": 0.14270848102680525,
+     "n": 10
+    },
+    "backend_cpu": {
+     "median": 0.010160057363458444,
+     "low": 0.004843287312881112,
+     "high": 0.011278091319936151,
+     "min": 0.002761489303588792,
+     "max": 0.011727358118168676,
+     "n": 10
+    },
+    "multiplexed": {
+     "median": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 20
+    },
+    "states": {
+     "median": 1827936.0,
+     "low": 1827936.0,
+     "high": 1827936.0,
+     "min": 1827936.0,
+     "max": 1827936.0,
+     "n": 20
+    },
+    "transitions": {
+     "median": 6803688.0,
+     "low": 6803688.0,
+     "high": 6803688.0,
+     "min": 6803688.0,
+     "max": 6803688.0,
+     "n": 20
+    },
+    "pressure": {
+     "median": 0.0014855,
+     "low": 0.0005124999999999999,
+     "high": 0.0038205,
+     "min": 0.000286,
+     "max": 0.010336,
+     "n": 20
+    }
+   },
+   "PackedBytes": {
+    "ns": {
+     "median": 173.35661449999998,
+     "low": 170.2854235,
+     "high": 177.71256649999998,
+     "min": 162.381508,
+     "max": 196.84475,
+     "n": 20
+    },
+    "not_halted": {
+     "median": 930.2056962059941,
+     "low": 912.1741929148504,
+     "high": 939.5928591044762,
+     "min": 873.1917320956533,
+     "max": 1046.6300029103863,
+     "n": 20
+    },
+    "ret_ops": {
+     "median": 1754.7457834957022,
+     "low": 1754.5573638792605,
+     "high": 1754.7905304124433,
+     "min": 1754.4041558347776,
+     "max": 1755.2256484909756,
+     "n": 10
+    },
+    "disp_ops": {
+     "median": 2707.9246904705633,
+     "low": 2702.505063634613,
+     "high": 2709.04956683385,
+     "min": 2688.9826438124746,
+     "max": 2714.3375129107367,
+     "n": 10
+    },
+    "fe_slots": {
+     "median": 1370.0253531852318,
+     "low": 1366.8502953604502,
+     "high": 1409.0299003903856,
+     "min": 1338.0738149475692,
+     "max": 1417.7343429966913,
+     "n": 10
+    },
+    "be_slots": {
+     "median": 3322.1935092366475,
+     "low": 3088.3830388481874,
+     "high": 3509.939920216025,
+     "min": 2919.6383992656197,
+     "max": 4284.259962055565,
+     "n": 10
+    },
+    "nr_not_complete": {
+     "median": 496.3584572982861,
+     "low": 467.28206813586473,
+     "high": 520.6764353347163,
+     "min": 448.6655380713548,
+     "max": 625.969119816011,
+     "n": 10
+    },
+    "nr_load": {
+     "median": 477.00697590068796,
+     "low": 446.70555588379466,
+     "high": 500.1844230323162,
+     "min": 428.1376426745794,
+     "max": 607.9968609404268,
+     "n": 10
+    },
+    "retiring": {
+     "median": 0.23578813886010516,
+     "low": 0.23253201764623288,
+     "high": 0.24065927501802925,
+     "min": 0.22778948556737091,
+     "max": 0.2512060956032188,
+     "n": 10
+    },
+    "bad_spec": {
+     "median": 0.12745063797886463,
+     "low": 0.12577061452097155,
+     "high": 0.13019468132726641,
+     "min": 0.12385124532362221,
+     "max": 0.13641672101794078,
+     "n": 10
+    },
+    "frontend": {
+     "median": 0.1861157015161028,
+     "low": 0.18312363367906495,
+     "high": 0.19038942865218988,
+     "min": 0.17752881863200304,
+     "max": 0.19230192553842404,
+     "n": 10
+    },
+    "backend": {
+     "median": 0.4474880245927243,
+     "low": 0.4296173386574945,
+     "high": 0.46235635985006424,
+     "min": 0.414822953120569,
+     "max": 0.5116731736791215,
+     "n": 10
+    },
+    "backend_memory": {
+     "median": 0.42876577208257827,
+     "low": 0.41086895087476794,
+     "high": 0.44414293847755776,
+     "min": 0.3958434651339382,
+     "max": 0.49698247657291933,
+     "n": 10
+    },
+    "backend_cpu": {
+     "median": 0.018241766101306123,
+     "low": 0.017435979601710283,
+     "high": 0.018979487986630794,
+     "min": 0.014690697106202133,
+     "max": 0.019310527678425837,
+     "n": 10
+    },
+    "multiplexed": {
+     "median": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 20
+    },
+    "states": {
+     "median": 1827936.0,
+     "low": 1827936.0,
+     "high": 1827936.0,
+     "min": 1827936.0,
+     "max": 1827936.0,
+     "n": 20
+    },
+    "transitions": {
+     "median": 6803688.0,
+     "low": 6803688.0,
+     "high": 6803688.0,
+     "min": 6803688.0,
+     "max": 6803688.0,
+     "n": 20
+    },
+    "pressure": {
+     "median": 0.0057009999999999995,
+     "low": 0.0053055,
+     "high": 0.006402,
+     "min": 0.000566,
+     "max": 0.011737,
+     "n": 20
+    }
+   },
+   "PackedU64": {
+    "ns": {
+     "median": 138.612928,
+     "low": 133.802034,
+     "high": 145.095089,
+     "min": 126.97992,
+     "max": 152.598253,
+     "n": 20
+    },
+    "not_halted": {
+     "median": 741.1751300373755,
+     "low": 710.7141765357212,
+     "high": 751.8060071578,
+     "min": 683.5570014486284,
+     "max": 796.6841749382911,
+     "n": 20
+    },
+    "ret_ops": {
+     "median": 1036.8344299253365,
+     "low": 1036.494239404443,
+     "high": 1036.9594684934264,
+     "min": 1035.2823807835723,
+     "max": 1037.0550391260963,
+     "n": 10
+    },
+    "disp_ops": {
+     "median": 1999.5398873374124,
+     "low": 1990.8996436417906,
+     "high": 2013.7026892626436,
+     "min": 1979.3615421984139,
+     "max": 2035.7793779432102,
+     "n": 10
+    },
+    "fe_slots": {
+     "median": 1836.2438712296273,
+     "low": 1807.7569083381477,
+     "high": 1898.284095832677,
+     "min": 1769.5339388249918,
+     "max": 2052.881461933022,
+     "n": 10
+    },
+    "be_slots": {
+     "median": 1968.776633864643,
+     "low": 1845.0374031147699,
+     "high": 2132.17394536789,
+     "min": 1728.780948567127,
+     "max": 2320.063146083889,
+     "n": 10
+    },
+    "nr_not_complete": {
+     "median": 423.8092091298601,
+     "low": 408.84065032911434,
+     "high": 457.2129965162894,
+     "min": 386.08668903068815,
+     "max": 477.8708089342297,
+     "n": 10
+    },
+    "nr_load": {
+     "median": 402.6302365071863,
+     "low": 387.63847694886465,
+     "high": 435.5921268578331,
+     "min": 364.7582760009103,
+     "max": 456.5390828781752,
+     "n": 10
+    },
+    "retiring": {
+     "median": 0.17303525127335845,
+     "low": 0.16929546865188044,
+     "high": 0.18412508594810217,
+     "min": 0.16267008390767934,
+     "max": 0.18843915460688734,
+     "n": 10
+    },
+    "bad_spec": {
+     "median": 0.16139515563078838,
+     "low": 0.15715007442236464,
+     "high": 0.17074177812769445,
+     "min": 0.15545687938971192,
+     "max": 0.17338235439543304,
+     "n": 10
+    },
+    "frontend": {
+     "median": 0.3119460678699255,
+     "low": 0.3021752484046608,
+     "high": 0.3220724915812597,
+     "min": 0.29893215536826934,
+     "max": 0.34233661614532207,
+     "n": 10
+    },
+    "backend": {
+     "median": 0.34070464454640736,
+     "low": 0.32712368127717983,
+     "high": 0.3575330858314699,
+     "min": 0.3143811954092709,
+     "max": 0.3727990820101974,
+     "n": 10
+    },
+    "backend_memory": {
+     "median": 0.3238410569835729,
+     "low": 0.30989449041106576,
+     "high": 0.34072087631932824,
+     "min": 0.2976084729391579,
+     "max": 0.3567077207709926,
+     "n": 10
+    },
+    "backend_cpu": {
+     "median": 0.016863587562834487,
+     "low": 0.016641418020753418,
+     "high": 0.017047044092230845,
+     "min": 0.015911631947243543,
+     "max": 0.01746421054172881,
+     "n": 10
+    },
+    "multiplexed": {
+     "median": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 20
+    },
+    "states": {
+     "median": 1827936.0,
+     "low": 1827936.0,
+     "high": 1827936.0,
+     "min": 1827936.0,
+     "max": 1827936.0,
+     "n": 20
+    },
+    "transitions": {
+     "median": 6803688.0,
+     "low": 6803688.0,
+     "high": 6803688.0,
+     "min": 6803688.0,
+     "max": 6803688.0,
+     "n": 20
+    },
+    "pressure": {
+     "median": 0.0038650000000000004,
+     "low": 0.0034155,
+     "high": 0.004588999999999999,
+     "min": 0.000458,
+     "max": 0.008196,
+     "n": 20
+    }
+   },
+   "NaturalSized": {
+    "ns": {
+     "median": 760.1152935,
+     "low": 752.5581075,
+     "high": 766.415916,
+     "min": 738.106202,
+     "max": 813.000373,
+     "n": 20
+    },
+    "not_halted": {
+     "median": 5698.961147436234,
+     "low": 5662.859861887944,
+     "high": 5737.479467278942,
+     "min": 5565.0993213110305,
+     "max": 5815.700125715561,
+     "n": 20
+    },
+    "ret_ops": {
+     "median": 7900.362703617631,
+     "low": 7898.773837267825,
+     "high": 7900.776520895699,
+     "min": 7896.588406268053,
+     "max": 7901.085945569211,
+     "n": 10
+    },
+    "disp_ops": {
+     "median": 9223.433580004988,
+     "low": 9186.678878253942,
+     "high": 9250.429226734415,
+     "min": 9154.602972423541,
+     "max": 9264.987645628731,
+     "n": 10
+    },
+    "fe_slots": {
+     "median": 7459.066270372705,
+     "low": 6853.961509319801,
+     "high": 7790.243208733785,
+     "min": 6641.115031379654,
+     "max": 8313.719369277698,
+     "n": 10
+    },
+    "be_slots": {
+     "median": 29325.139691433396,
+     "low": 28882.881149558845,
+     "high": 29731.551833051046,
+     "min": 28403.839825354935,
+     "max": 30497.71960725102,
+     "n": 10
+    },
+    "nr_not_complete": {
+     "median": 4037.3576624126886,
+     "low": 3963.9548635729043,
+     "high": 4066.6026280460583,
+     "min": 3905.7017023571943,
+     "max": 4082.0510493802844,
+     "n": 10
+    },
+    "nr_load": {
+     "median": 4003.4406478126148,
+     "low": 3930.101123890552,
+     "high": 4032.8583574589043,
+     "min": 3872.3442636941336,
+     "max": 4048.546387838524,
+     "n": 10
+    },
+    "retiring": {
+     "median": 0.1736296367306432,
+     "low": 0.17132997893111113,
+     "high": 0.17490126881618984,
+     "min": 0.1697415983202749,
+     "max": 0.17549767664921617,
+     "n": 10
+    },
+    "bad_spec": {
+     "median": 0.02898783668985187,
+     "low": 0.028250040669604418,
+     "high": 0.029706319184562093,
+     "min": 0.027614259943780632,
+     "max": 0.029964871723159908,
+     "n": 10
+    },
+    "frontend": {
+     "median": 0.16227568292601335,
+     "low": 0.15025956228739198,
+     "high": 0.170844618207942,
+     "min": 0.14572815993552066,
+     "max": 0.18416600513534787,
+     "n": 10
+    },
+    "backend": {
+     "median": 0.6447598729540844,
+     "low": 0.6372965442738554,
+     "high": 0.654596921517542,
+     "min": 0.618315038188727,
+     "max": 0.6641942875985164,
+     "n": 10
+    },
+    "backend_memory": {
+     "median": 0.639300880951083,
+     "low": 0.6319085786490484,
+     "high": 0.6491282919322694,
+     "min": 0.6132165177875902,
+     "max": 0.6587427132466137,
+     "n": 10
+    },
+    "backend_cpu": {
+     "median": 0.005450512533763663,
+     "low": 0.005327090330608908,
+     "high": 0.005476720964987081,
+     "min": 0.005098520401136786,
+     "max": 0.005632459658695743,
+     "n": 10
+    },
+    "multiplexed": {
+     "median": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 20
+    },
+    "states": {
+     "median": 1827936.0,
+     "low": 1827936.0,
+     "high": 1827936.0,
+     "min": 1827936.0,
+     "max": 1827936.0,
+     "n": 20
+    },
+    "transitions": {
+     "median": 6803688.0,
+     "low": 6803688.0,
+     "high": 6803688.0,
+     "min": 6803688.0,
+     "max": 6803688.0,
+     "n": 20
+    },
+    "pressure": {
+     "median": 0.0049005,
+     "low": 0.0045815000000000005,
+     "high": 0.0075525,
+     "min": 0.000965,
+     "max": 0.018408,
+     "n": 20
+    }
+   },
+   "PackedHash": {
+    "ns": {
+     "median": 313.8587595,
+     "low": 309.2776155,
+     "high": 329.255673,
+     "min": 239.742182,
+     "max": 374.65391,
+     "n": 20
+    },
+    "not_halted": {
+     "median": 2338.3480852174253,
+     "low": 2284.8425470038337,
+     "high": 2379.270405254889,
+     "min": 1967.416678702099,
+     "max": 2689.1797431638743,
+     "n": 20
+    },
+    "ret_ops": {
+     "median": 995.0556184680427,
+     "low": 994.8357601141397,
+     "high": 995.1247964917809,
+     "min": 994.2171777348879,
+     "max": 995.2353523318103,
+     "n": 10
+    },
+    "disp_ops": {
+     "median": 2015.520399510705,
+     "low": 2010.2449897042347,
+     "high": 2022.699738940532,
+     "min": 1991.8531031721022,
+     "max": 2025.8724583355215,
+     "n": 10
+    },
+    "fe_slots": {
+     "median": 2862.902232900933,
+     "low": 2732.8104567118326,
+     "high": 3070.484814566812,
+     "min": 2661.3972037314215,
+     "max": 3275.7947575845105,
+     "n": 10
+    },
+    "be_slots": {
+     "median": 13691.281903742802,
+     "low": 13332.513700151427,
+     "high": 14613.914232774014,
+     "min": 11355.103270026959,
+     "max": 16462.661202580395,
+     "n": 10
+    },
+    "nr_not_complete": {
+     "median": 2039.9126211202142,
+     "low": 2000.0029738459114,
+     "high": 2151.592919281638,
+     "min": 1691.974072943473,
+     "max": 2416.360788889764,
+     "n": 10
+    },
+    "nr_load": {
+     "median": 2026.4031626380793,
+     "low": 1986.1891685485707,
+     "high": 2138.091871104896,
+     "min": 1678.3367147427482,
+     "max": 2403.182753663148,
+     "n": 10
+    },
+    "retiring": {
+     "median": 0.052702431654100164,
+     "low": 0.051148138908306856,
+     "high": 0.05464283678406568,
+     "min": 0.04816264643765387,
+     "max": 0.05508379531999007,
+     "n": 10
+    },
+    "bad_spec": {
+     "median": 0.0536556540291005,
+     "low": 0.052672613589776,
+     "high": 0.05575429627812832,
+     "min": 0.04972231328356027,
+     "max": 0.05657466662447402,
+     "n": 10
+    },
+    "frontend": {
+     "median": 0.14886100208080982,
+     "low": 0.14726334342018543,
+     "high": 0.15982454563443843,
+     "min": 0.14178544904044801,
+     "max": 0.17461890689655804,
+     "n": 10
+    },
+    "backend": {
+     "median": 0.7413633674024311,
+     "low": 0.7281112455704436,
+     "high": 0.754613900259014,
+     "min": 0.7214475327563744,
+     "max": 0.7652268895575822,
+     "n": 10
+    },
+    "backend_memory": {
+     "median": 0.7364232224234566,
+     "low": 0.7232401738949286,
+     "high": 0.7498690094898528,
+     "min": 0.7156326455281606,
+     "max": 0.7610535943471525,
+     "n": 10
+    },
+    "backend_cpu": {
+     "median": 0.004895476618528516,
+     "low": 0.004726697478114994,
+     "high": 0.005039131492275195,
+     "min": 0.0041732952104297505,
+     "max": 0.005814887228213772,
+     "n": 10
+    },
+    "multiplexed": {
+     "median": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 20
+    },
+    "states": {
+     "median": 1827936.0,
+     "low": 1827936.0,
+     "high": 1827936.0,
+     "min": 1827936.0,
+     "max": 1827936.0,
+     "n": 20
+    },
+    "transitions": {
+     "median": 6803688.0,
+     "low": 6803688.0,
+     "high": 6803688.0,
+     "min": 6803688.0,
+     "max": 6803688.0,
+     "n": 20
+    },
+    "pressure": {
+     "median": 0.005604,
+     "low": 0.0039664999999999995,
+     "high": 0.006775,
+     "min": 0.000611,
+     "max": 0.015647,
+     "n": 20
+    }
+   },
+   "Packed": {
+    "ns": {
+     "median": 169.301583,
+     "low": 166.78823799999998,
+     "high": 173.0310035,
+     "min": 161.326654,
+     "max": 182.148261,
+     "n": 20
+    },
+    "not_halted": {
+     "median": 1064.4251625877491,
+     "low": 1047.2484783384102,
+     "high": 1110.9133257400697,
+     "min": 1013.8489454773033,
+     "max": 1206.662942794496,
+     "n": 20
+    },
+    "ret_ops": {
+     "median": 1157.8543789279274,
+     "low": 1156.634499293192,
+     "high": 1158.9311939805332,
+     "min": 1153.146903939744,
+     "max": 1159.1989982143796,
+     "n": 10
+    },
+    "disp_ops": {
+     "median": 2383.2616844900476,
+     "low": 2365.1313344668524,
+     "high": 2411.7783305870666,
+     "min": 2294.0297537769375,
+     "max": 2422.5769184479104,
+     "n": 10
+    },
+    "fe_slots": {
+     "median": 2473.2673014810143,
+     "low": 2371.002655727553,
+     "high": 2594.825597832747,
+     "min": 2291.0590797489626,
+     "max": 2681.0452554137564,
+     "n": 10
+    },
+    "be_slots": {
+     "median": 3747.9758284753952,
+     "low": 3517.4361583228297,
+     "high": 4232.311296456769,
+     "min": 3346.3050555380496,
+     "max": 4674.138956724962,
+     "n": 10
+    },
+    "nr_not_complete": {
+     "median": 726.5830354563836,
+     "low": 705.6113961320309,
+     "high": 793.9261719228682,
+     "min": 674.7680952724822,
+     "max": 862.5551168093413,
+     "n": 10
+    },
+    "nr_load": {
+     "median": 705.8983777331373,
+     "low": 684.6127596918054,
+     "high": 773.1068628770372,
+     "min": 654.0126804220716,
+     "max": 841.39459313674,
+     "n": 10
+    },
+    "retiring": {
+     "median": 0.13763289421917485,
+     "low": 0.12564384534850226,
+     "high": 0.13925697403206547,
+     "min": 0.12298895234229835,
+     "max": 0.1406425963986413,
+     "n": 10
+    },
+    "bad_spec": {
+     "median": 0.14457034229205162,
+     "low": 0.13424934992134757,
+     "high": 0.1485334626206819,
+     "min": 0.12168092891493737,
+     "max": 0.15304313303766265,
+     "n": 10
+    },
+    "frontend": {
+     "median": 0.2814248049360918,
+     "low": 0.2718591831903859,
+     "high": 0.30281091880864097,
+     "min": 0.2582740883461942,
+     "max": 0.31885902283896755,
+     "n": 10
+    },
+    "backend": {
+     "median": 0.44096125729814417,
+     "low": 0.42151161999961145,
+     "high": 0.465644781385387,
+     "min": 0.41066785979431064,
+     "max": 0.4845125915471663,
+     "n": 10
+    },
+    "backend_memory": {
+     "median": 0.4284063247237634,
+     "low": 0.40902918706671987,
+     "high": 0.4536131065825466,
+     "min": 0.39813075760578776,
+     "max": 0.4724456081902318,
+     "n": 10
+    },
+    "backend_cpu": {
+     "median": 0.012425501510780868,
+     "low": 0.012170668274003177,
+     "high": 0.01255455376247086,
+     "min": 0.011878598743841784,
+     "max": 0.012690512674711274,
+     "n": 10
+    },
+    "multiplexed": {
+     "median": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 20
+    },
+    "states": {
+     "median": 1827936.0,
+     "low": 1827936.0,
+     "high": 1827936.0,
+     "min": 1827936.0,
+     "max": 1827936.0,
+     "n": 20
+    },
+    "transitions": {
+     "median": 6803688.0,
+     "low": 6803688.0,
+     "high": 6803688.0,
+     "min": 6803688.0,
+     "max": 6803688.0,
+     "n": 20
+    },
+    "pressure": {
+     "median": 0.0063945,
+     "low": 0.004494,
+     "high": 0.007365,
+     "min": 0.000508,
+     "max": 0.017372,
+     "n": 20
+    }
+   }
+  },
+  "env_padding-2026-12-18T035050+0000.json": {
+   "PackedU64 pad 1024": {
+    "ns": {
+     "median": 137.668604,
+     "low": 134.814589,
+     "high": 162.10749,
+     "min": 134.814589,
+     "max": 162.10749,
+     "n": 5
+    },
+    "instructions": {
+     "median": 1195.3607609894439,
+     "low": 1195.3380008928102,
+     "high": 1195.3624016376941,
+     "min": 1195.3380008928102,
+     "max": 1195.3624016376941,
+     "n": 5
+    },
+    "cycles": {
+     "median": 734.7469851242057,
+     "low": 720.6246493312676,
+     "high": 814.9130937844651,
+     "min": 720.6246493312676,
+     "max": 814.9130937844651,
      "n": 5
     },
     "llc": {
-     "median": 2.4118147462493216,
-     "low": 2.387252617159463,
-     "high": 2.4219885160093133,
-     "min": 2.387252617159463,
-     "max": 2.4219885160093133,
+     "median": 2.3962091670605536,
+     "low": 2.3765460059870804,
+     "high": 2.6659948707175745,
+     "min": 2.3765460059870804,
+     "max": 2.6659948707175745,
      "n": 5
     },
     "l1d": {
-     "median": 6.113314689354551,
-     "low": 6.054195004639112,
-     "high": 6.122013571591128,
-     "min": 6.054195004639112,
-     "max": 6.122013571591128,
+     "median": 6.1187180513978605,
+     "low": 6.065143418587959,
+     "high": 6.222347500131296,
+     "min": 6.065143418587959,
+     "max": 6.222347500131296,
      "n": 5
     },
     "ipc": {
-     "median": 1.6305325563641917,
-     "low": 1.6156063469141435,
-     "high": 1.7472504990396773,
-     "min": 1.6156063469141435,
-     "max": 1.7472504990396773,
+     "median": 1.626903342707339,
+     "low": 1.4668541777541821,
+     "high": 1.6587864469345843,
+     "min": 1.4668541777541821,
+     "max": 1.6587864469345843,
      "n": 5
     },
     "multiplexed": {
@@ -3461,61 +4760,61 @@
      "n": 5
     },
     "pressure": {
-     "median": 0.001526,
-     "low": 0.000739,
-     "high": 0.006411,
-     "min": 0.000739,
-     "max": 0.006411,
+     "median": 0.006151,
+     "low": 0.000844,
+     "high": 0.007413,
+     "min": 0.000844,
+     "max": 0.007413,
      "n": 5
     }
    },
    "packedproved pad 0": {
     "ns": {
-     "median": 123.047801,
-     "low": 115.253822,
-     "high": 123.247252,
-     "min": 115.253822,
-     "max": 123.247252,
+     "median": 105.779647,
+     "low": 99.506194,
+     "high": 109.497977,
+     "min": 99.506194,
+     "max": 109.497977,
      "n": 5
     },
     "instructions": {
-     "median": 1024.6193307643157,
-     "low": 1024.4017443717942,
-     "high": 1024.6199254240848,
-     "min": 1024.4017443717942,
-     "max": 1024.6199254240848,
+     "median": 902.8761346130281,
+     "low": 902.8578719386237,
+     "high": 902.880713547958,
+     "min": 902.8578719386237,
+     "max": 902.880713547958,
      "n": 5
     },
     "cycles": {
-     "median": 651.6437878569053,
-     "low": 608.7097753969505,
-     "high": 661.4642181126692,
-     "min": 608.7097753969505,
-     "max": 661.4642181126692,
+     "median": 563.5344525191254,
+     "low": 529.4008778206677,
+     "high": 574.8369346629204,
+     "min": 529.4008778206677,
+     "max": 574.8369346629204,
      "n": 5
     },
     "llc": {
-     "median": 4.5697032062391685,
-     "low": 4.488695446667717,
-     "high": 4.612366625527371,
-     "min": 4.488695446667717,
-     "max": 4.612366625527371,
+     "median": 4.371840699017909,
+     "low": 4.329709027011886,
+     "high": 4.502584335556606,
+     "min": 4.329709027011886,
+     "max": 4.502584335556606,
      "n": 5
     },
     "l1d": {
-     "median": 9.483871426570733,
-     "low": 9.422043222519825,
-     "high": 10.06861454667997,
-     "min": 9.422043222519825,
-     "max": 10.06861454667997,
+     "median": 8.508965302942773,
+     "low": 8.469878048246766,
+     "high": 8.640013107679918,
+     "min": 8.469878048246766,
+     "max": 8.640013107679918,
      "n": 5
     },
     "ipc": {
-     "median": 1.5723608829705398,
-     "low": 1.5486880715856117,
-     "high": 1.6832641304242948,
-     "min": 1.5486880715856117,
-     "max": 1.6832641304242948,
+     "median": 1.602137135909379,
+     "low": 1.5706330221596705,
+     "high": 1.7054738081115985,
+     "min": 1.5706330221596705,
+     "max": 1.7054738081115985,
      "n": 5
     },
     "multiplexed": {
@@ -3543,61 +4842,61 @@
      "n": 5
     },
     "pressure": {
-     "median": 0.000833,
-     "low": 0.000667,
-     "high": 0.001002,
-     "min": 0.000667,
-     "max": 0.001002,
+     "median": 0.000799,
+     "low": 0.000622,
+     "high": 0.006348,
+     "min": 0.000622,
+     "max": 0.006348,
      "n": 5
     }
    },
    "PackedU64 pad 0": {
     "ns": {
-     "median": 139.377833,
-     "low": 126.840601,
-     "high": 160.709512,
-     "min": 126.840601,
-     "max": 160.709512,
+     "median": 135.90929,
+     "low": 129.763127,
+     "high": 148.159892,
+     "min": 129.763127,
+     "max": 148.159892,
      "n": 5
     },
     "instructions": {
-     "median": 1195.358898779826,
-     "low": 1195.337239378184,
-     "high": 1195.3597095303119,
-     "min": 1195.337239378184,
-     "max": 1195.3597095303119,
+     "median": 1195.3612369360853,
+     "low": 1195.356930986643,
+     "high": 1195.3617468007633,
+     "min": 1195.356930986643,
+     "max": 1195.3617468007633,
      "n": 5
     },
     "cycles": {
-     "median": 738.3360763177704,
-     "low": 683.612317389668,
-     "high": 827.894192138018,
-     "min": 683.612317389668,
-     "max": 827.894192138018,
+     "median": 724.313640083679,
+     "low": 680.043447910649,
+     "high": 763.6332464593946,
+     "min": 680.043447910649,
+     "max": 763.6332464593946,
      "n": 5
     },
     "llc": {
-     "median": 2.4279001015352835,
-     "low": 2.396596489154981,
-     "high": 2.4348877641230326,
-     "min": 2.396596489154981,
-     "max": 2.4348877641230326,
+     "median": 2.4036497995553456,
+     "low": 2.3751225425835476,
+     "high": 2.4561434317175217,
+     "min": 2.3751225425835476,
+     "max": 2.4561434317175217,
      "n": 5
     },
     "l1d": {
-     "median": 6.102876687148784,
-     "low": 6.05127586523817,
-     "high": 6.117452689809709,
-     "min": 6.05127586523817,
-     "max": 6.117452689809709,
+     "median": 6.096349106314444,
+     "low": 6.072988879260543,
+     "high": 6.128867203228122,
+     "min": 6.072988879260543,
+     "max": 6.128867203228122,
      "n": 5
     },
     "ipc": {
-     "median": 1.6189880640079561,
-     "low": 1.443855653152153,
-     "high": 1.7485926253503457,
-     "min": 1.443855653152153,
-     "max": 1.7485926253503457,
+     "median": 1.650336498975757,
+     "low": 1.5653547518117452,
+     "high": 1.7577726106668143,
+     "min": 1.5653547518117452,
+     "max": 1.7577726106668143,
      "n": 5
     },
     "multiplexed": {
@@ -3625,61 +4924,61 @@
      "n": 5
     },
     "pressure": {
-     "median": 0.006082,
-     "low": 0.000738,
-     "high": 0.007539,
-     "min": 0.000738,
-     "max": 0.007539,
+     "median": 0.006293,
+     "low": 0.001971,
+     "high": 0.015072,
+     "min": 0.001971,
+     "max": 0.015072,
      "n": 5
     }
    },
    "packedproved pad 1024": {
     "ns": {
-     "median": 120.854661,
-     "low": 117.693577,
-     "high": 126.236437,
-     "min": 117.693577,
-     "max": 126.236437,
+     "median": 109.45636,
+     "low": 103.040546,
+     "high": 117.27468,
+     "min": 103.040546,
+     "max": 117.27468,
      "n": 5
     },
     "instructions": {
-     "median": 1024.6213434168374,
-     "low": 1024.6203461171508,
-     "high": 1024.670555752499,
-     "min": 1024.6203461171508,
-     "max": 1024.670555752499,
+     "median": 902.8785170815609,
+     "low": 902.8580880293403,
+     "high": 902.9586331250109,
+     "min": 902.8580880293403,
+     "max": 902.9586331250109,
      "n": 5
     },
     "cycles": {
-     "median": 629.2036914859164,
-     "low": 622.6695951061744,
-     "high": 662.1996339040317,
-     "min": 622.6695951061744,
-     "max": 662.1996339040317,
+     "median": 578.0740824624057,
+     "low": 546.9550350778145,
+     "high": 621.4481715990056,
+     "min": 546.9550350778145,
+     "max": 621.4481715990056,
      "n": 5
     },
     "llc": {
-     "median": 4.567094799817936,
-     "low": 4.5366949389913,
-     "high": 4.589705000612713,
-     "min": 4.5366949389913,
-     "max": 4.589705000612713,
+     "median": 4.380251277944086,
+     "low": 4.3271952628538415,
+     "high": 4.488515462248131,
+     "min": 4.3271952628538415,
+     "max": 4.488515462248131,
      "n": 5
     },
     "l1d": {
-     "median": 9.478945652364196,
-     "low": 9.434414005741996,
-     "high": 9.493163327381264,
-     "min": 9.434414005741996,
-     "max": 9.493163327381264,
+     "median": 8.528590169458887,
+     "low": 8.44610423997339,
+     "high": 8.66760543038706,
+     "min": 8.44610423997339,
+     "max": 8.66760543038706,
      "n": 5
     },
     "ipc": {
-     "median": 1.6284407372930534,
-     "low": 1.5473740897612727,
-     "high": 1.645529750400169,
-     "min": 1.5473740897612727,
-     "max": 1.645529750400169,
+     "median": 1.562011964415882,
+     "low": 1.4528621345178732,
+     "high": 1.6507029280798329,
+     "min": 1.4528621345178732,
+     "max": 1.6507029280798329,
      "n": 5
     },
     "multiplexed": {
@@ -3707,61 +5006,61 @@
      "n": 5
     },
     "pressure": {
-     "median": 0.001853,
-     "low": 0.000691,
-     "high": 0.002142,
-     "min": 0.000691,
-     "max": 0.002142,
+     "median": 0.001955,
+     "low": 0.000652,
+     "high": 0.007533,
+     "min": 0.000652,
+     "max": 0.007533,
      "n": 5
     }
    },
    "packedproved pad 4096": {
     "ns": {
-     "median": 123.408151,
-     "low": 120.286332,
-     "high": 124.058561,
-     "min": 120.286332,
-     "max": 124.058561,
+     "median": 107.488322,
+     "low": 98.038307,
+     "high": 130.87547,
+     "min": 98.038307,
+     "max": 130.87547,
      "n": 5
     },
     "instructions": {
-     "median": 1024.6200846200304,
-     "low": 1024.6188247290934,
-     "high": 1024.6214451709468,
-     "min": 1024.6188247290934,
-     "max": 1024.6214451709468,
+     "median": 902.8596340353273,
+     "low": 902.6429213057787,
+     "high": 902.8793945739894,
+     "min": 902.6429213057787,
+     "max": 902.8793945739894,
      "n": 5
     },
     "cycles": {
-     "median": 639.9146162666526,
-     "low": 634.0753987010486,
-     "high": 653.380578422877,
-     "min": 634.0753987010486,
-     "max": 653.380578422877,
+     "median": 561.8716060080878,
+     "low": 526.3262373518547,
+     "high": 696.5320219088634,
+     "min": 526.3262373518547,
+     "max": 696.5320219088634,
      "n": 5
     },
     "llc": {
-     "median": 4.566151112511598,
-     "low": 4.492263405283336,
-     "high": 4.671099535213487,
-     "min": 4.492263405283336,
-     "max": 4.671099535213487,
+     "median": 4.4552325683174905,
+     "low": 4.312845198081333,
+     "high": 4.519447617422054,
+     "min": 4.312845198081333,
+     "max": 4.519447617422054,
      "n": 5
     },
     "l1d": {
-     "median": 9.457024206536772,
-     "low": 9.368686868686869,
-     "high": 9.471135750923446,
-     "min": 9.368686868686869,
-     "max": 9.471135750923446,
+     "median": 8.614289559371882,
+     "low": 8.453012031055792,
+     "high": 8.619234480857099,
+     "min": 8.453012031055792,
+     "max": 8.619234480857099,
      "n": 5
     },
     "ipc": {
-     "median": 1.6011805304696063,
-     "low": 1.5681831722793693,
-     "high": 1.6159278324297743,
-     "min": 1.5681831722793693,
-     "max": 1.6159278324297743,
+     "median": 1.6069140795148011,
+     "low": 1.2962209086606502,
+     "high": 1.7149875063179727,
+     "min": 1.29622090866065,
+     "max": 1.7149875063179727,
      "n": 5
     },
     "multiplexed": {
@@ -3789,61 +5088,61 @@
      "n": 5
     },
     "pressure": {
-     "median": 0.00097,
-     "low": 0.00079,
-     "high": 0.001142,
-     "min": 0.00079,
-     "max": 0.001142,
+     "median": 0.000758,
+     "low": 0.000675,
+     "high": 0.000841,
+     "min": 0.000675,
+     "max": 0.000841,
      "n": 5
     }
    },
    "PackedU64 pad 4096": {
     "ns": {
-     "median": 136.893282,
-     "low": 127.57293,
-     "high": 143.85183,
-     "min": 127.57293,
-     "max": 143.85183,
+     "median": 139.690492,
+     "low": 138.852332,
+     "high": 143.983663,
+     "min": 138.852332,
+     "max": 143.983663,
      "n": 5
     },
     "instructions": {
-     "median": 1195.3603178667088,
-     "low": 1195.3369921047563,
-     "high": 1195.3628989198746,
-     "min": 1195.3369921047563,
-     "max": 1195.3628989198746,
+     "median": 1195.3590235106699,
+     "low": 1195.3386349412672,
+     "high": 1195.3609634035327,
+     "min": 1195.3386349412672,
+     "max": 1195.3609634035327,
      "n": 5
     },
     "cycles": {
-     "median": 717.8149240454808,
-     "low": 681.7337844432191,
-     "high": 773.8540528771248,
-     "min": 681.7337844432191,
-     "max": 773.8540528771248,
+     "median": 745.0091709994223,
+     "low": 725.1711296237943,
+     "high": 766.271846497908,
+     "min": 725.1711296237943,
+     "max": 766.271846497908,
      "n": 5
     },
     "llc": {
-     "median": 2.414964200059521,
-     "low": 2.388327600091032,
-     "high": 2.4297212812702416,
-     "min": 2.388327600091032,
-     "max": 2.4297212812702416,
+     "median": 2.4534650009628347,
+     "low": 2.3951226957617773,
+     "high": 2.4765702956777482,
+     "min": 2.3951226957617773,
+     "max": 2.4765702956777482,
      "n": 5
     },
     "l1d": {
-     "median": 6.097328899917722,
-     "low": 6.08031681634368,
-     "high": 6.102681384906255,
-     "min": 6.08031681634368,
-     "max": 6.102681384906255,
+     "median": 6.101461429721828,
+     "low": 6.038804422036658,
+     "high": 6.170675559757016,
+     "min": 6.038804422036658,
+     "max": 6.170675559757016,
      "n": 5
     },
     "ipc": {
-     "median": 1.665280086659408,
-     "low": 1.5446562039259475,
-     "high": 1.7534121751688971,
-     "min": 1.5446562039259475,
-     "max": 1.7534121751688971,
+     "median": 1.6044616381537056,
+     "low": 1.5599668353136475,
+     "high": 1.648381981410099,
+     "min": 1.5599668353136475,
+     "max": 1.648381981410099,
      "n": 5
     },
     "multiplexed": {
@@ -3871,11 +5170,11 @@
      "n": 5
     },
     "pressure": {
-     "median": 0.006388,
-     "low": 0.006191,
-     "high": 0.00648,
-     "min": 0.006191,
-     "max": 0.00648,
+     "median": 0.0062,
+     "low": 0.000528,
+     "high": 0.007143,
+     "min": 0.000528,
+     "max": 0.007143,
      "n": 5
     }
    }
@@ -8092,54 +9391,54 @@
     }
    }
   },
-  "climb-2026-12-17T073754+0000.json": {
+  "climb-2026-12-18T034705+0000.json": {
    "Rust ported, read-ahead": {
     "ns": {
-     "median": 57.0,
-     "low": 54.6,
-     "high": 58.3,
-     "min": 53.0,
-     "max": 60.8,
+     "median": 58.650000000000006,
+     "low": 57.8,
+     "high": 61.0,
+     "min": 57.1,
+     "max": 62.8,
      "n": 10
     },
     "instructions": {
-     "median": 663.3668336856433,
-     "low": 663.3666695661118,
-     "high": 663.3670144906605,
-     "min": 663.366632092152,
-     "max": 663.3673378061376,
+     "median": 663.3669488428479,
+     "low": 663.3667322050662,
+     "high": 663.3673974362341,
+     "min": 663.3666643689933,
+     "max": 663.3677749111566,
      "n": 10
     },
     "cycles": {
-     "median": 288.0791425410955,
-     "low": 283.11324083556536,
-     "high": 291.78786565831626,
-     "min": 274.33756871137723,
-     "max": 294.5476805533673,
+     "median": 296.0538440623742,
+     "low": 293.69358336396897,
+     "high": 301.51388615356336,
+     "min": 281.82362949249864,
+     "max": 305.47362435008665,
      "n": 10
     },
     "llc": {
-     "median": 1.8970035055931938,
-     "low": 1.8940463451674456,
-     "high": 1.9126085377168567,
-     "min": 1.8827918482922816,
-     "max": 1.9376920198518985,
+     "median": 1.9294595106174395,
+     "low": 1.9148580694291266,
+     "high": 1.9596194833954799,
+     "min": 1.8904611540010154,
+     "max": 2.0670679936277856,
      "n": 10
     },
     "l1d": {
-     "median": 3.097259696181923,
-     "low": 3.073494367417678,
-     "high": 3.1142674032351243,
-     "min": 3.0687524070864627,
-     "max": 3.124098983771861,
+     "median": 3.107835011729076,
+     "low": 3.0863963508569228,
+     "high": 3.1323131663252983,
+     "min": 3.0690122630113965,
+     "max": 3.215967626875339,
      "n": 10
     },
     "ipc": {
-     "median": 2.302725744718523,
-     "low": 2.273455184385256,
-     "high": 2.343114929399294,
-     "min": 2.2521538724558674,
-     "max": 2.4180670376577598,
+     "median": 2.240699120442713,
+     "low": 2.200119972474839,
+     "high": 2.25870431730079,
+     "min": 2.1716007505091883,
+     "max": 2.3538371646569716,
      "n": 10
     },
     "multiplexed": {
@@ -8167,61 +9466,61 @@
      "n": 10
     },
     "pressure": {
-     "median": 0.0018765000000000001,
-     "low": 0.0004395,
-     "high": 0.007428000000000001,
-     "min": 0.000402,
-     "max": 0.011569,
+     "median": 0.003371,
+     "low": 0.000499,
+     "high": 0.010615,
+     "min": 0.000447,
+     "max": 0.011457,
      "n": 10
     }
    },
    "Rust ported": {
     "ns": {
-     "median": 55.349999999999994,
-     "low": 54.1,
-     "high": 56.650000000000006,
-     "min": 53.0,
-     "max": 58.9,
+     "median": 59.4,
+     "low": 59.0,
+     "high": 62.3,
+     "min": 58.1,
+     "max": 69.2,
      "n": 10
     },
     "instructions": {
-     "median": 625.1349516613272,
-     "low": 625.1348417012412,
-     "high": 625.1352681384906,
-     "min": 625.1346825052956,
-     "max": 625.1359932732875,
+     "median": 625.1350824098874,
+     "low": 625.1349489260018,
+     "high": 625.1352158937731,
+     "min": 625.1348001242932,
+     "max": 625.1357547529017,
      "n": 10
     },
     "cycles": {
-     "median": 282.5139690339268,
-     "low": 279.4242082326733,
-     "high": 289.04651311643295,
-     "min": 275.4684294198484,
-     "max": 299.42861839801833,
+     "median": 298.5521492546785,
+     "low": 295.73055183551287,
+     "high": 309.4029692505646,
+     "min": 292.15271048876986,
+     "max": 351.0141022442799,
      "n": 10
     },
     "llc": {
-     "median": 2.26938634613028,
-     "low": 2.232366997531642,
-     "high": 2.2764008149081807,
-     "min": 2.2281693669800258,
-     "max": 2.283662010048492,
+     "median": 2.290529591845666,
+     "low": 2.2559422211718574,
+     "high": 2.3218077656985803,
+     "min": 2.2249630183988938,
+     "max": 2.338284819599811,
      "n": 10
     },
     "l1d": {
-     "median": 4.165018359504928,
-     "low": 4.1315986992980065,
-     "high": 4.188528482397633,
-     "min": 4.121732927192199,
-     "max": 4.196858642753357,
+     "median": 4.168475537436759,
+     "low": 4.138862629763843,
+     "high": 4.198952260910667,
+     "min": 4.122732962204366,
+     "max": 4.229039200497173,
      "n": 10
     },
     "ipc": {
-     "median": 2.212780768364888,
-     "low": 2.1627522385003544,
-     "high": 2.237301983957431,
-     "min": 2.0877596123704194,
-     "max": 2.269352834337194,
+     "median": 2.093889178356651,
+     "low": 2.020456420983854,
+     "high": 2.114014145716027,
+     "min": 1.7809419928030508,
+     "max": 2.139754061771854,
      "n": 10
     },
     "multiplexed": {
@@ -8249,61 +9548,61 @@
      "n": 10
     },
     "pressure": {
-     "median": 0.000446,
-     "low": 0.0004165,
-     "high": 0.0028195,
-     "min": 0.0004,
-     "max": 0.007554,
+     "median": 0.0026195000000000003,
+     "low": 0.000492,
+     "high": 0.0045345,
+     "min": 0.000441,
+     "max": 0.010496,
      "n": 10
     }
    },
    "Rust": {
     "ns": {
-     "median": 96.9,
-     "low": 93.3,
-     "high": 102.3,
-     "min": 90.0,
-     "max": 104.9,
+     "median": 106.35,
+     "low": 99.6,
+     "high": 112.6,
+     "min": 75.2,
+     "max": 135.3,
      "n": 10
     },
     "instructions": {
-     "median": 452.3790980647025,
-     "low": 452.37898099277,
-     "high": 452.37971077762023,
-     "min": 452.3788972918089,
-     "max": 452.3797725959771,
+     "median": 452.37940633588926,
+     "low": 452.37909614997466,
+     "high": 452.37985192041737,
+     "min": 452.37890549778547,
+     "max": 452.3801774241549,
      "n": 10
     },
     "cycles": {
-     "median": 506.7245379488122,
-     "low": 486.6049730406316,
-     "high": 522.0922494004167,
-     "min": 469.98071978450014,
-     "max": 530.1060868651856,
+     "median": 547.671502722196,
+     "low": 514.8046769689968,
+     "high": 576.0446930308282,
+     "min": 362.51488454738023,
+     "max": 661.2693945521069,
      "n": 10
     },
     "llc": {
-     "median": 2.2939326103320905,
-     "low": 2.290212567617247,
-     "high": 2.3059147037970695,
-     "min": 2.275198365807118,
-     "max": 2.3110787248568876,
+     "median": 2.2970508814312973,
+     "low": 2.2854355951193037,
+     "high": 2.339527204453548,
+     "min": 2.2773259020009453,
+     "max": 2.3897253514346235,
      "n": 10
     },
     "l1d": {
-     "median": 3.4743442877649984,
-     "low": 3.4551231552964654,
-     "high": 3.4911118332370497,
-     "min": 3.443854708261121,
-     "max": 3.5052868371759187,
+     "median": 3.443912697162264,
+     "low": 3.436994238310313,
+     "high": 3.4641179997549147,
+     "min": 3.413197726835075,
+     "max": 3.521995299616617,
      "n": 10
     },
     "ipc": {
-     "median": 0.8927522508524435,
-     "low": 0.8664747332045633,
-     "high": 0.9296652024553939,
-     "min": 0.8533745737874098,
-     "max": 0.9625494385411026,
+     "median": 0.826029195776061,
+     "low": 0.7853197137378756,
+     "high": 0.878739553725727,
+     "min": 0.6841087477374671,
+     "max": 1.247892900392749,
      "n": 10
     },
     "multiplexed": {
@@ -8331,61 +9630,61 @@
      "n": 10
     },
     "pressure": {
-     "median": 0.0005499999999999999,
-     "low": 0.00043900000000000005,
-     "high": 0.0043655,
-     "min": 0.000387,
-     "max": 0.010648,
+     "median": 0.0005319999999999999,
+     "low": 0.0005059999999999999,
+     "high": 0.002105,
+     "min": 0.000446,
+     "max": 0.006581,
      "n": 10
     }
    },
    "Rust tight": {
     "ns": {
-     "median": 59.4,
-     "low": 56.3,
-     "high": 61.75,
-     "min": 55.5,
-     "max": 64.1,
+     "median": 61.45,
+     "low": 59.2,
+     "high": 64.7,
+     "min": 58.5,
+     "max": 67.8,
      "n": 10
     },
     "instructions": {
-     "median": 632.6554034167498,
-     "low": 632.655292636066,
-     "high": 632.6557948418325,
-     "min": 632.6552029173888,
-     "max": 632.6560880687289,
+     "median": 632.6555689039442,
+     "low": 632.6554906736342,
+     "high": 632.6556468607216,
+     "min": 632.6552045585842,
+     "max": 632.6560722038408,
      "n": 10
     },
     "cycles": {
-     "median": 300.67727945617355,
-     "low": 294.2970867141957,
-     "high": 307.9353511282671,
-     "min": 288.4238463491063,
-     "max": 312.86708670325436,
+     "median": 306.5585277602717,
+     "low": 302.1641802557639,
+     "high": 312.4040524394727,
+     "min": 300.42707786268227,
+     "max": 320.9823932566567,
      "n": 10
     },
     "llc": {
-     "median": 1.911860152653047,
-     "low": 1.8979236691000123,
-     "high": 1.9386898666036447,
-     "min": 1.8796352826357159,
-     "max": 1.9657892836510686,
+     "median": 1.9505067464068764,
+     "low": 1.9214307831346393,
+     "high": 1.9718018026889346,
+     "min": 1.8994280981391034,
+     "max": 1.9893935017418554,
      "n": 10
     },
     "l1d": {
-     "median": 3.0942697118498677,
-     "low": 3.0776889891112162,
-     "high": 3.121546925056457,
-     "min": 3.0764496131155576,
-     "max": 3.137721451954554,
+     "median": 3.114446019991947,
+     "low": 3.089187203490713,
+     "high": 3.1249209490923096,
+     "min": 3.0756470686063406,
+     "max": 3.136934772333386,
      "n": 10
     },
     "ipc": {
-     "median": 2.1041035455367774,
-     "low": 2.054507599738017,
-     "high": 2.150167697676611,
-     "min": 2.0221241381928596,
-     "max": 2.193491496454655,
+     "median": 2.063893506505755,
+     "low": 2.025122374770434,
+     "high": 2.093747850213336,
+     "min": 1.9709977279156996,
+     "max": 2.1058540212119143,
      "n": 10
     },
     "multiplexed": {
@@ -8413,61 +9712,61 @@
      "n": 10
     },
     "pressure": {
-     "median": 0.000482,
-     "low": 0.000414,
-     "high": 0.0035145000000000003,
-     "min": 0.000405,
-     "max": 0.010616,
+     "median": 0.001312,
+     "low": 0.00047599999999999997,
+     "high": 0.006342499999999999,
+     "min": 0.000428,
+     "max": 0.017592,
      "n": 10
     }
    },
    "climb 2": {
     "ns": {
-     "median": 48.11267,
-     "low": 47.296088,
-     "high": 49.942669,
-     "min": 46.920425,
-     "max": 51.60165,
+     "median": 51.7342515,
+     "low": 50.688024,
+     "high": 53.1900245,
+     "min": 48.410104,
+     "max": 53.723637,
      "n": 10
     },
     "instructions": {
-     "median": 685.276628941057,
-     "low": 685.2765471548239,
-     "high": 685.2782849071302,
-     "min": 685.2761267352905,
-     "max": 685.2783035073438,
+     "median": 685.2782761540885,
+     "low": 685.2766398823592,
+     "high": 685.2783002249532,
+     "min": 685.2759801218424,
+     "max": 685.278314995711,
      "n": 10
     },
     "cycles": {
-     "median": 261.78552394613376,
-     "low": 256.7035268193197,
-     "high": 269.09124799774173,
-     "min": 254.8446149099312,
-     "max": 276.08130591005374,
+     "median": 271.5594380766066,
+     "low": 269.658420207272,
+     "high": 281.0868958212979,
+     "min": 258.8053367295135,
+     "max": 285.76657716681547,
      "n": 10
     },
     "llc": {
-     "median": 1.9832636372389407,
-     "low": 1.9779401467009785,
-     "high": 1.991805511790347,
-     "min": 1.974029725329552,
-     "max": 2.002329403217618,
+     "median": 2.013907489102463,
+     "low": 2.0038442264937064,
+     "high": 2.02465513015773,
+     "min": 1.9980672189835968,
+     "max": 2.0507085587241565,
      "n": 10
     },
     "l1d": {
-     "median": 3.8955201385606495,
-     "low": 3.887832779703447,
-     "high": 3.909014867041297,
-     "min": 3.881751877527441,
-     "max": 3.939869338970292,
+     "median": 3.8903892149396917,
+     "low": 3.8716754853561612,
+     "high": 3.9116943919261944,
+     "min": 3.8623485723789015,
+     "max": 3.9479560553542354,
      "n": 10
     },
     "ipc": {
-     "median": 2.6178395522480695,
-     "low": 2.5468988746305197,
-     "high": 2.6695486499662087,
-     "min": 2.4821610795621702,
-     "max": 2.6890044262140798,
+     "median": 2.5234994682532257,
+     "low": 2.437950649102864,
+     "high": 2.5413454760734426,
+     "min": 2.398035116245807,
+     "max": 2.6478521652229716,
      "n": 10
     },
     "multiplexed": {
@@ -8495,61 +9794,61 @@
      "n": 10
     },
     "pressure": {
-     "median": 0.000731,
-     "low": 0.0005495000000000001,
-     "high": 0.0041405,
-     "min": 0.000448,
-     "max": 0.007989,
+     "median": 0.000742,
+     "low": 0.000675,
+     "high": 0.0049965,
+     "min": 0.000639,
+     "max": 0.011953,
      "n": 10
     }
    },
    "climb 1": {
     "ns": {
-     "median": 119.52690999999999,
-     "low": 118.04915500000001,
-     "high": 120.7814845,
-     "min": 111.377816,
-     "max": 124.627926,
+     "median": 113.88386249999999,
+     "low": 109.5362345,
+     "high": 120.617188,
+     "min": 105.539873,
+     "max": 130.826959,
      "n": 10
     },
     "instructions": {
-     "median": 1024.6185618643103,
-     "low": 1024.617596841465,
-     "high": 1024.6370570413842,
-     "min": 1024.6173678947184,
-     "max": 1024.6697586786408,
+     "median": 902.8591679358577,
+     "low": 902.8500407016438,
+     "high": 902.8792392074996,
+     "min": 902.6636993855365,
+     "max": 902.9582233732472,
      "n": 10
     },
     "cycles": {
-     "median": 635.932756672006,
-     "low": 619.3063881886455,
-     "high": 652.7573120721951,
-     "min": 602.0163774880521,
-     "max": 664.1122090707771,
+     "median": 581.1853514017996,
+     "low": 562.692084405581,
+     "high": 622.7651939126972,
+     "min": 544.313462834585,
+     "max": 667.1433660697093,
      "n": 10
     },
     "llc": {
-     "median": 4.562739340983492,
-     "low": 4.5346554802793975,
-     "high": 4.591205600196068,
-     "min": 4.500504394026924,
-     "max": 4.610960121142097,
+     "median": 4.3990251846891795,
+     "low": 4.347315223290093,
+     "high": 4.470459578453513,
+     "min": 4.341468191446528,
+     "max": 4.596762140468813,
      "n": 10
     },
     "l1d": {
-     "median": 9.455512939183865,
-     "low": 9.407358900968084,
-     "high": 9.486890131820807,
-     "min": 9.398203766433836,
-     "max": 9.538708685643261,
+     "median": 8.508648278714354,
+     "low": 8.460341062269137,
+     "high": 8.580967550286225,
+     "min": 8.428139716051328,
+     "max": 8.685856069359103,
      "n": 10
     },
     "ipc": {
-     "median": 1.6112774643608068,
-     "low": 1.5696783525364373,
-     "high": 1.6544621958423373,
-     "min": 1.54289452575622,
-     "max": 1.7019771473695209,
+     "median": 1.5533128525683682,
+     "low": 1.4544095008396838,
+     "high": 1.6050164056470013,
+     "min": 1.353307379822324,
+     "max": 1.6587091715173363,
      "n": 10
     },
     "multiplexed": {
@@ -8577,61 +9876,61 @@
      "n": 10
     },
     "pressure": {
-     "median": 0.0007525,
-     "low": 0.000665,
-     "high": 0.003643,
-     "min": 0.000622,
-     "max": 0.011887,
+     "median": 0.0008,
+     "low": 0.0007125,
+     "high": 0.0044065,
+     "min": 0.000657,
+     "max": 0.008916,
      "n": 10
     }
    },
    "PackedU64": {
     "ns": {
-     "median": 136.4641665,
-     "low": 134.275255,
-     "high": 139.59012,
-     "min": 130.978009,
-     "max": 147.890872,
+     "median": 148.65815550000002,
+     "low": 145.9970775,
+     "high": 150.2703195,
+     "min": 143.046122,
+     "max": 207.052937,
      "n": 10
     },
     "instructions": {
-     "median": 1195.3580483671199,
-     "low": 1195.3353837333473,
-     "high": 1195.3601668767396,
-     "min": 1195.1397937345728,
-     "max": 1195.3612276359786,
+     "median": 1195.3591600034138,
+     "low": 1195.3575962178106,
+     "high": 1195.3599978336222,
+     "min": 1195.140159174063,
+     "max": 1195.3611822295748,
      "n": 10
     },
     "cycles": {
-     "median": 724.9887578120897,
-     "low": 720.6657883536404,
-     "high": 738.04900855391,
-     "min": 711.5775382726747,
-     "max": 753.5371790916093,
+     "median": 779.999437617072,
+     "low": 772.887916754197,
+     "high": 795.6820367343277,
+     "min": 760.5500958458064,
+     "max": 962.4369578584808,
      "n": 10
     },
     "llc": {
-     "median": 2.4191601894158223,
-     "low": 2.395008085622254,
-     "high": 2.437681078549796,
-     "min": 2.3688914710361852,
-     "max": 2.4444499150954955,
+     "median": 2.473628179542391,
+     "low": 2.4154964944068062,
+     "high": 2.55718635663393,
+     "min": 2.3706037848152235,
+     "max": 2.6449448996026117,
      "n": 10
     },
     "l1d": {
-     "median": 6.082292268438282,
-     "low": 6.056075814470528,
-     "high": 6.111320637046374,
-     "min": 6.051658810811757,
-     "max": 6.133991015002714,
+     "median": 6.104466458344275,
+     "low": 6.088601570295678,
+     "high": 6.137557058890464,
+     "min": 6.0655936531694765,
+     "max": 6.279327066155489,
      "n": 10
     },
     "ipc": {
-     "median": 1.648798530469057,
-     "low": 1.6196262893949387,
-     "high": 1.6587212668687448,
-     "min": 1.5863332715309735,
-     "max": 1.6798402064950273,
+     "median": 1.5325153065311101,
+     "low": 1.502372602699062,
+     "high": 1.5467006589248373,
+     "min": 1.2420131591582744,
+     "max": 1.5717060437685118,
      "n": 10
     },
     "multiplexed": {
@@ -8659,11 +9958,669 @@
      "n": 10
     },
     "pressure": {
-     "median": 0.0057365,
-     "low": 0.0037815,
-     "high": 0.007378,
-     "min": 0.000935,
-     "max": 0.0075,
+     "median": 0.004265,
+     "low": 0.0020475,
+     "high": 0.007491,
+     "min": 0.000805,
+     "max": 0.014564,
+     "n": 10
+    }
+   }
+  },
+  "plainstep-2026-12-18T034626+0000.json": {
+   "climb 2": {
+    "ns": {
+     "median": 51.120299,
+     "low": 49.881022,
+     "high": 52.618314,
+     "min": 48.950463,
+     "max": 55.266805,
+     "n": 10
+    },
+    "instructions": {
+     "median": 685.2782767011536,
+     "low": 685.276566575635,
+     "high": 685.2783702492866,
+     "min": 685.2765479754214,
+     "max": 685.2784982625212,
+     "n": 10
+    },
+    "cycles": {
+     "median": 270.60696791353746,
+     "low": 264.35165673196434,
+     "high": 281.16033985872593,
+     "min": 261.767261545262,
+     "max": 285.7940836003011,
+     "n": 10
+    },
+    "llc": {
+     "median": 1.9985281213346637,
+     "low": 1.987991647409975,
+     "high": 2.019007503544982,
+     "min": 1.9806245951718222,
+     "max": 2.034281287747492,
+     "n": 10
+    },
+    "l1d": {
+     "median": 3.8893090348896244,
+     "low": 3.8745344475955394,
+     "high": 3.9016571149099315,
+     "min": 3.853594983631812,
+     "max": 3.9269826733539905,
+     "n": 10
+    },
+    "ipc": {
+     "median": 2.532374231603761,
+     "low": 2.4373158661703775,
+     "high": 2.592298046237566,
+     "min": 2.397804308172908,
+     "max": 2.6178914280229097,
+     "n": 10
+    },
+    "multiplexed": {
+     "median": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 10
+    },
+    "states": {
+     "median": 1827936.0,
+     "low": 1827936.0,
+     "high": 1827936.0,
+     "min": 1827936.0,
+     "max": 1827936.0,
+     "n": 10
+    },
+    "transitions": {
+     "median": 6803688.0,
+     "low": 6803688.0,
+     "high": 6803688.0,
+     "min": 6803688.0,
+     "max": 6803688.0,
+     "n": 10
+    },
+    "pressure": {
+     "median": 0.0014665,
+     "low": 0.000709,
+     "high": 0.011796,
+     "min": 0.00066,
+     "max": 0.018103,
+     "n": 10
+    }
+   },
+   "Rust plain batched": {
+    "ns": {
+     "median": 72.4,
+     "low": 71.0,
+     "high": 77.85,
+     "min": 69.0,
+     "max": 88.6,
+     "n": 10
+    },
+    "instructions": {
+     "median": 481.9233769672461,
+     "low": 481.92319506809866,
+     "high": 481.92350935700154,
+     "min": 481.9231335232743,
+     "max": 481.92367074120756,
+     "n": 10
+    },
+    "cycles": {
+     "median": 366.80828185450696,
+     "low": 362.5885991085027,
+     "high": 378.1113605727991,
+     "min": 352.1208067459692,
+     "max": 411.81570744271136,
+     "n": 10
+    },
+    "llc": {
+     "median": 2.2536087149659507,
+     "low": 2.2268525812719924,
+     "high": 2.283006352520001,
+     "min": 2.172847955289463,
+     "max": 2.371578107767449,
+     "n": 10
+    },
+    "l1d": {
+     "median": 4.146833915410605,
+     "low": 4.1255815302067465,
+     "high": 4.1743737198676545,
+     "min": 3.9802635322024402,
+     "max": 4.1999282250582075,
+     "n": 10
+    },
+    "ipc": {
+     "median": 1.3138294171938094,
+     "low": 1.2756187942235995,
+     "high": 1.3291924203608085,
+     "min": 1.1702398058488717,
+     "max": 1.368630916267678,
+     "n": 10
+    },
+    "multiplexed": {
+     "median": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 10
+    },
+    "states": {
+     "median": 1827936.0,
+     "low": 1827936.0,
+     "high": 1827936.0,
+     "min": 1827936.0,
+     "max": 1827936.0,
+     "n": 10
+    },
+    "transitions": {
+     "median": 6803688.0,
+     "low": 6803688.0,
+     "high": 6803688.0,
+     "min": 6803688.0,
+     "max": 6803688.0,
+     "n": 10
+    },
+    "pressure": {
+     "median": 0.00047250000000000005,
+     "low": 0.000424,
+     "high": 0.0010904999999999999,
+     "min": 0.000403,
+     "max": 0.010296,
+     "n": 10
+    }
+   },
+   "Rust plain read-ahead": {
+    "ns": {
+     "median": 71.6,
+     "low": 70.2,
+     "high": 72.2,
+     "min": 69.8,
+     "max": 72.3,
+     "n": 10
+    },
+    "instructions": {
+     "median": 514.2576222581097,
+     "low": 514.2574581385782,
+     "high": 514.2577223710239,
+     "min": 514.2573071486091,
+     "max": 514.2581627584335,
+     "n": 10
+    },
+    "cycles": {
+     "median": 362.9692612323407,
+     "low": 360.8022310409117,
+     "high": 365.61107006755105,
+     "min": 353.95211429721826,
+     "max": 368.35419784937767,
+     "n": 10
+    },
+    "llc": {
+     "median": 1.911795598970642,
+     "low": 1.897740949354901,
+     "high": 1.9543110371479089,
+     "min": 1.8751624783362217,
+     "max": 2.0697973014372493,
+     "n": 10
+    },
+    "l1d": {
+     "median": 3.096715639934877,
+     "low": 3.073627851303328,
+     "high": 3.1348835517217233,
+     "min": 3.049350743133239,
+     "max": 3.241734393326681,
+     "n": 10
+    },
+    "ipc": {
+     "median": 1.4168105136064857,
+     "low": 1.406570975586537,
+     "high": 1.4253166658364458,
+     "min": 1.3960969245386934,
+     "max": 1.4529016805906567,
+     "n": 10
+    },
+    "multiplexed": {
+     "median": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 10
+    },
+    "states": {
+     "median": 1827936.0,
+     "low": 1827936.0,
+     "high": 1827936.0,
+     "min": 1827936.0,
+     "max": 1827936.0,
+     "n": 10
+    },
+    "transitions": {
+     "median": 6803688.0,
+     "low": 6803688.0,
+     "high": 6803688.0,
+     "min": 6803688.0,
+     "max": 6803688.0,
+     "n": 10
+    },
+    "pressure": {
+     "median": 0.0005434999999999999,
+     "low": 0.000457,
+     "high": 0.003696,
+     "min": 0.000441,
+     "max": 0.007464,
+     "n": 10
+    }
+   },
+   "climb plain": {
+    "ns": {
+     "median": 68.278988,
+     "low": 66.239689,
+     "high": 69.922538,
+     "min": 64.578904,
+     "max": 77.247054,
+     "n": 10
+    },
+    "instructions": {
+     "median": 685.3781111592529,
+     "low": 685.3766718309613,
+     "high": 685.3783723828406,
+     "min": 685.3761335188979,
+     "max": 685.378518175691,
+     "n": 10
+    },
+    "cycles": {
+     "median": 349.6143913134814,
+     "low": 347.07901151900285,
+     "high": 360.7250888433731,
+     "min": 346.37247638867007,
+     "max": 365.78475942264936,
+     "n": 10
+    },
+    "llc": {
+     "median": 1.9637317717906972,
+     "low": 1.9589613640740158,
+     "high": 1.9725072431419919,
+     "min": 1.950197928155034,
+     "max": 1.9847582191061395,
+     "n": 10
+    },
+    "l1d": {
+     "median": 3.859948871295275,
+     "low": 3.8535260534285665,
+     "high": 3.864701225863487,
+     "min": 3.8492228393116608,
+     "max": 3.8734589175988656,
+     "n": 10
+    },
+    "ipc": {
+     "median": 1.9604041974613224,
+     "low": 1.9000167704185298,
+     "high": 1.974706693837339,
+     "min": 1.8737203486173313,
+     "max": 1.9787272908540494,
+     "n": 10
+    },
+    "multiplexed": {
+     "median": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 10
+    },
+    "states": {
+     "median": 1827936.0,
+     "low": 1827936.0,
+     "high": 1827936.0,
+     "min": 1827936.0,
+     "max": 1827936.0,
+     "n": 10
+    },
+    "transitions": {
+     "median": 6803688.0,
+     "low": 6803688.0,
+     "high": 6803688.0,
+     "min": 6803688.0,
+     "max": 6803688.0,
+     "n": 10
+    },
+    "pressure": {
+     "median": 0.000851,
+     "low": 0.000727,
+     "high": 0.001915,
+     "min": 0.000687,
+     "max": 0.002213,
+     "n": 10
+    }
+   },
+   "PackedU64": {
+    "ns": {
+     "median": 144.18204,
+     "low": 140.870461,
+     "high": 157.505046,
+     "min": 139.182076,
+     "max": 182.969649,
+     "n": 10
+    },
+    "instructions": {
+     "median": 1195.3589627864433,
+     "low": 1195.3470931148574,
+     "high": 1195.3613168075906,
+     "min": 1195.3345275764577,
+     "max": 1195.440159283476,
+     "n": 10
+    },
+    "cycles": {
+     "median": 770.0353962064316,
+     "low": 750.0002576676645,
+     "high": 812.8145646237067,
+     "min": 741.4238813612731,
+     "max": 870.5475705932812,
+     "n": 10
+    },
+    "llc": {
+     "median": 2.4541222996866408,
+     "low": 2.418669472016526,
+     "high": 2.5489311441976086,
+     "min": 2.360858367032544,
+     "max": 2.6644756709206447,
+     "n": 10
+    },
+    "l1d": {
+     "median": 6.099954265357212,
+     "low": 6.075322658999002,
+     "high": 6.242224016595767,
+     "min": 6.050663152320431,
+     "max": 9.367548426203106,
+     "n": 10
+    },
+    "ipc": {
+     "median": 1.5523529822019801,
+     "low": 1.4706401779527825,
+     "high": 1.5938111081314064,
+     "min": 1.3732048651503093,
+     "max": 1.6122147635463173,
+     "n": 10
+    },
+    "multiplexed": {
+     "median": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 10
+    },
+    "states": {
+     "median": 1827936.0,
+     "low": 1827936.0,
+     "high": 1827936.0,
+     "min": 1827936.0,
+     "max": 1827936.0,
+     "n": 10
+    },
+    "transitions": {
+     "median": 6803688.0,
+     "low": 6803688.0,
+     "high": 6803688.0,
+     "min": 6803688.0,
+     "max": 6803688.0,
+     "n": 10
+    },
+    "pressure": {
+     "median": 0.005485,
+     "low": 0.001824,
+     "high": 0.006569499999999949,
+     "min": 0.000749,
+     "max": 0.007802,
+     "n": 10
+    }
+   },
+   "Rust ported": {
+    "ns": {
+     "median": 59.150000000000006,
+     "low": 57.3,
+     "high": 62.55,
+     "min": 55.9,
+     "max": 65.9,
+     "n": 10
+    },
+    "instructions": {
+     "median": 625.1350189503353,
+     "low": 625.1348750722126,
+     "high": 625.1353190155454,
+     "min": 625.1348384188506,
+     "max": 625.1356486222712,
+     "n": 10
+    },
+    "cycles": {
+     "median": 298.17347708016035,
+     "low": 289.54560444129334,
+     "high": 313.7446896390246,
+     "min": 284.42999864327857,
+     "max": 331.02202812352294,
+     "n": 10
+    },
+    "llc": {
+     "median": 2.2697441267090315,
+     "low": 2.248066398385939,
+     "high": 2.300733176653887,
+     "min": 2.1861618787528667,
+     "max": 2.354930916618525,
+     "n": 10
+    },
+    "l1d": {
+     "median": 4.168380074575915,
+     "low": 4.13497080860599,
+     "high": 4.20789841657476,
+     "min": 4.081164220191517,
+     "max": 4.230684225268281,
+     "n": 10
+    },
+    "ipc": {
+     "median": 2.0968455905722343,
+     "low": 1.9949122482732422,
+     "high": 2.1590204175127474,
+     "min": 1.8885016570226496,
+     "max": 2.197851415301075,
+     "n": 10
+    },
+    "multiplexed": {
+     "median": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 10
+    },
+    "states": {
+     "median": 1827936.0,
+     "low": 1827936.0,
+     "high": 1827936.0,
+     "min": 1827936.0,
+     "max": 1827936.0,
+     "n": 10
+    },
+    "transitions": {
+     "median": 6803688.0,
+     "low": 6803688.0,
+     "high": 6803688.0,
+     "min": 6803688.0,
+     "max": 6803688.0,
+     "n": 10
+    },
+    "pressure": {
+     "median": 0.0005005000000000001,
+     "low": 0.0004745,
+     "high": 0.0029449999999999997,
+     "min": 0.000442,
+     "max": 0.006038,
+     "n": 10
+    }
+   },
+   "Rust plain unbatched": {
+    "ns": {
+     "median": 103.85,
+     "low": 98.15,
+     "high": 106.9,
+     "min": 94.2,
+     "max": 121.1,
+     "n": 10
+    },
+    "instructions": {
+     "median": 488.5374641125291,
+     "low": 488.53732816685044,
+     "high": 488.53775050111165,
+     "min": 488.5371145379269,
+     "max": 488.538082843163,
+     "n": 10
+    },
+    "cycles": {
+     "median": 527.668801861772,
+     "low": 509.94413589972515,
+     "high": 546.4486428955938,
+     "min": 490.0818885343907,
+     "max": 607.566928492026,
+     "n": 10
+    },
+    "llc": {
+     "median": 2.216414852598778,
+     "low": 2.2011826453442573,
+     "high": 2.2342417896469025,
+     "min": 2.187627466169494,
+     "max": 2.261185293139366,
+     "n": 10
+    },
+    "l1d": {
+     "median": 3.3417841215447366,
+     "low": 3.3278030521856343,
+     "high": 3.356886947901896,
+     "min": 3.3179367330147227,
+     "max": 3.396599771545612,
+     "n": 10
+    },
+    "ipc": {
+     "median": 0.9259105329559584,
+     "low": 0.8941741068208602,
+     "high": 0.9580227488668065,
+     "min": 0.8040882567378992,
+     "max": 0.9968484938465911,
+     "n": 10
+    },
+    "multiplexed": {
+     "median": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 10
+    },
+    "states": {
+     "median": 1827936.0,
+     "low": 1827936.0,
+     "high": 1827936.0,
+     "min": 1827936.0,
+     "max": 1827936.0,
+     "n": 10
+    },
+    "transitions": {
+     "median": 6803688.0,
+     "low": 6803688.0,
+     "high": 6803688.0,
+     "min": 6803688.0,
+     "max": 6803688.0,
+     "n": 10
+    },
+    "pressure": {
+     "median": 0.000749,
+     "low": 0.000471,
+     "high": 0.004731,
+     "min": 0.000434,
+     "max": 0.011396,
+     "n": 10
+    }
+   },
+   "packedproved": {
+    "ns": {
+     "median": 108.0454505,
+     "low": 105.36518375000004,
+     "high": 113.548608,
+     "min": 102.538668,
+     "max": 124.547948,
+     "n": 10
+    },
+    "instructions": {
+     "median": 902.8678334471228,
+     "low": 902.7991289082331,
+     "high": 902.8778931538085,
+     "min": 902.6617906753847,
+     "max": 902.8796123059013,
+     "n": 10
+    },
+    "cycles": {
+     "median": 571.6581816868862,
+     "low": 555.9712927039022,
+     "high": 597.7500339180365,
+     "min": 540.6718676146211,
+     "max": 651.885496538172,
+     "n": 10
+    },
+    "llc": {
+     "median": 4.356232110971062,
+     "low": 4.312135654639987,
+     "high": 4.39317350279222,
+     "min": 4.286539572501444,
+     "max": 4.447725193879873,
+     "n": 10
+    },
+    "l1d": {
+     "median": 8.478012085762302,
+     "low": 8.44383009033139,
+     "high": 8.506745859811284,
+     "min": 8.420221495719762,
+     "max": 8.564256626052554,
+     "n": 10
+    },
+    "ipc": {
+     "median": 1.579389609925012,
+     "low": 1.5112360574479549,
+     "high": 1.623787142651479,
+     "min": 1.384993115759646,
+     "max": 1.6699215668262841,
+     "n": 10
+    },
+    "multiplexed": {
+     "median": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 10
+    },
+    "states": {
+     "median": 1827936.0,
+     "low": 1827936.0,
+     "high": 1827936.0,
+     "min": 1827936.0,
+     "max": 1827936.0,
+     "n": 10
+    },
+    "transitions": {
+     "median": 6803688.0,
+     "low": 6803688.0,
+     "high": 6803688.0,
+     "min": 6803688.0,
+     "max": 6803688.0,
+     "n": 10
+    },
+    "pressure": {
+     "median": 0.00075,
+     "low": 0.000712,
+     "high": 0.00432,
+     "min": 0.000525,
+     "max": 0.013582,
      "n": 10
     }
    }
@@ -9004,7 +10961,7 @@
  "claims": {
   "counts_value": {
    "kind": "value",
-   "run": "ladder-2026-12-17T073547+0000.json",
+   "run": "ladder-2026-12-18T034742+0000.json",
    "metric": "states",
    "of": "Rust tight",
    "exact": true,
@@ -9019,35 +10976,35 @@
   },
   "presize": {
    "kind": "ratio",
-   "run": "ladder-2026-12-17T073547+0000.json",
+   "run": "ladder-2026-12-18T034742+0000.json",
    "metric": "ns",
    "of": "Natural",
    "to": "NaturalSized",
    "exact": false,
    "change": "sized",
    "stat": {
-    "median": 1.7890633130226328,
-    "low": 1.6474909479206146,
-    "high": 1.8320261331060275,
-    "min": 1.5006393658780166,
-    "max": 2.063073305660913,
+    "median": 1.7157704061443912,
+    "low": 1.6624052547847774,
+    "high": 1.7785014159046562,
+    "min": 1.576012992631331,
+    "max": 1.9386171652211557,
     "n": 10
    }
   },
   "baseline_vs_rust": {
    "kind": "ratio",
-   "run": "ladder-2026-12-17T073547+0000.json",
+   "run": "ladder-2026-12-18T034742+0000.json",
    "metric": "ns",
    "of": "NaturalSized",
    "to": "Rust tight",
    "exact": false,
    "compares": "the Lean baseline against tight Rust, as wholes",
    "stat": {
-    "median": 13.189720069686413,
-    "low": 12.51157053104575,
-    "high": 14.196183478851324,
-    "min": 11.704682155309031,
-    "max": 15.815172379248658,
+    "median": 13.512044543269232,
+    "low": 12.942007339743588,
+    "high": 14.079752237704918,
+    "min": 10.421728831341301,
+    "max": 14.737164983388704,
     "n": 10
    }
   },
@@ -9087,240 +11044,285 @@
   },
   "mlp_chase": {
    "kind": "value",
-   "run": "mlp-2026-12-17T065005+0000.json",
+   "run": "mlp-2026-12-18T035003+0000.json",
    "metric": "mlp",
    "of": "pointer chase",
    "exact": false,
    "stat": {
-    "median": 1.0000847720444734,
-    "low": 1.0000546537980013,
-    "high": 1.0001219211047405,
-    "min": 1.0000546537980013,
-    "max": 1.0001219211047405,
+    "median": 1.0011151704351267,
+    "low": 1.0007248045253005,
+    "high": 1.001189781551662,
+    "min": 1.0007248045253005,
+    "max": 1.001189781551662,
     "n": 3
    }
   },
   "mlp_independent": {
    "kind": "value",
-   "run": "mlp-2026-12-17T065005+0000.json",
+   "run": "mlp-2026-12-18T035003+0000.json",
    "metric": "mlp",
    "of": "independent loads",
    "exact": false,
    "stat": {
-    "median": 37.61650663641617,
-    "low": 36.923327807333585,
-    "high": 38.29249778025899,
-    "min": 36.923327807333585,
-    "max": 38.29249778025899,
+    "median": 37.59437738180994,
+    "low": 35.58108480375129,
+    "high": 38.1865245544136,
+    "min": 35.58108480375129,
+    "max": 38.1865245544136,
     "n": 3
+   }
+  },
+  "hierarchy_l1": {
+   "kind": "value",
+   "run": "hierarchy-2026-12-17T231816+0000.json",
+   "metric": "ns",
+   "of": "L1",
+   "exact": false,
+   "stat": {
+    "median": 0.91,
+    "low": 0.9,
+    "high": 1.38,
+    "min": 0.9,
+    "max": 1.38,
+    "n": 5
+   }
+  },
+  "hierarchy_dram": {
+   "kind": "value",
+   "run": "hierarchy-2026-12-17T231816+0000.json",
+   "metric": "ns",
+   "of": "DRAM",
+   "exact": false,
+   "stat": {
+    "median": 123.82,
+    "low": 120.6,
+    "high": 125.25,
+    "min": 120.6,
+    "max": 125.25,
+    "n": 5
+   }
+  },
+  "topdown_baseline_memory": {
+   "kind": "value",
+   "run": "topdown-2026-12-17T232742+0000.json",
+   "metric": "backend_memory",
+   "of": "NaturalSized",
+   "exact": false,
+   "stat": {
+    "median": 0.639300880951083,
+    "low": 0.6319085786490484,
+    "high": 0.6491282919322694,
+    "min": 0.6132165177875902,
+    "max": 0.6587427132466137,
+    "n": 10
    }
   },
   "llc_baseline": {
    "kind": "value",
-   "run": "ladder-2026-12-17T073547+0000.json",
+   "run": "ladder-2026-12-18T034742+0000.json",
    "metric": "llc",
    "of": "NaturalSized",
    "exact": false,
    "stat": {
-    "median": 26.42108476445565,
-    "low": 26.21827925047704,
-    "high": 26.6210819197171,
-    "min": 26.107118629973915,
-    "max": 26.935102760709345,
+    "median": 26.825395692190536,
+    "low": 26.554745899199972,
+    "high": 27.11927879313061,
+    "min": 26.423075534373194,
+    "max": 27.601593272412163,
     "n": 10
    }
   },
   "llc_rust": {
    "kind": "value",
-   "run": "ladder-2026-12-17T073547+0000.json",
+   "run": "ladder-2026-12-18T034742+0000.json",
    "metric": "llc",
    "of": "Rust tight",
    "exact": false,
    "stat": {
-    "median": 1.8791278797507134,
-    "low": 1.865680198869107,
-    "high": 1.9000498376310768,
-    "min": 1.8607467657510985,
-    "max": 1.918043629536264,
+    "median": 1.9059912382052762,
+    "low": 1.8940107859356126,
+    "high": 1.9177443849237612,
+    "min": 1.8781330418570452,
+    "max": 1.973239763317753,
     "n": 10
    }
   },
   "flatten_time": {
    "kind": "ratio",
-   "run": "ladder-2026-12-17T073547+0000.json",
+   "run": "ladder-2026-12-18T034742+0000.json",
    "metric": "ns",
    "of": "PackedHash",
    "to": "Packed",
    "exact": false,
    "change": "table",
    "stat": {
-    "median": 1.8334148390618763,
-    "low": 1.7669572174408859,
-    "high": 1.890697949773447,
-    "min": 1.7394798423141096,
-    "max": 2.3853141810308154,
+    "median": 1.9371285834809941,
+    "low": 1.819837942421438,
+    "high": 2.076111688945048,
+    "min": 1.5880458074111814,
+    "max": 2.997784720763367,
     "n": 10
    }
   },
   "flatten_instructions": {
    "kind": "ratio",
-   "run": "ladder-2026-12-17T073547+0000.json",
+   "run": "ladder-2026-12-18T034742+0000.json",
    "metric": "instructions",
    "of": "Packed",
    "to": "PackedHash",
    "exact": false,
    "change": "table",
    "stat": {
-    "median": 1.158058145564922,
-    "low": 1.1580520574971702,
-    "high": 1.1580644999795842,
-    "min": 1.158015870301065,
-    "max": 1.1580705660253576,
+    "median": 1.1580547116412923,
+    "low": 1.1580385848588552,
+    "high": 1.1580580682414041,
+    "min": 1.1580028906443944,
+    "max": 1.1580682208076287,
     "n": 10
    }
   },
   "ipc_packed_hash": {
    "kind": "value",
-   "run": "ladder-2026-12-17T073547+0000.json",
+   "run": "ladder-2026-12-18T034742+0000.json",
    "metric": "ipc",
    "of": "PackedHash",
    "exact": false,
    "stat": {
-    "median": 0.5013011442792076,
-    "low": 0.4903281036484271,
-    "high": 0.5062687886915461,
-    "min": 0.44757475666183977,
-    "max": 0.5161926133689269,
+    "median": 0.4583834757260326,
+    "low": 0.43086989339971704,
+    "high": 0.4633581354912357,
+    "min": 0.38648988399831835,
+    "max": 0.4805106038564817,
     "n": 10
    }
   },
   "ipc_packed": {
    "kind": "value",
-   "run": "ladder-2026-12-17T073547+0000.json",
+   "run": "ladder-2026-12-18T034742+0000.json",
    "metric": "ipc",
    "of": "Packed",
    "exact": false,
    "stat": {
-    "median": 1.2825859675030198,
-    "low": 1.2504820577080888,
-    "high": 1.3075504458752054,
-    "min": 1.2302306909193694,
-    "max": 1.3400825783504011,
+    "median": 1.0858426070336296,
+    "low": 1.0556035679971194,
+    "high": 1.1390555696218245,
+    "min": 1.0262622194568167,
+    "max": 1.1504176391437295,
     "n": 10
    }
   },
   "bytes_instructions": {
    "kind": "value",
-   "run": "ladder-2026-12-17T073547+0000.json",
+   "run": "ladder-2026-12-18T034742+0000.json",
    "metric": "instructions",
    "of": "PackedBytes",
    "exact": false,
    "stat": {
-    "median": 2150.6691683953923,
-    "low": 2150.668132527616,
-    "high": 2150.6698196764,
-    "min": 2150.6674150517306,
-    "max": 2150.670467127952,
+    "median": 2150.6677643528,
+    "low": 2150.6672908679516,
+    "high": 2150.669524534776,
+    "min": 2150.666849933477,
+    "max": 2150.670060111514,
     "n": 10
    }
   },
   "bytes_time": {
    "kind": "ratio",
-   "run": "ladder-2026-12-17T073547+0000.json",
+   "run": "ladder-2026-12-18T034742+0000.json",
    "metric": "ns",
    "of": "PackedBytes",
    "to": "Packed",
    "exact": false,
    "change": "table",
    "stat": {
-    "median": 0.9837952101270437,
-    "low": 0.9511014001383854,
-    "high": 1.0017743331165199,
-    "min": 0.9286215176716964,
-    "max": 1.1155482627326985,
+    "median": 1.0271053787467483,
+    "low": 0.9623961633501199,
+    "high": 1.059898611829775,
+    "min": 0.8512097674861928,
+    "max": 1.171467889345047,
     "n": 10
    }
   },
   "u64": {
    "kind": "value",
-   "run": "ladder-2026-12-17T073547+0000.json",
+   "run": "ladder-2026-12-18T034742+0000.json",
    "metric": "instructions",
    "of": "PackedU64",
    "exact": false,
    "stat": {
-    "median": 1195.3593599557098,
-    "low": 1195.3472410959685,
-    "high": 1195.3614119969188,
-    "min": 1195.3354012394307,
-    "max": 1195.440600765016,
+    "median": 1195.357935945241,
+    "low": 1195.3465085757925,
+    "high": 1195.3601466353307,
+    "min": 1195.3345089762443,
+    "max": 1195.3615673634088,
     "n": 10
    }
   },
   "float_level": {
    "kind": "ratio",
-   "run": "ladder-2026-12-17T073547+0000.json",
+   "run": "ladder-2026-12-18T034742+0000.json",
    "metric": "ns",
    "of": "PackedFloat",
    "to": "PackedBytes",
    "exact": false,
    "change": "table",
    "stat": {
-    "median": 0.8230873091461878,
-    "low": 0.7974844270965845,
-    "high": 0.8593445427162042,
-    "min": 0.7102829991922681,
-    "max": 1.0751683630521944,
+    "median": 0.7999303080814444,
+    "low": 0.7851032965100152,
+    "high": 0.8412625245439137,
+    "min": 0.7046565638926742,
+    "max": 0.9596093732707496,
     "n": 10
    }
   },
   "climb_vs_rust_ported": {
    "kind": "ratio",
-   "run": "climb-2026-12-17T073754+0000.json",
+   "run": "climb-2026-12-18T034705+0000.json",
    "metric": "ns",
    "of": "climb 2",
    "to": "Rust ported",
    "exact": false,
    "compares": "the tuned proved Lean against the fastest Rust on this machine",
    "stat": {
-    "median": 0.8692442637759712,
-    "low": 0.8483355475763016,
-    "high": 0.9053834830430798,
-    "min": 0.7966116298811545,
-    "max": 0.973616037735849,
+    "median": 0.8709469949494949,
+    "low": 0.8275044301765652,
+    "high": 0.8955814671163576,
+    "min": 0.6995679768786126,
+    "max": 0.9246753356282271,
     "n": 10
    }
   },
   "baseline_vs_rust_ported": {
    "kind": "ratio",
-   "run": "ladder-2026-12-17T073547+0000.json",
+   "run": "ladder-2026-12-18T034742+0000.json",
    "metric": "ns",
    "of": "NaturalSized",
    "to": "Rust ported",
    "exact": false,
-   "compares": "the newcomer's Lean against the Rust port, as wholes",
+   "compares": "Lean as first written against the Rust port, as wholes",
    "stat": {
-    "median": 13.3643412533098,
-    "low": 13.010025274151436,
-    "high": 14.514468244541485,
-    "min": 12.475767635135133,
-    "max": 16.402006233766233,
+    "median": 13.544603686746989,
+    "low": 12.990114341085272,
+    "high": 14.161003899422917,
+    "min": 10.463415746666666,
+    "max": 15.483024991273997,
     "n": 10
    }
   },
   "packing_whole": {
    "kind": "ratio",
-   "run": "ladder-2026-12-17T073547+0000.json",
+   "run": "ladder-2026-12-18T034742+0000.json",
    "metric": "ns",
    "of": "PackedU64",
    "to": "NaturalSized",
    "exact": false,
    "compares": "the packed 64-bit representation against the record one, as wholes",
    "stat": {
-    "median": 0.18169444762871312,
-    "low": 0.1661547157185813,
-    "high": 0.18486991721496687,
-    "min": 0.14149090540234108,
-    "max": 0.2360761100000774,
+    "median": 0.1796200614245543,
+    "low": 0.17212468325717253,
+    "high": 0.18611337059821936,
+    "min": 0.1579308024971044,
+    "max": 0.20023724031043982,
     "n": 10
    }
   },
@@ -9343,18 +11345,18 @@
   },
   "proved_vs_rust_ported": {
    "kind": "ratio",
-   "run": "ladder-2026-12-17T073547+0000.json",
+   "run": "ladder-2026-12-18T034742+0000.json",
    "metric": "ns",
    "of": "packedproved",
    "to": "Rust ported",
    "exact": false,
    "compares": "the first proved Lean checker against the Rust port, as wholes",
    "stat": {
-    "median": 2.081252877316858,
-    "low": 1.9935781455805892,
-    "high": 2.2337230291970807,
-    "min": 1.8963897972972974,
-    "max": 3.0051227643784784,
+    "median": 1.789687887550201,
+    "low": 1.7348876009501186,
+    "high": 1.8838571268057787,
+    "min": 1.3251205333333334,
+    "max": 2.1382561082024436,
     "n": 10
    }
   },
@@ -9377,86 +11379,86 @@
   },
   "silent_copy": {
    "kind": "ratio",
-   "run": "silent_copy-2026-12-17T062646+0000.json",
+   "run": "silent_copy-2026-12-18T035111+0000.json",
    "metric": "ns",
    "of": "packedshared",
    "to": "packedproved",
    "exact": false,
    "change": "sharing",
    "stat": {
-    "median": 8981.929702162106,
-    "low": 8790.320166854797,
-    "high": 9204.011371161185,
-    "min": 8790.320166854797,
-    "max": 9204.011371161185,
+    "median": 9374.842606797545,
+    "low": 8831.02322832142,
+    "high": 9750.930149545537,
+    "min": 8831.02322832142,
+    "max": 9750.930149545537,
     "n": 3
    }
   },
   "generic_array": {
    "kind": "ratio",
-   "run": "ladder-2026-12-17T073547+0000.json",
+   "run": "ladder-2026-12-18T034742+0000.json",
    "metric": "ns",
    "of": "PackedGeneric",
    "to": "Packed",
    "exact": false,
    "change": "generic",
    "stat": {
-    "median": 1.297662072821372,
-    "low": 1.2465502899330259,
-    "high": 1.334106530655186,
-    "min": 1.2119261260899483,
-    "max": 1.5448077444099029,
+    "median": 1.325224561590637,
+    "low": 1.2498331910974196,
+    "high": 1.3849980929498833,
+    "min": 1.0960377943737964,
+    "max": 1.5529527070820466,
     "n": 10
    }
   },
   "specialize_small": {
    "kind": "ratio",
-   "run": "ladder-2026-12-17T073547+0000.json",
+   "run": "ladder-2026-12-18T034742+0000.json",
    "metric": "ns",
    "of": "PackedGenericSpec",
    "to": "PackedGeneric",
    "exact": false,
    "change": "generic",
    "stat": {
-    "median": 0.9722527262609317,
-    "low": 0.9469355521188755,
-    "high": 1.0190959600765914,
-    "min": 0.8263168153481867,
-    "max": 1.2519288678755007,
+    "median": 0.972308166616496,
+    "low": 0.9364900933902859,
+    "high": 1.0032934742601836,
+    "min": 0.8541649890304036,
+    "max": 1.0967152215642402,
     "n": 10
    }
   },
   "forin_level": {
    "kind": "ratio",
-   "run": "ladder-2026-12-17T073547+0000.json",
+   "run": "ladder-2026-12-18T034742+0000.json",
    "metric": "ns",
    "of": "PackedGenericForIn",
    "to": "PackedGenericSpec",
    "exact": false,
    "change": "successors",
    "stat": {
-    "median": 0.7818834672911449,
-    "low": 0.7439741066399345,
-    "high": 0.7942812181779949,
-    "min": 0.5997693994283294,
-    "max": 0.9130880272695555,
+    "median": 0.7817196706963702,
+    "low": 0.7473409687397209,
+    "high": 0.8014056437197914,
+    "min": 0.6867798115652947,
+    "max": 0.8516130462049198,
     "n": 10
    }
   },
   "forin_instructions": {
    "kind": "ratio",
-   "run": "ladder-2026-12-17T073547+0000.json",
+   "run": "ladder-2026-12-18T034742+0000.json",
    "metric": "instructions",
    "of": "PackedGenericSpec",
    "to": "PackedGenericForIn",
    "exact": false,
    "change": "successors",
    "stat": {
-    "median": 1.5774293319941812,
-    "low": 1.5774110749318777,
-    "high": 1.5774596800330238,
-    "min": 1.5774002462170993,
-    "max": 1.5775086532187204,
+    "median": 1.5774321197572867,
+    "low": 1.5774199797830444,
+    "high": 1.577459241129887,
+    "min": 1.5773853187942835,
+    "max": 1.577475993855015,
     "n": 10
    }
   },
@@ -9615,69 +11617,69 @@
   },
   "fold_vs_spec": {
    "kind": "ratio",
-   "run": "ladder-2026-12-17T073547+0000.json",
+   "run": "ladder-2026-12-18T034742+0000.json",
    "metric": "ns",
    "of": "PackedGenericFold",
    "to": "PackedGenericSpec",
    "exact": false,
    "change": "successors",
    "stat": {
-    "median": 0.8238918042441347,
-    "low": 0.7819235445325197,
-    "high": 0.8473878498092746,
-    "min": 0.6274337514989007,
-    "max": 0.8753691279236422,
+    "median": 0.794463377839802,
+    "low": 0.7587363384567417,
+    "high": 0.8225669432989764,
+    "min": 0.7136811675373688,
+    "max": 0.9230089415114027,
     "n": 10
    }
   },
   "climb_vs_rust": {
    "kind": "ratio",
-   "run": "climb-2026-12-17T073754+0000.json",
+   "run": "climb-2026-12-18T034705+0000.json",
    "metric": "ns",
    "of": "climb 2",
    "to": "Rust tight",
    "exact": false,
    "change": "lang",
    "stat": {
-    "median": 0.8099776094276094,
-    "low": 0.7798587540983607,
-    "high": 0.8680133925399646,
-    "min": 0.7319879095163807,
-    "max": 0.9297594594594595,
+    "median": 0.8418918063466232,
+    "low": 0.8071195826893353,
+    "high": 0.8891392067510548,
+    "min": 0.7140133333333333,
+    "max": 0.9183527692307691,
     "n": 10
    }
   },
   "climb_instructions": {
    "kind": "ratio",
-   "run": "climb-2026-12-17T073754+0000.json",
+   "run": "climb-2026-12-18T034705+0000.json",
    "metric": "instructions",
    "of": "climb 2",
    "to": "Rust tight",
    "exact": false,
    "change": "lang",
    "stat": {
-    "median": 1.0831751775771115,
-    "low": 1.0831745061179474,
-    "high": 1.0831779025261867,
-    "min": 1.0831732115740664,
-    "max": 1.0831781677401717,
+    "median": 1.0831774978940145,
+    "low": 1.0831749143107519,
+    "high": 1.0831775916712656,
+    "min": 1.0831730069936758,
+    "max": 1.0831781830892278,
     "n": 10
    }
   },
   "climb_llc": {
    "kind": "ratio",
-   "run": "climb-2026-12-17T073754+0000.json",
+   "run": "climb-2026-12-18T034705+0000.json",
    "metric": "llc",
    "of": "climb 2",
    "to": "Rust tight",
    "exact": false,
    "change": "lang",
    "stat": {
-    "median": 1.0373476503952492,
-    "low": 1.022991697332892,
-    "high": 1.047044057970013,
-    "min": 1.0041919252215976,
-    "max": 1.0652754934509712,
+    "median": 1.0325047543733854,
+    "low": 1.0191265722010376,
+    "high": 1.0477673789754065,
+    "min": 1.0043599806846393,
+    "max": 1.0796452683485438,
     "n": 10
    }
   },
@@ -9734,18 +11736,86 @@
   },
   "tight_x86": {
    "kind": "ratio",
-   "run": "climb-2026-12-17T073754+0000.json",
+   "run": "climb-2026-12-18T034705+0000.json",
    "metric": "ns",
    "of": "Rust tight",
    "to": "Rust ported, read-ahead",
    "exact": false,
    "change": "bounds",
    "stat": {
-    "median": 1.0421052631578946,
-    "low": 0.979859894921191,
-    "high": 1.096802841918295,
-    "min": 0.9128289473684211,
-    "max": 1.2094339622641508,
+    "median": 1.0477408354646205,
+    "low": 0.9885245901639343,
+    "high": 1.1005967604433076,
+    "min": 0.9315286624203822,
+    "max": 1.1873905429071803,
+    "n": 10
+   }
+  },
+  "plainstep_lean_vs_rust_readahead": {
+   "kind": "ratio",
+   "run": "plainstep-2026-12-18T034626+0000.json",
+   "metric": "ns",
+   "of": "climb plain",
+   "to": "Rust plain read-ahead",
+   "exact": false,
+   "compares": "the tuned proved Lean against Rust with the same design, both without word tricks",
+   "stat": {
+    "median": 0.9536171508379889,
+    "low": 0.9230224456103799,
+    "high": 0.9814859058487875,
+    "min": 0.8932075242047026,
+    "max": 1.106691318051576,
+    "n": 10
+   }
+  },
+  "plainstep_tricks_lean": {
+   "kind": "ratio",
+   "run": "plainstep-2026-12-18T034626+0000.json",
+   "metric": "ns",
+   "of": "climb 2",
+   "to": "climb plain",
+   "exact": false,
+   "change": "step",
+   "stat": {
+    "median": 0.7486973737806425,
+    "low": 0.7244565913502382,
+    "high": 0.7803385557944241,
+    "min": 0.6336871176990128,
+    "max": 0.8558027711340533,
+    "n": 10
+   }
+  },
+  "plainstep_tricks_rust": {
+   "kind": "ratio",
+   "run": "plainstep-2026-12-18T034626+0000.json",
+   "metric": "ns",
+   "of": "Rust ported",
+   "to": "Rust plain batched",
+   "exact": false,
+   "change": "step",
+   "stat": {
+    "median": 0.8169889502762431,
+    "low": 0.7591522157996147,
+    "high": 0.8575342465753425,
+    "min": 0.6309255079006773,
+    "max": 0.955072463768116,
+    "n": 10
+   }
+  },
+  "plainstep_unbatched": {
+   "kind": "ratio",
+   "run": "plainstep-2026-12-18T034626+0000.json",
+   "metric": "ns",
+   "of": "packedproved",
+   "to": "Rust plain unbatched",
+   "exact": false,
+   "compares": "the proved Lean against Rust, both unbatched and without word tricks",
+   "stat": {
+    "median": 1.0403991381800675,
+    "low": 1.0075762022900763,
+    "high": 1.1115012691131498,
+    "min": 0.8467272336911644,
+    "max": 1.3221650530785563,
     "n": 10
    }
   }

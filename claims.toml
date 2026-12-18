@@ -5,16 +5,19 @@
 boxing = "boxing-2026-12-17T103410+0000.json"
 atomics = "atomics-2026-12-17T062607+0000.json"
 backend = "backend-2026-12-17T060628+0000.json"
-climb = "climb-2026-12-17T073754+0000.json"
+climb = "climb-2026-12-18T034705+0000.json"
 climb_n4 = "climb_n4-2026-12-17T064626+0000.json"
 climb_n5 = "climb_n5-2026-12-17T064628+0000.json"
-env_padding = "env_padding-2026-12-17T060617+0000.json"
-ladder = "ladder-2026-12-17T073547+0000.json"
-mlp = "mlp-2026-12-17T065005+0000.json"
+env_padding = "env_padding-2026-12-18T035050+0000.json"
+hierarchy = "hierarchy-2026-12-17T231816+0000.json"
+topdown = "topdown-2026-12-17T232742+0000.json"
+ladder = "ladder-2026-12-18T034742+0000.json"
+mlp = "mlp-2026-12-18T035003+0000.json"
 parallel = "parallel-2026-12-17T074248+0000.json"
+plainstep = "plainstep-2026-12-18T034626+0000.json"
 pull = "pull-2026-12-17T061453+0000.json"
 shared_read = "shared_read-2026-12-17T111119+0000.json"
-silent_copy = "silent_copy-2026-12-17T062646+0000.json"
+silent_copy = "silent_copy-2026-12-18T035111+0000.json"
 steelman = "steelman-2026-12-17T060858+0000.json"
 
 [runs.m4max-mac]
@@ -102,6 +105,38 @@ experiment = "mlp"
 metric = "mlp"
 of = "independent loads"
 band = { low = 35, high = 60 }
+
+[claims.hierarchy_l1]
+text = "A load from the nearest cache takes about 1 ns."
+kind = "value"
+experiment = "hierarchy"
+metric = "ns"
+of = "L1"
+band = { low = 0.7, high = 1.5 }
+
+[claims.hierarchy_dram]
+text = "A load from main memory takes about 120 ns."
+kind = "value"
+experiment = "hierarchy"
+metric = "ns"
+of = "DRAM"
+band = { low = 90, high = 160 }
+
+[claims.topdown_baseline_memory]
+text = "Lean as first written spends about two thirds of its pipeline slots stalled waiting on memory."
+kind = "value"
+experiment = "topdown"
+metric = "backend_memory"
+of = "NaturalSized"
+band = { low = 0.55, high = 0.75 }
+
+[claims.topdown_memory_falls]
+text = "The share of slots stalled on memory falls as the climb removes pointers: about 74%, 43%, 32%, then 12% in Rust."
+kind = "order"
+experiment = "topdown"
+metric = "backend_memory"
+series = ["PackedHash", "Packed", "PackedU64", "Rust ported"]
+direction = "falling"
 
 [claims.llc_baseline]
 text = "The baseline takes 27 last-level misses a state."
@@ -214,9 +249,9 @@ to = "Rust ported"
 band = { low = 1.0, high = 1.2 }
 
 [claims.baseline_vs_rust_ported]
-text = "The newcomer's Lean, sized ahead, against the Rust port."
+text = "Lean as first written, sized ahead, against the Rust port."
 kind = "ratio"
-compares = "the newcomer's Lean against the Rust port, as wholes"
+compares = "Lean as first written against the Rust port, as wholes"
 experiment = "ladder"
 of = "NaturalSized"
 to = "Rust ported"
@@ -623,3 +658,47 @@ experiment = "climb"
 of = "Rust tight"
 to = "Rust ported, read-ahead"
 band = { low = 0.95, high = 1.15 }
+
+[claims.plainstep_states]
+text = "At N=6 every version in the plain-step run finds 1,827,936 states."
+kind = "each"
+experiment = "plainstep"
+metric = "states"
+series = ["climb plain", "Rust plain batched", "Rust plain read-ahead", "PackedU64", "packedproved", "Rust plain unbatched", "climb 2", "Rust ported"]
+band = { low = 1827936, high = 1827936 }
+
+[claims.plainstep_lean_vs_rust_readahead]
+text = "With the step written field by field on both sides, the tuned proved checker is on par with Rust using the same batching and read-ahead, slightly faster in this run."
+kind = "ratio"
+compares = "the tuned proved Lean against Rust with the same design, both without word tricks"
+experiment = "plainstep"
+of = "climb plain"
+to = "Rust plain read-ahead"
+band = { low = 0.8, high = 1.0 }
+
+[claims.plainstep_tricks_lean]
+text = "The word tricks cut the tuned Lean checker's time by a fifth to a quarter."
+kind = "ratio"
+change = "step"
+experiment = "plainstep"
+of = "climb 2"
+to = "climb plain"
+band = { low = 0.7, high = 0.85 }
+
+[claims.plainstep_tricks_rust]
+text = "The same word tricks cut the batched Rust's time by about a fifth."
+kind = "ratio"
+change = "step"
+experiment = "plainstep"
+of = "Rust ported"
+to = "Rust plain batched"
+band = { low = 0.72, high = 0.88 }
+
+[claims.plainstep_unbatched]
+text = "Without batching, the proved checker runs within about a tenth of Rust checking successors one at a time."
+kind = "ratio"
+compares = "the proved Lean against Rust, both unbatched and without word tricks"
+experiment = "plainstep"
+of = "packedproved"
+to = "Rust plain unbatched"
+band = { low = 0.95, high = 1.2 }

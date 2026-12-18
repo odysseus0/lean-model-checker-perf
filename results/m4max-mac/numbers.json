@@ -21,13 +21,13 @@
    ]
   },
   "filtermc2": {
-   "summary": "Rust ported to the Lean climb's design: one-word states, a flat table, successors collected in a batch of 2,048 then inserted, indexing bounds-checked",
+   "summary": "Rust ported to the tuned Lean's design: one-word states, a flat table, successors collected in a batch of 2,048 then inserted, indexing bounds-checked",
    "sources": [
     "rust/src/bin/filtermc2.rs"
    ]
   },
   "filtermc3": {
-   "summary": "Rust ported with the climb's read-ahead: batches of 256, and a pass that touches each new state's table slot before inserting",
+   "summary": "Rust ported with the tuned Lean's read-ahead: batches of 256, and a pass that touches each new state's table slot before inserting",
    "sources": [
     "rust/src/bin/filtermc3.rs"
    ]
@@ -44,19 +44,24 @@
    "command": "nix run .#bench -- run headline && nix run .#bench -- check",
    "variants": {
     "Rust": {
-     "program": "filtermc"
+     "program": "filtermc",
+     "name": "Rust as first written"
     },
     "Rust ported": {
-     "program": "filtermc2"
+     "program": "filtermc2",
+     "name": "Rust ported to Lean's design"
     },
     "Rust ported, read-ahead": {
-     "program": "filtermc3"
+     "program": "filtermc3",
+     "name": "Rust ported, with read-ahead"
     },
     "Rust tight": {
-     "program": "filtermc4"
+     "program": "filtermc4",
+     "name": "Rust, no bounds checks"
     },
     "climb 2": {
-     "program": "climb"
+     "program": "climb",
+     "name": "proved Lean, tuned"
     }
    }
   }

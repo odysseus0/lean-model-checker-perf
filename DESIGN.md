@@ -14,10 +14,16 @@ regenerates the file and checks that every reference resolves.
 - **Program** (`programs`, by its name in `experiments.toml`): one built
   executable, with a plain-words summary for a reader who knows C or Rust
   and its source files, read from the build files.
-- **Experiment** (`experiments`, by name): one table of the memo, the command
-  that reruns it, and its variants. A variant is a program under a label,
-  with its own summary only where its arguments change what it means (four
-  threads, an owned parameter).
+- **Experiment** (`experiments`, by name): one table of the post, the command
+  that reruns it, and its variants. A variant is a program under a label
+  (the benchmark's own handle) with a `name` for a reader: a few plain words,
+  unique within the experiment, that a card shows as the row's title. Name
+  and summary come from the program (`[names]`, `[summaries]`) unless the
+  variant's arguments change what it means (four threads, an owned
+  parameter); then the variant carries its own. The name is written into
+  every variant, resolved, so a consumer never falls back to the program.
+  A variant that only adds counters to another (`part_of`) is measured
+  separately but listed and reported under that variant's label.
 - **Toolchain** (`toolchains`, by a short hash of its versions): the
   versions of Lean, its C compiler, rustc, cc, perf and Python a run
   recorded. It is a pinned fact of the benchmark (`lean-toolchain`,

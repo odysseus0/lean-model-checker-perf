@@ -2,7 +2,7 @@ import Lake
 open Lake DSL
 package pt
 @[default_target] lean_lib PT where
-  roots := #[`PackedLoop, `PackedLoopProof, `PackedLoopTable]
+  roots := #[`PackedLoop, `PackedLoopProof, `PackedLoopTable, `PackedDriver, `PackedDriverProof, `PetersonRefine, `PackedProved, `PackedProvedSound]
 
 lean_exe packedproved where
   root := `PackedProved

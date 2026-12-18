@@ -14,7 +14,7 @@ static void dump(void){ for(int i=0;i<ne;i++){ uint64_t v=0; if(fds[i]>=0&&read(
 static uint64_t rng = 88172645463325252ull;
 static uint64_t xr(void) { rng ^= rng << 13; rng ^= rng >> 7; rng ^= rng << 17; return rng; }
 int main(int argc, char **argv) {
-  size_t n = (size_t)1 << 27;
+  size_t n = (size_t)1 << (argc > 3 ? atoi(argv[3]) : 27);
   long iters = 20000000;
   int dep = argc > 1 && !strcmp(argv[1], "dep");
   uint64_t *a = malloc(n * 8);
@@ -36,7 +36,7 @@ int main(int argc, char **argv) {
   else for (long i = 0; i < iters; i++) s += a[idx[i]];
   ctl(0); clock_gettime(CLOCK_MONOTONIC, &t1);
   double ns = ((t1.tv_sec - t0.tv_sec) * 1e9 + (t1.tv_nsec - t0.tv_nsec)) / iters;
-  printf("%s ns_per_load=%.2f sink=%llu\n", dep ? "dep" : "indep", ns, (unsigned long long)(p + s));
+  printf("%s ns_per_load=%.2f loads=%ld bytes=%zu sink=%llu\n", dep ? "dep" : "indep", ns, iters, n * 8, (unsigned long long)(p + s));
   dump();
   return 0;
 }

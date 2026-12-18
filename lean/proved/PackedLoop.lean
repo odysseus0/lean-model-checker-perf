@@ -1,5 +1,10 @@
 import Std
 
+structure PackedState where
+  bits : UInt64
+
+instance : Inhabited PackedState := ⟨⟨0⟩⟩
+
 /-! # Packed BFS loop (prototype, UNPROVED, plain Lean; docs/packed-loop.md design)
 
 Level-synchronous BFS over fixed-width records `K`. Expansion: one task per frontier chunk (a
@@ -85,6 +90,19 @@ instance : PRec UInt64 where
   writeAtU k t o h := t.usetUInt64LE o k h
   eqAtU k t o h := t.ugetUInt64LE o h == k
   size_writeAtU k t o h := Lean.Runtime.Big.BigNat.size_usetUInt64LE t o k h
+
+instance : PRec PackedState where
+  nw := 1
+  hacc k h := (hstep h k.bits)
+  haccAt t o h := (hstep h (rd t (o + 0)))
+  readAt t o := ⟨rd t (o + 0)⟩
+  pushTo k t := (pushW t k.bits)
+  writeAt k t o := (wr t (o + 0) k.bits)
+  eqAt k t o := rd t (o + 0) == k.bits
+  readAtU t o h := ⟨t.ugetUInt64LE o h⟩
+  writeAtU k t o h := t.usetUInt64LE o k.bits h
+  eqAtU k t o h := t.ugetUInt64LE o h == k.bits
+  size_writeAtU k t o h := Lean.Runtime.Big.BigNat.size_usetUInt64LE t o k.bits h
 
 namespace PRec
 @[inline] def hash {K : Type} [PRec K] (k : K) : UInt64 := hfin (hacc k 0xcbf29ce484222325)

@@ -1,14 +1,14 @@
-structure St where
+structure PackedState where
   bits : UInt64
 
-@[noinline] def St.setPc (s : St) (i v : UInt64) : St :=
+@[noinline] def PackedState.setPc (s : PackedState) (i v : UInt64) : PackedState :=
   ⟨(s.bits &&& ~~~(3 <<< (5 * i))) ||| (v <<< (5 * i))⟩
 
-structure St2 where
+structure PackedStatePair where
   bits : UInt64
   victims : UInt64
 
-@[noinline] def St2.setPc (s : St2) (i v : UInt64) : St2 :=
+@[noinline] def PackedStatePair.setPc (s : PackedStatePair) (i v : UInt64) : PackedStatePair :=
   { s with bits := (s.bits &&& ~~~(3 <<< (5 * i))) ||| (v <<< (5 * i)) }
 
 @[noinline] def readChecked (b : ByteArray) (o : USize) : UInt64 :=

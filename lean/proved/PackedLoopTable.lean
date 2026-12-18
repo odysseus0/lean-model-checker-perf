@@ -180,6 +180,34 @@ instance : PRecLaws UInt64 where
     simp only [PRec.eqAtU, PRec.eqAt, Nat.add_zero]
     rw [ugetUInt64LE_eq_rd d o h]
 
+instance : PRecLaws PackedState where
+  nw_pos := by simp [PRec.nw]
+  nw_bound := by simp [PRec.nw]
+  eqAt_iff := by intro ⟨b⟩ d o; simp [PRec.eqAt, PRec.readAt]
+  readAt_write := by
+    intro ⟨b⟩ d o h; simp only [PRec.nw] at h
+    simp only [PRec.readAt, PRec.writeAt]; congr 1; rdw
+  frame_write := by
+    intro ⟨b⟩ d o j h hj; simp only [PRec.nw] at h hj
+    simp only [PRec.writeAt]; gout
+  readAt_congr := by
+    intro d d' o h; simp only [PRec.nw] at h
+    simp only [PRec.readAt]; congr 1
+    exact rd_congr _ _ _ (fun j h1 h2 => h j h1 (by omega))
+  size_write := by intro ⟨b⟩ d o; simp [PRec.writeAt, size_wr]
+  readAtU_eq := by
+    intro d o h
+    simp only [PRec.readAtU, PRec.readAt, Nat.add_zero]
+    rw [ugetUInt64LE_eq_rd d o h]
+  writeAtU_eq := by
+    intro ⟨b⟩ d o h
+    simp only [PRec.writeAtU, PRec.writeAt, Nat.add_zero]
+    exact usetUInt64LE_eq_wr d o b h
+  eqAtU_eq := by
+    intro ⟨b⟩ d o h
+    simp only [PRec.eqAtU, PRec.eqAt, Nat.add_zero]
+    rw [ugetUInt64LE_eq_rd d o h]
+
 
 /-! ## The table -/
 

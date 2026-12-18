@@ -27,7 +27,16 @@ STANDARD = [
     "L1-dcache-load-misses:u",
 ]
 MLP = ["cycles:u", "instructions:u", "r5f:u", "r100005f:u"]
-EVENTS = {"standard": STANDARD, "mlp": MLP, "self": [], "none": []}
+SLOTS = ["r76:u", "rc1:u", "r7aa:u", "r1000001a0:u"]
+STALLS = ["r76:u", "r100001ea0:u", "r2d6:u", "ra2d6:u"]
+EVENTS = {
+    "standard": STANDARD,
+    "mlp": MLP,
+    "slots": SLOTS,
+    "stalls": STALLS,
+    "self": [],
+    "none": [],
+}
 
 KEPT = ("PATH", "HOME", "LANG")
 
