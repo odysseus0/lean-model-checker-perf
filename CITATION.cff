@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "If you use this benchmark, please cite it as below."
-title: "lean-model-checker-perf: the benchmark behind Making Lean fast without trusting more"
+message: "If you use this artifact, please cite it as below."
+title: "lean-model-checker-perf: the artifact for Making Lean fast without trusting more"
 authors:
   - family-names: Zhang
     given-names: TJ

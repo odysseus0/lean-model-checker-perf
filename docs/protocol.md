@@ -1,6 +1,6 @@
 # Protocol
 
-How the numbers are made, for someone rerunning or auditing the benchmark.
+How the numbers are made, for someone rerunning or auditing the artifact.
 The case for the method, against SIGPLAN's checklist for empirical
 evaluation, is in the post's methods page.
 

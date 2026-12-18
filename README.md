@@ -135,5 +135,5 @@ post reads.
 Code is under the Apache License 2.0 ([LICENSE](LICENSE)). The results
 (`results/`) and the prose (every `*.md` file) are under Creative Commons
 Attribution 4.0 ([LICENSES/CC-BY-4.0.txt](LICENSES/CC-BY-4.0.txt)).
-[REUSE.toml](REUSE.toml) states the same per path. To cite the benchmark,
+[REUSE.toml](REUSE.toml) states the same per path. To cite the artifact,
 use [CITATION.cff](CITATION.cff).
