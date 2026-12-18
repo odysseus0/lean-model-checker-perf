@@ -159,7 +159,7 @@ def runexec_once(
 class Plain:
     """No isolation: for a machine without delegated cgroups, and for tests.
 
-    Records wall time only; the README names this as a threat to validity.
+    Records wall time only; docs/protocol.md names this as a threat to validity.
     """
 
     def __call__(
