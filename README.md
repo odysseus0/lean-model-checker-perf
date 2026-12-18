@@ -48,7 +48,6 @@ transition counts (`counts`).
 
 | Section | Claim | Id | Step |
 |---|---|---|---|
-| The example | Lean as first written is far slower than Rust | `baseline_vs_rust_ported` | 1 |
 | The example | With the compiler and flags fixed, the plainest layout alone is much slower than one machine word | `layout_at_o3` | 2 |
 | Waiting on memory | Flattening the table runs more instructions but misses less, so it takes less time | `flatten_instructions`, `ipc_packed_hash` | 1, 2 |
 | Waiting on memory | Packing the state into one word, with its table, cuts the time severalfold | `packing_whole` | 1 |
