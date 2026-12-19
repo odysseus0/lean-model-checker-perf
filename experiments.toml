@@ -30,6 +30,7 @@ parallelOwned = { kind = "lake", dir = "lean", target = "parallelOwned" }
 sharedRead = { kind = "lake", dir = "lean", target = "sharedRead" }
 packedproved = { kind = "lake", dir = "lean/proved", target = "packedproved" }
 packedshared = { kind = "lake", dir = "lean/proved", target = "packedshared" }
+packedinplace = { kind = "lake", dir = "lean/proved", target = "packedinplace" }
 climb = { kind = "lake", dir = "lean/climb", target = "packedproved" }
 parallelClimb = { kind = "lake", dir = "lean/climb", target = "parallelclimb" }
 climbPlain = { kind = "lake", dir = "lean/climb", target = "packedplain" }
@@ -105,7 +106,7 @@ memo = "section 2"
 rounds = 3
 args = ["5", "22"]
 variants = [
-  { label = "packedproved", program = "packedproved" },
+  { label = "packedinplace", program = "packedinplace" },
   { label = "packedshared", program = "packedshared" },
 ]
 
@@ -392,7 +393,8 @@ parallelOwned = "parallel Lean, owned shards"
 parallelClimb = "parallel proved Lean, tuned"
 sharedRead = "shared-table reads"
 packedproved = "proved Lean"
-packedshared = "proved Lean, table shared"
+packedshared = "proved table, record kept"
+packedinplace = "proved table, record taken apart"
 climb = "proved Lean, tuned"
 climbPlain = "proved Lean, tuned, plain step"
 climbPlainUnbatched = "tuned Lean, plain step, unbatched"
@@ -447,7 +449,8 @@ parallelOwned = "Lean in parallel: each thread owns one shard of the table, stat
 parallelClimb = "The proved Lean checker in parallel: one shard of the table per thread, with the tuned Lean's batch and read-ahead"
 sharedRead = "A loop of reads from one table, in Lean"
 packedproved = "Lean with the table's correctness proved in Lean: the 64-bit packed search on a verified hash table"
-packedshared = "The proved Lean checker keeping a second reference to its table, so each update copies the whole table"
+packedshared = "The search on the proved table, reading its record again after each insert, so the record still holds the table and each new state copies it whole"
+packedinplace = "The same search, taking its record apart before each insert, so the table has one owner and is updated in place"
 climb = "The proved Lean checker after tuning: batches of 256 successors and a read-ahead pass before inserting, still proved"
 climbPlain = "The tuned proved Lean checker with the step written field by field, as the plain Rust variants are: no word-level tricks"
 climbPlainUnbatched = "The same program as the tuned Lean with the plain step, inserting each successor as soon as it is made: no batch and no read-ahead"
@@ -486,7 +489,8 @@ packedGenericSpec = { base = "packedGeneric", generic = "specialized" }
 packedGenericFold = { base = "packedGenericSpec", successors = "fold" }
 packedGenericForIn = { base = "packedGenericSpec", successors = "forin" }
 packedproved = { base = "packedU64", proof = "table" }
-packedshared = { base = "packedproved", sharing = "shared" }
+packedinplace = { base = "packedproved", proof = "none" }
+packedshared = { base = "packedinplace", sharing = "shared" }
 climb = { base = "packedproved", batch = "256", readahead = "yes", step = "tricks" }
 climbPlain = { base = "climb", step = "plain" }
 climbPlainUnbatched = { base = "climbPlain", batch = "none", readahead = "no" }

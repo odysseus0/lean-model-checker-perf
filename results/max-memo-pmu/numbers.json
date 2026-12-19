@@ -236,6 +236,12 @@
     "lean/PackedU64.lean"
    ]
   },
+  "packedinplace": {
+   "summary": "The same search, taking its record apart before each insert, so the table has one owner and is updated in place",
+   "sources": [
+    "lean/proved/PackedProvedInPlace.lean"
+   ]
+  },
   "packedproved": {
    "summary": "Lean with the table's correctness proved in Lean: the 64-bit packed search on a verified hash table",
    "sources": [
@@ -243,7 +249,7 @@
    ]
   },
   "packedshared": {
-   "summary": "The proved Lean checker keeping a second reference to its table, so each update copies the whole table",
+   "summary": "The search on the proved table, reading its record again after each insert, so the record still holds the table and each new state copies it whole",
    "sources": [
     "lean/proved/PackedProvedShared.lean"
    ]
@@ -428,13 +434,13 @@
   "silent_copy": {
    "command": "nix run .#bench -- run silent_copy && nix run .#bench -- check",
    "variants": {
-    "packedproved": {
-     "program": "packedproved",
-     "name": "proved Lean"
+    "packedinplace": {
+     "program": "packedinplace",
+     "name": "proved table, record taken apart"
     },
     "packedshared": {
      "program": "packedshared",
-     "name": "proved Lean, table shared"
+     "name": "proved table, record kept"
     }
    }
   },
@@ -1015,11 +1021,11 @@
    "toolchain": "1501c558",
    "started": "2026-12-19T01:36:22+00:00"
   },
-  "silent_copy-2026-12-19T013641+0000.json": {
+  "silent_copy-2026-12-19T063929+0000.json": {
    "experiment": "silent_copy",
    "machine": "max-memo-pmu",
    "toolchain": "1501c558",
-   "started": "2026-12-19T01:36:41+00:00"
+   "started": "2026-12-19T06:39:29+00:00"
   },
   "mlp-2026-12-19T024917+0000.json": {
    "experiment": "mlp",
@@ -2923,54 +2929,54 @@
     }
    }
   },
-  "silent_copy-2026-12-19T013641+0000.json": {
+  "silent_copy-2026-12-19T063929+0000.json": {
    "packedshared": {
     "ns": {
-     "median": 1365506.123419,
-     "low": 1312633.557814,
-     "high": 1426832.637873,
-     "min": 1312633.557814,
-     "max": 1426832.637873,
+     "median": 1476899.040052,
+     "low": 1448637.285897,
+     "high": 1496032.708356,
+     "min": 1448637.285897,
+     "max": 1496032.708356,
      "n": 3
     },
     "instructions": {
-     "median": 1783916.5883243,
-     "low": 1783907.7131775068,
-     "high": 1783916.7137082205,
-     "min": 1783907.7131775068,
-     "max": 1783916.7137082205,
+     "median": 1783998.2607723577,
+     "low": 1783916.7096093043,
+     "high": 1784020.1713979223,
+     "min": 1783916.7096093043,
+     "max": 1784020.1713979223,
      "n": 3
     },
     "cycles": {
-     "median": 4883741.000982385,
-     "low": 4762875.997933605,
-     "high": 4936418.94118112,
-     "min": 4762875.997933605,
-     "max": 4936418.94118112,
+     "median": 4891879.224266035,
+     "low": 4810428.71160795,
+     "high": 4961823.171476965,
+     "min": 4810428.71160795,
+     "max": 4961823.171476965,
      "n": 3
     },
     "llc": {
-     "median": 48795.23472222222,
-     "low": 47002.8751693767,
-     "high": 48886.12553071364,
-     "min": 47002.8751693767,
-     "max": 48886.12553071364,
+     "median": 45384.81138211382,
+     "low": 41932.063945347785,
+     "high": 48607.47787940379,
+     "min": 41932.063945347785,
+     "max": 48607.47787940379,
      "n": 3
     },
     "l1d": {
-     "median": 286709.10916892503,
-     "low": 286271.9375451671,
-     "high": 287373.34151987353,
-     "min": 286271.9375451671,
-     "max": 287373.34151987353,
+     "median": 286480.92008807586,
+     "low": 286115.09262646793,
+     "high": 286762.2380194219,
+     "min": 286115.09262646793,
+     "max": 286762.2380194219,
      "n": 3
     },
     "ipc": {
-     "median": 0.3652766573750446,
-     "low": 0.3613787109570949,
-     "high": 0.37454422788908703,
-     "min": 0.3613787109570949,
-     "max": 0.37454422788908703,
+     "median": 0.36466900097619614,
+     "low": 0.3595449090220848,
+     "high": 0.370865109609241,
+     "min": 0.3595449090220848,
+     "max": 0.370865109609241,
      "n": 3
     },
     "multiplexed": {
@@ -2998,61 +3004,61 @@
      "n": 3
     },
     "pressure": {
-     "median": 0.062378,
-     "low": 0.056299,
-     "high": 0.071401,
-     "min": 0.056299,
-     "max": 0.071401,
+     "median": 0.058256,
+     "low": 0.057123,
+     "high": 0.060182,
+     "min": 0.057123,
+     "max": 0.060182,
      "n": 3
     }
    },
-   "packedproved": {
+   "packedinplace": {
     "ns": {
-     "median": 150.169953,
-     "low": 142.205748,
-     "high": 153.20717,
-     "min": 142.205748,
-     "max": 153.20717,
+     "median": 172.952157,
+     "low": 169.854855,
+     "high": 181.631561,
+     "min": 169.854855,
+     "max": 181.631561,
      "n": 3
     },
     "instructions": {
-     "median": 864.9867999096658,
-     "low": 860.5563346883469,
-     "high": 865.0416214995483,
-     "min": 860.5563346883469,
-     "max": 865.0416214995483,
+     "median": 960.823396567299,
+     "low": 960.8213414634147,
+     "high": 960.834293134598,
+     "min": 960.8213414634147,
+     "max": 960.834293134598,
      "n": 3
     },
     "cycles": {
-     "median": 583.3493676603433,
-     "low": 578.6853206865402,
-     "high": 602.9936088527552,
-     "min": 578.6853206865402,
-     "max": 602.9936088527552,
+     "median": 705.3061088527552,
+     "low": 703.2287940379404,
+     "high": 737.7773712737128,
+     "min": 703.2287940379404,
+     "max": 737.7773712737128,
      "n": 3
     },
     "llc": {
-     "median": 5.351343721770551,
-     "low": 4.293868563685637,
-     "high": 5.47679539295393,
-     "min": 4.293868563685637,
-     "max": 5.47679539295393,
+     "median": 5.4326332429990964,
+     "low": 5.186856368563686,
+     "high": 5.6963075880758804,
+     "min": 5.186856368563686,
+     "max": 5.6963075880758804,
      "n": 3
     },
     "l1d": {
-     "median": 23.10693315266486,
-     "low": 23.095957542908764,
-     "high": 23.11070460704607,
-     "min": 23.095957542908764,
-     "max": 23.11070460704607,
+     "median": 23.831763775971094,
+     "low": 23.80324074074074,
+     "high": 23.84502032520325,
+     "min": 23.80324074074074,
+     "max": 23.84502032520325,
      "n": 3
     },
     "ipc": {
-     "median": 1.4827937559594762,
-     "low": 1.4345784247122635,
-     "high": 1.4870885849798312,
-     "min": 1.4345784247122635,
-     "max": 1.4870885849798312,
+     "median": 1.3622756550716375,
+     "low": 1.3023215864001296,
+     "high": 1.3663181901547101,
+     "min": 1.3023215864001296,
+     "max": 1.3663181901547101,
      "n": 3
     },
     "multiplexed": {
@@ -3080,11 +3086,11 @@
      "n": 3
     },
     "pressure": {
-     "median": 0.001694,
-     "low": 0.001689,
-     "high": 0.015343,
-     "min": 0.001689,
-     "max": 0.015343,
+     "median": 0.001339,
+     "low": 0.000629,
+     "high": 0.006076,
+     "min": 0.000629,
+     "max": 0.006076,
      "n": 3
     }
    }
@@ -12473,18 +12479,18 @@
   },
   "silent_copy": {
    "kind": "ratio",
-   "run": "silent_copy-2026-12-19T013641+0000.json",
+   "run": "silent_copy-2026-12-19T063929+0000.json",
    "metric": "ns",
    "of": "packedshared",
-   "to": "packedproved",
+   "to": "packedinplace",
    "exact": false,
    "change": "sharing",
    "stat": {
-    "median": 9093.071524228286,
-    "low": 8567.703181345887,
-    "high": 10033.57921842231,
-    "min": 8567.703181345887,
-    "max": 10033.57921842231,
+    "median": 8539.35022072029,
+    "low": 7975.691437772755,
+    "high": 8807.712375109915,
+    "min": 7975.691437772755,
+    "max": 8807.712375109915,
     "n": 3
    }
   },

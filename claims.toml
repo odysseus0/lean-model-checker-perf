@@ -18,7 +18,7 @@ parallel = "parallel-2026-12-19T014422+0000.json"
 plainstep = "plainstep-2026-12-19T014658+0000.json"
 pull = "pull-2026-12-19T013549+0000.json"
 shared_read = "shared_read-2026-12-19T014557+0000.json"
-silent_copy = "silent_copy-2026-12-19T013641+0000.json"
+silent_copy = "silent_copy-2026-12-19T063929+0000.json"
 steelman = "steelman-2026-12-17T060858+0000.json"
 window = "window-2026-12-19T014546+0000.json"
 
@@ -379,12 +379,12 @@ series = ["PackedU64", "PackedPair"]
 band = { low = 1.0, high = 1.0 }
 
 [claims.silent_copy]
-text = "Losing uniqueness at N=5 costs about 9,000 times (1.5 ms against 171 ns a state)."
+text = "Losing uniqueness at N=5 costs about 8,500 times (1.5 ms against 173 ns a state)."
 kind = "ratio"
 change = "sharing"
 experiment = "silent_copy"
 of = "packedshared"
-to = "packedproved"
+to = "packedinplace"
 band = { low = 6000, high = 12000 }
 
 [claims.generic_array]
