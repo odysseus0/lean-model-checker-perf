@@ -315,7 +315,7 @@
    ]
   },
   "window": {
-   "summary": "A C microbenchmark of the out-of-order window: two independent misses with a chosen number of instructions between them",
+   "summary": "A C microbenchmark of the instruction window: two independent misses with a chosen number of instructions between them",
    "sources": [
     "window.c"
    ]

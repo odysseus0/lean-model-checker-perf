@@ -50,7 +50,7 @@ transition counts (`counts`).
 |---|---|---|---|
 | Waiting on memory | Flattening the table runs more instructions but misses less, so it takes less time | `flatten_instructions`, `ipc_packed_hash` | 1, 2 |
 | Waiting on memory | Packing the state into one word, with its table, cuts the time severalfold | `packing_whole` | 1 |
-| Waiting on memory | The core's out-of-order window holds between 416 and 464 instructions | `window_edge` | 2 |
+| Waiting on memory | The core's instruction window holds between 416 and 464 instructions | `window_edge` | 2 |
 | An update that copies | Losing uniqueness turns an in-place update into a copy | `silent_copy` | 3 |
 | Threads that write what they only read | An owned read of a shared table slows as threads are added; borrowing it does not | `owned_read_threads`, `shared_read_k4` | 4 |
 | Threads that write what they only read | The sharded checker scales with threads | `owned_scaling` | 4 |
@@ -80,7 +80,7 @@ machine.
    Rust references. A few minutes.
 2. `run backend mlp hierarchy topdown boxing window`: compiler levels,
    misses in flight, cache latency, where the cycles go, and the
-   out-of-order window's size. `mlp` needs an AMD Zen
+   instruction window's size. `mlp` needs an AMD Zen
    CPU. About ten minutes.
 3. `run silent_copy`: the copy on a lost uniqueness. A minute.
 4. `run atomics parallel shared_read`: threads. Needs 4 cores. A few
