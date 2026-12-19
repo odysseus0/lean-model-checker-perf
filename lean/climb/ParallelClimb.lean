@@ -1,3 +1,4 @@
+import Counters
 import PackedLoop
 
 @[inline] def PackedState.pc (s : PackedState) (i : UInt64) : UInt64 := (s.bits >>> (5 * i)) &&& 3
@@ -305,7 +306,7 @@ def main (args : List String) : IO Unit := do
   let pcMask := mkPcMask nNat
   let capBits := (args.getD 1 "22").toNat!
   let k := (args.getD 2 "1").toNat!
-  let t0 ← IO.monoNanosNow
+  let t0 ← Counters.start
   let shardCap := (1 <<< capBits) / k
   let bCapNat := max 256 (nNat * 4 + 16)
   let bLimit : USize := USize.ofNat (bCapNat - nNat - 1)
@@ -343,7 +344,7 @@ def main (args : List String) : IO Unit := do
     inbox.send none
   for t in workers do
     let _ ← IO.wait t
-  let t1 ← IO.monoNanosNow
+  let t1 ← Counters.stop
   let dt := (t1 - t0).toFloat / 1e9
   if count == 0 && acc == 1 then IO.println ""
   IO.println s!"n={n} states={count} transitions={transitions} violations={viol} k={k} mode=climb time={dt}s ns_per_state={dt * 1e9 / count.toFloat}"

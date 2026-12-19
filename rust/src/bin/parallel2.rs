@@ -1,4 +1,3 @@
-use std::time::Instant;
 
 #[inline(always)]
 fn hash(x: u64) -> u64 {
@@ -125,7 +124,7 @@ fn main() {
     let cap_bits: u32 = a.get(2).map(|x| x.parse().unwrap()).unwrap_or(22);
     let k: usize = a.get(3).map(|x| x.parse().unwrap()).unwrap_or(1);
     let pc_mask = (0..n).fold(0u64, |acc, i| acc | (1 << (5 * i)));
-    let t0 = Instant::now();
+    let t0 = filtermc::counters::start();
     let shard_cap = ((1usize << cap_bits) / k).next_power_of_two();
     let shard_cap = if shard_cap > (1usize << cap_bits) / k { shard_cap / 2 } else { shard_cap };
     let mut tables: Vec<Table> = (0..k).map(|_| Table::new(shard_cap)).collect();
@@ -166,7 +165,7 @@ fn main() {
         acc = nexts.iter().fold(acc, |a, x| a ^ x.1);
         count += frontier.len();
     }
-    let dt = t0.elapsed().as_secs_f64();
+    let dt = filtermc::counters::stop(t0);
     if count == 0 && acc == 1 {
         println!();
     }

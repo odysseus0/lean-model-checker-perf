@@ -96,6 +96,7 @@ def main(argv: list[str] | None = None) -> int:
                     seed=a.seed,
                     rounds=a.rounds,
                     idle=lambda: idle.wait_idle(a.idle_timeout),
+                    windows={name: prog.window for name, prog in config.programs.items()},
                 )
                 path = results / f"{name}-{res.started.replace(':', '')}.json"
                 path.write_text(res.model_dump_json(indent=1))
@@ -154,6 +155,24 @@ def main(argv: list[str] | None = None) -> int:
             print(f"FAIL    {name}: {bad} runs exited non-zero")
         if df is not None and "multiplexed" in df.columns and (m := df["multiplexed"].sum()):
             print(f"WARN    {name}: {m} runs had multiplexed counters (scaled by perf)")
+    if len(built := summary.compilers(pinned)) > 1:
+        failed += 1
+        print("FAIL    the runs' Lean programs were built by different compilers:")
+        for leanc, names in built.items():
+            print(f"          {leanc}: {', '.join(names)}")
+    ghz = summary.clock(frames.get("hierarchy"))
+    for name, df in frames.items():
+        if df is None:
+            continue
+        if bad := summary.uncounted(df):
+            failed += 1
+            print(f"FAIL    {name}: {bad} runs asked for counters and got none")
+        if ghz is not None and (bad := summary.over_clock(df, ghz)):
+            failed += 1
+            print(
+                f"FAIL    {name}: {bad} runs counted more cycles per ns than the clock "
+                f"({ghz:.2f} GHz, from hierarchy) allows: the counters cover more than the timed window"
+            )
     for name, run in runs.items():
         print(f"RUN     {name}: {run}" + (" (pinned)" if name in pins else " (newest)"))
     for cid, c in spec.claims.items():

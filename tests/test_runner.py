@@ -1,8 +1,9 @@
 from pathlib import Path
 
+from lean_perf_bench import summary
 from lean_perf_bench.claims import check
 from lean_perf_bench.execute import Outcome
-from lean_perf_bench.models import Claim, Experiment, IdleCheck, Machine, Variant
+from lean_perf_bench.models import Claim, Experiment, IdleCheck, Machine, Result, Variant
 from lean_perf_bench.runner import run
 from lean_perf_bench.summary import frame
 
@@ -10,7 +11,9 @@ UNCHECKED = lambda: IdleCheck(time="t", checked=False)  # noqa: E731
 MACHINE = Machine(name="test", cpu="", cores=4, kernel="", toolchains={})
 
 
-def fake(argv: list[str], *, cores: list[int], env: dict[str, str], events: str) -> Outcome:
+def fake(
+    argv: list[str], *, cores: list[int], env: dict[str, str], events: str, window: str
+) -> Outcome:
     ns = {"fast": 100.0, "slow": 250.0}[Path(argv[0]).name]
     states = 1000
     return Outcome(
@@ -39,6 +42,7 @@ def result():
         fake,
         seed=3,
         idle=UNCHECKED,
+        windows={"fast": "search", "slow": "search"},
     )
 
 
@@ -64,3 +68,12 @@ def test_ratio_claim_passes_inside_its_band_and_fails_outside():
     )
     assert check(inside, df).status == "PASS"
     assert check(outside, df).status == "FAIL"
+
+
+def test_compilers_groups_experiments_by_the_compiler_leanc_called() -> None:
+    def result(leanc: str) -> Result:
+        machine = MACHINE.model_copy(update={"toolchains": {"leanc": leanc}})
+        return Result(experiment="e", started="", machine=machine, seed=0, orders=[], runs=[])
+
+    got = summary.compilers({"a": result("clang"), "b": result("gcc"), "c": result("clang")})
+    assert got == {"clang": ["a", "c"], "gcc": ["b"]}

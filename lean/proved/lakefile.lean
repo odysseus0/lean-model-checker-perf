@@ -11,3 +11,5 @@ lean_exe packedproved where
 lean_exe packedshared where
   root := `PackedProvedShared
   moreLeancArgs := #["-O3"]
+
+require counters from "../counters"

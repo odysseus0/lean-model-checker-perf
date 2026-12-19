@@ -15,3 +15,5 @@ lean_exe parallelclimb where
 lean_exe packedplain where
   root := `PackedPlain
   moreLeancArgs := #["-O3"]
+
+require counters from "../counters"

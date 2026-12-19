@@ -1,3 +1,4 @@
+import Counters
 import PackedLoop
 
 @[inline] def PackedState.pc (s : PackedState) (i : UInt64) : UInt64 := (s.bits >>> (5 * i)) &&& 3
@@ -245,7 +246,7 @@ def main (args : List String) : IO Unit := do
   let pcMask := mkPcMask nNat
   let capBits := (args.getD 1 "26").toNat!
   let cap := 1 <<< capBits
-  let t0 ← IO.monoNanosNow
+  let t0 ← Counters.start
   let init : PackedState := ⟨0⟩
   let table := (TF.PLoop.Tbl.empty 8 cap).insert init |>.get!.1
   let f0 := mkBuf 8192
@@ -261,7 +262,7 @@ def main (args : List String) : IO Unit := do
   let b0 := mkBuf bCapNat
   let bLimit : USize := USize.ofNat (bCapNat - nNat - 1)
   let (count, transitions, viol, acc) := bfs n pcMask bLimit f1 n0 b0 table 1 0 0 0
-  let t1 ← IO.monoNanosNow
+  let t1 ← Counters.stop
   let dt := (t1 - t0).toFloat / 1e9
   if count == 0 && acc == 1 then IO.println ""
   IO.println s!"n={n} states={count} transitions={transitions} violations={viol} time={dt}s ns_per_state={dt * 1e9 / count.toFloat}"

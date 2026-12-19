@@ -16,6 +16,7 @@ packedHash = { kind = "lake", dir = "lean", target = "packedHash" }
 packed = { kind = "lake", dir = "lean", target = "packed" }
 packedBytes = { kind = "lake", dir = "lean", target = "packedBytes" }
 packedU64 = { kind = "lake", dir = "lean", target = "packedU64" }
+packedNat = { kind = "lake", dir = "lean", target = "packedNat" }
 packedPair = { kind = "lake", dir = "lean", target = "packedPair" }
 packedFloat = { kind = "lake", dir = "lean", target = "packedFloat" }
 packedShared = { kind = "lake", dir = "lean", target = "packedShared" }
@@ -46,10 +47,10 @@ PackedU64-O2 = { kind = "ir", dir = "lean", target = "PackedU64", opt = 2 }
 PackedU64-O3 = { kind = "ir", dir = "lean", target = "PackedU64", opt = 3 }
 membench = { kind = "cc", target = "membench.c" }
 window = { kind = "cc", target = "window.c" }
-steelman = { kind = "lake", dir = "steelman", target = "peterson" }
-steelman-presize = { kind = "lake", dir = "steelman/variants/presize", target = "peterson" }
-steelman-loops = { kind = "lake", dir = "steelman/variants/loops", target = "peterson" }
-steelman-both = { kind = "lake", dir = "steelman/variants/both", target = "peterson" }
+steelman = { kind = "lake", dir = "steelman", target = "peterson", window = "process" }
+steelman-presize = { kind = "lake", dir = "steelman/variants/presize", target = "peterson", window = "process" }
+steelman-loops = { kind = "lake", dir = "steelman/variants/loops", target = "peterson", window = "process" }
+steelman-both = { kind = "lake", dir = "steelman/variants/both", target = "peterson", window = "process" }
 
 [experiments.ladder]
 title = "The ladder: every rung at N=6"
@@ -67,6 +68,7 @@ variants = [
   { label = "Packed", program = "packed" },
   { label = "PackedBytes", program = "packedBytes" },
   { label = "PackedU64", program = "packedU64" },
+  { label = "PackedNat", program = "packedNat" },
   { label = "PackedFloat", program = "packedFloat" },
   { label = "PackedGeneric", program = "packedGeneric" },
   { label = "PackedGenericSpec", program = "packedGenericSpec" },
@@ -361,6 +363,7 @@ packedBytes = "packed, byte-array table"
 packedU64 = "packed, 64-bit reads"
 packedPair = "packed, two-field state"
 packedFloat = "packed, float-array table"
+packedNat = "packed, Nat table"
 packedShared = "packed, table shared"
 packedGeneric = "generic search"
 packedGenericSpec = "generic search, specialised"
@@ -413,6 +416,7 @@ packed = "Packed Lean with the hash set replaced by a flat open-addressing array
 packedBytes = "Packed Lean with the table as a byte array, each word read and written one byte at a time"
 packedU64 = "Packed Lean reading and writing the byte array 64 bits at a time, with the bounds proved instead of checked"
 packedPair = "The 64-bit Lean with the state carried as a two-field structure (the word and its search depth), which Lean puts on the heap"
+packedNat = "Packed Lean with the word and the table as Nats, which stay in the slot below 2^63 but check on every operation whether they are small"
 packedFloat = "Packed Lean with the table as an array of 64-bit floats holding the words' bits, bounds checked"
 packedShared = "Packed Lean that keeps a second reference to its table, so each update copies the whole table"
 packedGeneric = "Packed Lean with the search written once for any model, taking the successor function as an argument that returns an array"
@@ -456,6 +460,7 @@ packed = { base = "packedHash", table = "array" }
 packedBytes = { base = "packed", table = "bytes" }
 packedU64 = { base = "packedBytes", table = "u64", bounds = "none" }
 packedPair = { base = "packedU64", state = "pair" }
+packedNat = { base = "packed", state = "nat", table = "nat" }
 packedFloat = { base = "packedU64", table = "float", bounds = "checked" }
 packedGeneric = { base = "packed", generic = "yes" }
 packedGenericSpec = { base = "packedGeneric", generic = "specialized" }

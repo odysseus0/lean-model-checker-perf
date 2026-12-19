@@ -1,3 +1,4 @@
+import Counters
 import PackedLoop
 
 @[inline] def PackedState.pc (s : PackedState) (i : UInt64) : UInt64 := (s.bits >>> (5 * i)) &&& 3
@@ -382,7 +383,7 @@ def main (args : List String) : IO Unit := do
   let nNat := (args.headD "5").toNat!
   let n := nNat.toUInt64
   let capBits := (args.getD 1 "26").toNat!
-  let t0 ← IO.monoNanosNow
+  let t0 ← Counters.start
   match runPackedPlain nNat capBits (1 <<< 30) with
   | none =>
     IO.println "overflow or fuel exhausted"
@@ -391,7 +392,7 @@ def main (args : List String) : IO Unit := do
     let transitions := res.transitions
     let viol := res.violations
     let acc := res.acc
-    let t1 ← IO.monoNanosNow
+    let t1 ← Counters.stop
     let dt := (t1 - t0).toFloat / 1e9
     if count == 0 && acc == 1 then IO.println ""
     IO.println s!"n={n} states={count} transitions={transitions} violations={viol} time={dt}s ns_per_state={dt * 1e9 / count.toFloat}"

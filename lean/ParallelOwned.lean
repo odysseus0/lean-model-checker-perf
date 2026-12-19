@@ -1,3 +1,4 @@
+import Counters
 import Std.Sync.Channel
 
 structure PackedState where
@@ -137,7 +138,7 @@ def main (args : List String) : IO Unit := do
   let n := (args.headD "5").toNat!.toUInt64
   let capBits := (args.getD 1 "22").toNat!
   let k := (args.getD 2 "1").toNat!
-  let t0 ← IO.monoNanosNow
+  let t0 ← Counters.start
   let shardBits := Nat.log2 ((1 <<< capBits) / k)
   let inboxes ← (Array.range k).mapM fun _ => (Std.Channel.Sync.new : BaseIO (Std.Channel.Sync (Option (Array (Array Nat)))))
   let outboxes ← (Array.range k).mapM fun _ => (Std.Channel.Sync.new : BaseIO (Std.Channel.Sync Report))
@@ -174,6 +175,6 @@ def main (args : List String) : IO Unit := do
     inbox.send none
   for t in workers do
     let _ ← IO.wait t
-  let t1 ← IO.monoNanosNow
+  let t1 ← Counters.stop
   let dt := (t1 - t0).toFloat / 1e9
   IO.println s!"n={n} states={count} transitions={transitions} violations={viol} k={k} mode=owned time={dt}s ns_per_state={dt * 1e9 / count.toFloat}"

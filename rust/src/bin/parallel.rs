@@ -1,4 +1,3 @@
-use std::time::Instant;
 
 #[inline(always)]
 fn hash(x: u64) -> u64 { let h = x.wrapping_mul(0x9E3779B97F4A7C15); h ^ (h >> 29) }
@@ -51,7 +50,7 @@ fn main() {
     let n: u32 = a.get(1).map(|x| x.parse().unwrap()).unwrap_or(5);
     let cap_bits: u32 = a.get(2).map(|x| x.parse().unwrap()).unwrap_or(22);
     let k: usize = a.get(3).map(|x| x.parse().unwrap()).unwrap_or(1);
-    let t0 = Instant::now();
+    let t0 = filtermc::counters::start();
     let shard_cap = ((1usize << cap_bits) / k).next_power_of_two();
     let shard_cap = if shard_cap > (1usize << cap_bits) / k { shard_cap / 2 } else { shard_cap };
     let mut tables: Vec<Table> = (0..k).map(|_| Table { slots: vec![0; shard_cap], mask: shard_cap - 1 }).collect();
@@ -88,6 +87,6 @@ fn main() {
         frontier = nexts.concat();
         count += frontier.len();
     }
-    let dt = t0.elapsed().as_secs_f64();
+    let dt = filtermc::counters::stop(t0);
     println!("n={} states={} transitions={} violations={} k={} time={:.3}s ns_per_state={:.1}", n, count, transitions, violations, k, dt, dt * 1e9 / count as f64);
 }

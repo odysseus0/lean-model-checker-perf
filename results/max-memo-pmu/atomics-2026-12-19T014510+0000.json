@@ -1,0 +1,385 @@
+{
+ "experiment": "atomics",
+ "started": "2026-12-19T01:45:10+00:00",
+ "machine": {
+  "name": "max-memo-pmu2",
+  "cpu": "AMD EPYC-v4 Processor",
+  "cores": 4,
+  "kernel": "6.12.8",
+  "toolchains": {
+   "lean": "Lean (version 4.38.0-nightly-2026-12-15, x86_64-unknown-linux-gnu, commit b39a7016bb6c2435f10d81686009ca94f11d9e0e, Release)",
+   "leanc": "clang version 23.1.3 (https://github.com/llvm/llvm-project 0d261d1ca552c95a8f007e061c787ac7132fbcbc)",
+   "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+   "cc": "clang version 21.1.8",
+   "perf": "perf version 7.3.6",
+   "python": "3.14.10"
+  }
+ },
+ "seed": 20261217,
+ "orders": [
+  [
+   "NaturalMT",
+   "Natural"
+  ],
+  [
+   "Natural",
+   "NaturalMT"
+  ],
+  [
+   "NaturalMT",
+   "Natural"
+  ],
+  [
+   "Natural",
+   "NaturalMT"
+  ],
+  [
+   "NaturalMT",
+   "Natural"
+  ]
+ ],
+ "runs": [
+  {
+   "round": 1,
+   "label": "NaturalMT",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "2.505753",
+    "ns_per_state": "1370.810032"
+   },
+   "counters": {
+    "instructions:u": 21282779395.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 13942995674.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 63460817.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 112466468.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 3.088929576999817,
+    "cputime": 3.061045,
+    "memory": 463515648.0,
+    "pressure-cpu-some": 0.002281
+   },
+   "window": "search"
+  },
+  {
+   "round": 1,
+   "label": "Natural",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "2.317969",
+    "ns_per_state": "1268.080132"
+   },
+   "counters": {
+    "instructions:u": 17972478661.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 12906147430.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 64482738.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 112554264.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 2.8559368910000558,
+    "cputime": 2.85404,
+    "memory": 463486976.0,
+    "pressure-cpu-some": 0.007197
+   },
+   "window": "search"
+  },
+  {
+   "round": 2,
+   "label": "Natural",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "2.323606",
+    "ns_per_state": "1271.163556"
+   },
+   "counters": {
+    "instructions:u": 17972901191.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 12944632052.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 64794099.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 112245686.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 2.9071612789998653,
+    "cputime": 2.866755,
+    "memory": 463577088.0,
+    "pressure-cpu-some": 0.002668
+   },
+   "window": "search"
+  },
+  {
+   "round": 2,
+   "label": "NaturalMT",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "2.506268",
+    "ns_per_state": "1371.091919"
+   },
+   "counters": {
+    "instructions:u": 21283264372.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 13927656721.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 63653813.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 112151246.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 3.0623277469999266,
+    "cputime": 3.06072,
+    "memory": 463491072.0,
+    "pressure-cpu-some": 0.008371
+   },
+   "window": "search"
+  },
+  {
+   "round": 3,
+   "label": "NaturalMT",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "2.517917",
+    "ns_per_state": "1377.464764"
+   },
+   "counters": {
+    "instructions:u": 21283513023.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 14003840580.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 63602129.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 112214687.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 3.1086432850001984,
+    "cputime": 3.079779,
+    "memory": 463540224.0,
+    "pressure-cpu-some": 0.005435
+   },
+   "window": "search"
+  },
+  {
+   "round": 3,
+   "label": "Natural",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "2.327584",
+    "ns_per_state": "1273.339905"
+   },
+   "counters": {
+    "instructions:u": 17972706719.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 12983376177.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 64776959.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 112582510.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 2.866172538000228,
+    "cputime": 2.864268,
+    "memory": 463437824.0,
+    "pressure-cpu-some": 0.00752
+   },
+   "window": "search"
+  },
+  {
+   "round": 4,
+   "label": "Natural",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "2.329975",
+    "ns_per_state": "1274.647836"
+   },
+   "counters": {
+    "instructions:u": 17972411445.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 12979800816.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 64534345.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 112706188.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 2.9029515860001993,
+    "cputime": 2.882273,
+    "memory": 463503360.0,
+    "pressure-cpu-some": 0.003964
+   },
+   "window": "search"
+  },
+  {
+   "round": 4,
+   "label": "NaturalMT",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "2.500583",
+    "ns_per_state": "1367.981567"
+   },
+   "counters": {
+    "instructions:u": 21283188629.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 13923567209.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 63865722.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 112390459.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 3.048307637000107,
+    "cputime": 3.046545,
+    "memory": 463499264.0,
+    "pressure-cpu-some": 0.00745
+   },
+   "window": "search"
+  },
+  {
+   "round": 5,
+   "label": "NaturalMT",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "2.496429",
+    "ns_per_state": "1365.709208"
+   },
+   "counters": {
+    "instructions:u": 21283105254.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 13895056655.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 64045407.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 112356227.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 3.1028687940001873,
+    "cputime": 3.061748,
+    "memory": 463372288.0,
+    "pressure-cpu-some": 0.003468
+   },
+   "window": "search"
+  },
+  {
+   "round": 5,
+   "label": "Natural",
+   "exitcode": 0,
+   "output": {
+    "n": "6",
+    "states": "1827936",
+    "transitions": "6803688",
+    "violations": "0",
+    "time": "2.345337",
+    "ns_per_state": "1283.051976"
+   },
+   "counters": {
+    "instructions:u": 17972587689.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 13074752834.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 64745180.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 112621002.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 2.8906326010001067,
+    "cputime": 2.88891,
+    "memory": 463396864.0,
+    "pressure-cpu-some": 0.002731
+   },
+   "window": "search"
+  }
+ ],
+ "idle": [
+  {
+   "time": "2026-12-19T01:45:11+00:00",
+   "checked": true,
+   "load1": 1.03125,
+   "busy": 0.01,
+   "steal": 0.0,
+   "processes": []
+  },
+  {
+   "time": "2026-12-19T01:45:18+00:00",
+   "checked": true,
+   "load1": 1.02587890625,
+   "busy": 0.009975062344139652,
+   "steal": 0.0,
+   "processes": []
+  },
+  {
+   "time": "2026-12-19T01:45:25+00:00",
+   "checked": true,
+   "load1": 1.10400390625,
+   "busy": 0.009975062344139652,
+   "steal": 0.0,
+   "processes": []
+  },
+  {
+   "time": "2026-12-19T01:45:33+00:00",
+   "checked": true,
+   "load1": 1.08740234375,
+   "busy": 0.0,
+   "steal": 0.0,
+   "processes": []
+  },
+  {
+   "time": "2026-12-19T01:45:40+00:00",
+   "checked": true,
+   "load1": 1.080078125,
+   "busy": 0.01,
+   "steal": 0.0,
+   "processes": []
+  }
+ ]
+}

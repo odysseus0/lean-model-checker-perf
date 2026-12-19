@@ -1,4 +1,3 @@
-use std::time::Instant;
 
 struct Layout { n: u32 }
 impl Layout {
@@ -34,7 +33,7 @@ fn main() {
             i = (i + 1) & mask;
         }
     };
-    let t0 = Instant::now();
+    let t0 = filtermc::counters::start();
     let init = 0u64;
     insert(&mut table, &mut count, init);
     let mut frontier = vec![init];
@@ -70,6 +69,6 @@ fn main() {
         std::mem::swap(&mut frontier, &mut next);
         next.clear();
     }
-    let dt = t0.elapsed().as_secs_f64();
+    let dt = filtermc::counters::stop(t0);
     println!("n={} states={} transitions={} violations={} time={:.3}s ns_per_state={:.1}", n, count, transitions, violations, dt, dt * 1e9 / count as f64);
 }

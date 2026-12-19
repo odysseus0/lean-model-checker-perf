@@ -1,3 +1,4 @@
+import Counters
 import Std
 
 structure PackedState where
@@ -482,9 +483,9 @@ its `Bool` is false on a violation. Everything but the clock is the pure `search
 @[specialize] def bfs {K : Type} [PRec K] [Inhabited K] (threads nSh : Nat)
     (step : K → Array (Array K) → Bool × Array (Array K)) (init : Array K) (cap0 : Nat := 1024)
     (batch : Nat := 262144) (fuel : Nat := 1 <<< 62) : IO Result := do
-  let t0 ← IO.monoNanosNow
+  let t0 ← Counters.start
   let r ← IO.lazyPure fun _ => search threads nSh batch cap0 fuel step init
-  let t1 ← IO.monoNanosNow
+  let t1 ← Counters.stop
   match r with
   | some (v, shards, levels) =>
     let distinct := shards.foldl (fun a s => a + s.count.toNat) 0

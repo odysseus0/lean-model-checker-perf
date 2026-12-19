@@ -11,12 +11,15 @@
         "aarch64-linux"
         "aarch64-darwin"
       ];
-      tools =
-        pkgs:
+      releasedElan = pkgs: pkgs.elan.overrideAttrs { patches = [ ]; };
+      tools = pkgs: toolsWith pkgs (releasedElan pkgs);
+      imageTools = pkgs: toolsWith pkgs pkgs.elan;
+      toolsWith =
+        pkgs: elan:
         [
           pkgs.python314
           pkgs.uv
-          pkgs.elan
+          elan
           pkgs.rustup
           pkgs.clang
           pkgs.git
@@ -78,7 +81,7 @@
           image = pkgs.dockerTools.buildLayeredImage {
             name = "lean-perf-bench";
             tag = "latest";
-            contents = (tools pkgs) ++ [
+            contents = (imageTools pkgs) ++ [
               bench
               pkgs.bashInteractive
               pkgs.coreutils

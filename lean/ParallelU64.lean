@@ -1,3 +1,4 @@
+import Counters
 structure PackedState where
   bits : UInt64
 
@@ -147,7 +148,7 @@ def main (args : List String) : IO Unit := do
   let capBits := (args.getD 1 "22").toNat!
   let k := (args.getD 2 "1").toNat!
   let useTasks := args.getD 3 "task" == "task"
-  let t0 ← IO.monoNanosNow
+  let t0 ← Counters.start
   let shardCap := (1 <<< capBits) / k
   let shardBits := Nat.log2 shardCap
   let cap := 1 <<< shardBits
@@ -159,7 +160,7 @@ def main (args : List String) : IO Unit := do
     let tables := (Array.range k).map fun j =>
       if j == shardOf k init then (insert empty init).1 else empty
     let (count, transitions, viol) := bfs useTasks k n #[init] tables 1 0 0
-    let t1 ← IO.monoNanosNow
+    let t1 ← Counters.stop
     let dt := (t1 - t0).toFloat / 1e9
     IO.println s!"n={n} states={count} transitions={transitions} violations={viol} k={k} mode={if useTasks then "task" else "seq"} time={dt}s ns_per_state={dt * 1e9 / count.toFloat}"
   else IO.println "bad capacity"

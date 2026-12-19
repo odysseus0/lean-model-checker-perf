@@ -23,7 +23,7 @@ from lean_perf_bench.sources import sources
 from lean_perf_bench.stats import STATISTIC, Estimate, median, ratio
 from lean_perf_bench.summary import values
 
-SKIP = {"round", "label", "exitcode"}
+SKIP = {"round", "label", "exitcode", "cores", "window", "perf", "counted"}
 
 
 def stat(e: Estimate) -> dict[str, float | int]:

@@ -1,3 +1,4 @@
+import Counters
 structure PackedState where
   bits : UInt64
 
@@ -116,7 +117,7 @@ def main (args : List String) : IO Unit := do
   let n := (args.headD "5").toNat!.toUInt64
   let capBits := (args.getD 1 "26").toNat!
   let cap := 1 <<< capBits
-  let t0 ← IO.monoNanosNow
+  let t0 ← Counters.start
   let bytes := zeros (cap * 8)
   let m : USize := (cap - 1).toUSize
   if h : bytes.size = (m.toNat + 1) * 8 ∧ (m.toNat + 1) * 8 ≤ 2 ^ 32 then
@@ -124,7 +125,7 @@ def main (args : List String) : IO Unit := do
   let init : PackedState := ⟨0⟩
   let (table, _) := insert table init
   let (a, viol) := bfs n #[⟨init, 0⟩] { table, next := #[], count := 1, transitions := 0 } 0
-  let t1 ← IO.monoNanosNow
+  let t1 ← Counters.stop
   let dt := (t1 - t0).toFloat / 1e9
   IO.println s!"n={n} states={a.count} transitions={a.transitions} violations={viol} time={dt}s ns_per_state={dt * 1e9 / a.count.toFloat}"
   else IO.println "bad capacity"

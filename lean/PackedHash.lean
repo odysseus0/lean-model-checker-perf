@@ -1,3 +1,4 @@
+import Counters
 import Std.Data.HashSet
 
 structure PackedState where
@@ -83,10 +84,10 @@ def main (args : List String) : IO Unit := do
   let capBits := (args.getD 1 "26").toNat!
   let cap := 1 <<< capBits
   let mask : UInt64 := (cap - 1).toUInt64
-  let t0 ← IO.monoNanosNow
+  let t0 ← Counters.start
   let init : PackedState := ⟨0⟩
   let table : Std.HashSet PackedState := (Std.HashSet.emptyWithCapacity cap).insert init
   let (a, viol) := bfs n mask #[init] { table, next := #[], count := 1, transitions := 0 } 0
-  let t1 ← IO.monoNanosNow
+  let t1 ← Counters.stop
   let dt := (t1 - t0).toFloat / 1e9
   IO.println s!"n={n} states={a.count} transitions={a.transitions} violations={viol} time={dt}s ns_per_state={dt * 1e9 / a.count.toFloat}"

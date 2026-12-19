@@ -28,7 +28,7 @@ def main() -> None:
     )
     for line in sys.stdin:
         r = json.loads(line)
-        out = runexec_once(executor, r["argv"], r["cores"], r["env"], r["events"])
+        out = runexec_once(executor, r["argv"], r["cores"], r["env"], r["events"], r["window"])
         print(json.dumps(asdict(out)), flush=True)
 
 

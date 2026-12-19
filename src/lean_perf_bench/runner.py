@@ -29,8 +29,12 @@ def run(
     seed: int,
     rounds: int | None = None,
     idle: Callable[[], IdleCheck] | None = None,
+    windows: dict[str, str],
 ) -> Result:
-    """Run the plan; before each round, `idle` waits for an idle machine (default wait_idle)."""
+    """Run the plan; before each round, `idle` waits for an idle machine (default wait_idle).
+
+    windows maps each program to what its counters cover (Program.window).
+    """
     gate = idle or (lambda: wait_idle(600))
     by_label = {v.label: v for v in experiment.variants}
     plan = orders(list(by_label), rounds or experiment.rounds, seed)
@@ -44,8 +48,13 @@ def run(
             args = v.args if v.args is not None else experiment.args
             events = v.events or experiment.events
             env: dict[str, str] = {"PAD": "x" * v.pad} if v.pad else {}
+            window = windows[v.program]
             o = executor(
-                [str(binaries[v.program]), *args], cores=cores_for(v.cores), env=env, events=events
+                [str(binaries[v.program]), *args],
+                cores=cores_for(v.cores),
+                env=env,
+                events=events,
+                window=window,
             )
             print(
                 f"round {i} {label}: exit {o.exitcode} {o.output.get('ns_per_state', '')}",
@@ -59,6 +68,7 @@ def run(
                     output=o.output,
                     counters=o.counters,
                     executor=o.executor,
+                    window=window,
                 )
             )
     return Result(

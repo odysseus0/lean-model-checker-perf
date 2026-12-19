@@ -1,6 +1,7 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <time.h>
 
 static uint64_t rng = 88172645463325252ull;
@@ -13,6 +14,17 @@ static uint32_t *chain(size_t n) {
   for (size_t i = 0; i < n; i++) a[perm[i] * 16] = perm[(i + 1) % n] * 16;
   free(perm);
   return a;
+}
+
+static void perf_ctl(const char *cmd) {
+  const char *ctl = getenv("LPB_PERF_CTL"), *ack = getenv("LPB_PERF_ACK");
+  if (!ctl || !ack) return;
+  FILE *c = fopen(ctl, "a");
+  if (!c || fprintf(c, "%s\n", cmd) < 0 || fclose(c)) abort();
+  char reply[8] = {0};
+  FILE *a = fopen(ack, "r");
+  if (!a || !fgets(reply, sizeof reply, a) || strncmp(reply, "ack", 3)) abort();
+  fclose(a);
 }
 
 #if defined(__x86_64__)
@@ -31,9 +43,11 @@ int main(int argc, char **argv) {
   uint64_t p = 0, q = 0;
   for (long i = 0; i < iters / 4; i++) { p = a[p]; SLED(gap); q = b[q]; SLED(gap); }
   struct timespec t0, t1;
+  perf_ctl("enable");
   clock_gettime(CLOCK_MONOTONIC, &t0);
   for (long i = 0; i < iters; i++) { p = a[p]; SLED(gap); q = b[q]; SLED(gap); }
   clock_gettime(CLOCK_MONOTONIC, &t1);
+  perf_ctl("disable");
   double ns = ((t1.tv_sec - t0.tv_sec) * 1e9 + (t1.tv_nsec - t0.tv_nsec)) / iters;
   printf("gap=%llu ns_per_iter=%.2f iters=%ld sink=%llu\n", (unsigned long long)gap, ns, iters, (unsigned long long)(p + q));
   return 0;

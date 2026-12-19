@@ -1,3 +1,4 @@
+import Counters
 import Std.Data.HashSet
 open Std
 
@@ -34,7 +35,7 @@ def violates (s : State) : Bool := (s.pc.filter (· == 3)).size > 1
 
 def main (args : List String) : IO Unit := do
   let n := (args.headD "5").toNat!
-  let t0 ← IO.monoNanosNow
+  let t0 ← Counters.start
   let init := initState n
   let mut seen : HashSet State := (HashSet.emptyWithCapacity 4194304).insert init
   let mut frontier : Array State := #[init]
@@ -50,6 +51,6 @@ def main (args : List String) : IO Unit := do
           seen := seen.insert t
           next := next.push t
     frontier := next
-  let t1 ← IO.monoNanosNow
+  let t1 ← Counters.stop
   let dt := (t1 - t0).toFloat / 1e9
   IO.println s!"n={n} states={seen.size} transitions={transitions} violations={violations} time={dt}s ns_per_state={dt * 1e9 / seen.size.toFloat}"

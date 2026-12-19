@@ -98,7 +98,16 @@ to these rules, after the identical-and-idiomatic rules of Are We Fast Yet
   misses: four events, because the reference VM exposes four counters and a
   fifth makes perf multiplex them (each live about 80 percent of the run,
   then scaled). The results record each event's live percentage, and
-  `check` warns on any run below 100. The `mlp` experiment reads AMD's raw event 0x5F
+  `check` warns on any run below 100. The counters cover the same window
+  as the time: perf starts with them off (`--delay=-1`), and each checker
+  switches them on and off around its timed search through perf's control
+  FIFOs (`--control=fifo:CTL,ACK`, perf-stat(1); `lean/counters`,
+  `rust/src/counters.rs`, `window.c`), so start-up and exit, which free the
+  whole table, are not counted. Each run records its window (`search`, or
+  `process` for the steelman, whose time is its wall time); runs before
+  2026-12-18 counted the whole process. `check` fails a run that counts more
+  cycles per nanosecond, per core, than the clock the `hierarchy` chases
+  ran at, which only counters reaching outside the timed window can do. The `mlp` experiment reads AMD's raw event 0x5F
   (`ls_alloc_mab_count`, L1 data misses in flight each cycle) with counter
   mask 0 and 1; their ratio is the average number of misses in flight while
   any is. `membench.c` calibrates that ratio with a pure pointer chase
@@ -192,10 +201,20 @@ showyourwork!, Luger et al. 2021), held to four rules:
   `pids`). Root, or a user allowed to create delegated scopes.
 - An AMD Zen CPU for the `mlp` experiment (raw event 0x5F); elsewhere its
   runs report no `mlp` and those claims print MISSING.
+- The Lean programs are compiled by the Clang that Lean ships. nixpkgs' `elan`
+  rewrites a new toolchain on Linux to call GCC, which changes the
+  instruction counts, so the flake uses `elan` without that patch; a toolchain
+  that the patched `elan` already installed must be removed first. `check`
+  fails when the pinned runs name different compilers. The container
+  image keeps the patched `elan`, since it has no system loader, so its counts
+  are GCC's.
 - At least 4 cores for `parallel` and `shared_read`, and 2 GB of memory.
 
 The post's numbers come from the machine `max-memo-pmu`, a cloud KVM
-guest: AMD EPYC-v4, 4 vCPU, 12 GB, Linux 6.12, Ubuntu 24.04, with a virtual PMU.
+guest: AMD EPYC-v4, 4 vCPU, 12 GB, Linux 6.12, Ubuntu 24.04, with a virtual
+PMU. The runs of 2026-12-19, which the post cites, used a second guest of the
+same kind with 4 GB (their `machine.name` is `max-memo-pmu2`), because the
+first stopped accepting commands; `steelman` is from the first.
 
 ## Where the misses come from: a tally from the code
 
@@ -207,22 +226,28 @@ measured per term. Inputs: 3.72 transitions a state, 27% of them new and
 73% hits on a stored state; an `AssocList` node stores no hash, so every
 node in a chain is compared by dereferencing its key; the map doubles past
 load factor 0.75. Rust touches about one random line of its 32 MB table a
-transition and measures 2.26 misses a state, so about 61% of random lines
+transition and measures 2.19 misses a state, so about 59% of random lines
 in a 32 MB working set miss the last-level cache on this machine; the
 tally's line counts are scaled by that.
 
 | Version | Tally, misses a state | Measured | Dominant term |
 |---|---|---|---|
-| Natural (hash set grows) | about 38 to 57 | 47.6 | the hit check (bucket, chain node, stored record, its three arrays), about 19 to 28, plus the rehash on each doubling |
-| NaturalSized (final size given) | about 19 to 28 | 26.4 | the hit check alone |
-| PackedHash | about 11.4 to 12 | 12.7 | bucket, node and boxed key a lookup |
-| Packed | about 6.1 to 7.2 | 6.8 | table slot plus the box it points to |
-| PackedBytes, PackedU64 | about 2.3 | 2.15, 2.41 | one table line a transition, as Rust |
+| Natural (hash set grows) | about 37 to 55 | 35.4 | the hit check (bucket, chain node, stored record, its three arrays), about 19 to 28, plus the rehash on each doubling |
+| NaturalSized (final size given) | about 18 to 27 | 14.2 | the hit check alone |
+| PackedHash | about 11 to 12 | 9.6 | bucket, node and boxed key a lookup |
+| Packed | about 5.9 to 7.0 | 4.1 | table slot plus the box it points to |
+| PackedBytes, PackedU64 | about 2.2 | 2.09, 2.39 | one table line a transition, as Rust |
 
 Growth costs more than the tally predicted: giving the set its final size
 removes 21 misses a state, against 6 to 10 estimated, so each rehash touches
-more lines than one pass over the entries. Unverified: adjacent-line
-prefetch for 72-byte arrays, and whether a state's four objects share lines.
+more lines than one pass over the entries. NaturalSized, PackedHash and
+Packed measure 13 to 31 percent below the tally's low end, so some of the
+lines it counts as separate misses are not. Unverified reasons: adjacent-line prefetch for 72-byte arrays,
+and a state's objects, allocated together, sharing lines.
+
+Until 2026-12-18 the counters also covered the process's start and exit, where
+the table is freed, and the measured column read 26.4 for NaturalSized; that
+agreement with the tally was an accident of the wider window.
 
 The first version of this tally (2026-12-17) was calibrated on 1.78 misses a state for Rust, from an earlier perf wrapper
 that undercounted; the harness's counts replace it.

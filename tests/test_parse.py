@@ -35,3 +35,12 @@ def test_pairs_reads_a_checker_line():
 
 def test_pairs_reads_raw_event_names():
     assert pairs("cycles=10 5f:0:1=7")["5f:0:1"] == "7"
+
+
+def test_perf_csv_reads_metric_group_values():
+    text = (
+        "1200,,de_src_op_disp.all:u,1000,100.00,23.5,%  retiring\n,,,,,61.2,%  backend_bound_memory"
+    )
+    got = perf_csv(text)
+    assert got["metric:retiring"] == 23.5
+    assert got["metric:backend_bound_memory"] == 61.2

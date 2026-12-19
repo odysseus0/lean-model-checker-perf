@@ -19,12 +19,19 @@ class Program(Frozen):
     kind: cargo (a bin of rust/), lake (an exe of a Lake package), ir (the C
     Lake emitted for a module, compiled again by leanc at `opt`), cc (one C
     file compiled by the C compiler).
+
+    window: what its counters cover. search: only its timed search, which
+    the program brackets with enable and disable on perf's control FIFO
+    (lean/counters, rust/src/counters.rs, window.c) or, for membench, counts
+    itself; process: the whole process, for a program that prints no time
+    of its own, so its time is the run's wall time.
     """
 
     kind: Literal["cargo", "lake", "ir", "cc"]
     dir: str = "."
     target: str
     opt: int = 3
+    window: Literal["search", "process"] = "search"
 
 
 class Variant(Frozen):
@@ -35,7 +42,7 @@ class Variant(Frozen):
     args: list[str] | None = None
     cores: int = 1
     pad: int = 0
-    events: Literal["standard", "mlp", "slots", "stalls", "self", "none"] | None = None
+    events: Literal["standard", "mlp", "slots", "stalls", "pipeline", "self", "none"] | None = None
     factors: dict[str, str] = {}
     name: str = ""
     summary: str = ""
@@ -49,7 +56,7 @@ class Experiment(Frozen):
     memo: str
     rounds: int = Field(ge=1)
     args: list[str] = []
-    events: Literal["standard", "mlp", "slots", "stalls", "self", "none"] = "standard"
+    events: Literal["standard", "mlp", "slots", "stalls", "pipeline", "self", "none"] = "standard"
     per: Literal["state", "iter", "load"] = "state"
     variants: list[Variant]
 
@@ -213,6 +220,9 @@ class Run(Frozen):
     output: dict[str, str]
     counters: dict[str, float]
     executor: dict[str, float | str]
+    window: Literal["search", "process"] = "process"
+    """What the counters cover (Program.window); runs recorded before the
+    field existed counted the whole process."""
 
 
 class Result(Frozen):

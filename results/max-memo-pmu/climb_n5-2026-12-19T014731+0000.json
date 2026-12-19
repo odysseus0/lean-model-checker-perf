@@ -1,0 +1,97 @@
+{
+ "experiment": "climb_n5",
+ "started": "2026-12-19T01:47:31+00:00",
+ "machine": {
+  "name": "max-memo-pmu2",
+  "cpu": "AMD EPYC-v4 Processor",
+  "cores": 4,
+  "kernel": "6.12.8",
+  "toolchains": {
+   "lean": "Lean (version 4.38.0-nightly-2026-12-15, x86_64-unknown-linux-gnu, commit b39a7016bb6c2435f10d81686009ca94f11d9e0e, Release)",
+   "leanc": "clang version 23.1.3 (https://github.com/llvm/llvm-project 0d261d1ca552c95a8f007e061c787ac7132fbcbc)",
+   "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+   "cc": "clang version 21.1.8",
+   "perf": "perf version 7.3.6",
+   "python": "3.14.10"
+  }
+ },
+ "seed": 20261217,
+ "orders": [
+  [
+   "climb 2",
+   "Rust"
+  ]
+ ],
+ "runs": [
+  {
+   "round": 1,
+   "label": "climb 2",
+   "exitcode": 0,
+   "output": {
+    "n": "5",
+    "states": "88560",
+    "transitions": "286985",
+    "violations": "0",
+    "time": "0.004898",
+    "ns_per_state": "55.308717"
+   },
+   "counters": {
+    "instructions:u": 53710887.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 17489467.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 152168.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 1235437.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.04230610200011142,
+    "cputime": 0.024148,
+    "memory": 49541120.0,
+    "pressure-cpu-some": 0.000503
+   },
+   "window": "search"
+  },
+  {
+   "round": 1,
+   "label": "Rust",
+   "exitcode": 0,
+   "output": {
+    "n": "5",
+    "states": "88560",
+    "transitions": "286985",
+    "violations": "0",
+    "time": "0.016",
+    "ns_per_state": "176.6"
+   },
+   "counters": {
+    "instructions:u": 32474798.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 39066570.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 104124.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 193218.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.02834831900008794,
+    "cputime": 0.027695,
+    "memory": 38490112.0,
+    "pressure-cpu-some": 0.001043
+   },
+   "window": "search"
+  }
+ ],
+ "idle": [
+  {
+   "time": "2026-12-19T01:47:32+00:00",
+   "checked": true,
+   "load1": 0.7373046875,
+   "busy": 0.01,
+   "steal": 0.0,
+   "processes": []
+  }
+ ]
+}

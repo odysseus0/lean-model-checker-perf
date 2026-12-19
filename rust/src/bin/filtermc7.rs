@@ -1,4 +1,3 @@
-use std::time::Instant;
 
 #[inline(always)]
 fn hash(x: u64) -> u64 {
@@ -111,7 +110,7 @@ fn main() {
     let n: u64 = std::env::args().nth(1).map(|a| a.parse().unwrap()).unwrap_or(5);
     let cap_bits: u32 = std::env::args().nth(2).map(|a| a.parse().unwrap()).unwrap_or(26);
     let limit = BATCH - n as usize;
-    let t0 = Instant::now();
+    let t0 = filtermc::counters::start();
     let mut table = Table::new(cap_bits);
     table.insert(0);
     let mut frontier: Vec<u64> = Vec::with_capacity(8192);
@@ -149,7 +148,7 @@ fn main() {
         std::mem::swap(&mut frontier, &mut next);
         next.clear();
     }
-    let dt = t0.elapsed().as_secs_f64();
+    let dt = filtermc::counters::stop(t0);
     let count = table.count;
     if count == 0 && acc == 1 {
         println!();
