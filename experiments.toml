@@ -124,6 +124,9 @@ variants = [
   { label = "Packed", program = "packed" },
   { label = "PackedU64", program = "packedU64" },
   { label = "packedproved", program = "packedproved" },
+  { label = "climb plain", program = "climbPlain" },
+  { label = "Rust plain unbatched", program = "filtermc6" },
+  { label = "Rust plain batched", program = "filtermc5" },
 ]
 
 [experiments.hierarchy]
