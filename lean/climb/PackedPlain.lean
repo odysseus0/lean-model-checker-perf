@@ -379,12 +379,121 @@ def runPackedPlain (nNat capBits fuel : Nat) : Option PlainResult :=
       bfs n pcMask bLimit fuel f1 n0 b0 table 1 0 0 0
     else none
 
+def levelUnbatched
+    (n : UInt64)
+    (fBytes : ByteArray) (fLen : USize)
+    (hfSz : fLen.toNat * 8 ≤ fBytes.size) (hfCap : fLen.toNat * 8 ≤ 2 ^ 32)
+    (j : USize) (hj0 : j < fLen) (s : PackedState) (i : UInt64)
+    (tData : ByteArray) (tMask tCount : USize) (tHasSent : Bool)
+    (htSz : (tMask.toNat + 1) * 8 ≤ tData.size) (htCap : (tMask.toNat + 1) * 8 ≤ 2 ^ 32)
+    (nBytes : ByteArray) (nCap nLen : USize)
+    (hnSz : nCap.toNat * 8 ≤ nBytes.size) (hnCap : nCap.toNat * 8 ≤ 2 ^ 32)
+    (hnLen : nLen ≤ nCap)
+    (batch : U64Buf) (transitions viol : UInt64) : LevelOut :=
+  if hi : i < n then
+    let pc := s.pc i
+    let l := s.level i
+    let blocked := pc == 2 && conflictP n s i l 0 && s.victim n l == i
+    let t : PackedState :=
+      if pc == 0 then (s.setLevel i 1).setPc i 1
+      else if pc == 1 then (s.setVictim n l i).setPc i 2
+      else if pc == 2 then
+        if l == n - 1 then s.setPc i 3 else (s.setLevel i (l + 1)).setPc i 1
+      else (s.setLevel i 0).setPc i 0
+    if blocked then
+      levelUnbatched n fBytes fLen hfSz hfCap j hj0 s (i + 1)
+        tData tMask tCount tHasSent htSz htCap
+        nBytes nCap nLen hnSz hnCap hnLen batch transitions viol
+    else
+      let table : TF.PLoop.Tbl :=
+        { data := tData, mask := tMask, count := tCount, hasSent := tHasSent, hsz := htSz, hcap := htCap }
+      match table.insert t with
+      | some (⟨d', m', c', hs', hsz', hcap'⟩, false) =>
+        levelUnbatched n fBytes fLen hfSz hfCap j hj0 s (i + 1)
+          d' m' c' hs' hsz' hcap'
+          nBytes nCap nLen hnSz hnCap hnLen batch (transitions + 1) viol
+      | some (⟨d', m', c', hs', hsz', hcap'⟩, true) =>
+        if hn : nLen < nCap then
+          let nBytes' := nBytes.usetUInt64LE (nLen <<< 3) t.bits (bufOff hnSz hnCap hn)
+          levelUnbatched n fBytes fLen hfSz hfCap j hj0 s (i + 1)
+            d' m' c' hs' hsz' hcap'
+            nBytes' nCap (nLen + 1)
+            (by rw [Lean.Runtime.Big.BigNat.size_usetUInt64LE]; exact hnSz) hnCap
+            (usize_add_one_le hn) batch (transitions + 1) viol
+        else
+          match growAndPush nBytes nCap nLen t with
+          | some g =>
+            levelUnbatched n fBytes fLen hfSz hfCap j hj0 s (i + 1)
+              d' m' c' hs' hsz' hcap'
+              g.bytes g.cap g.len g.hsz g.hcap g.hlen batch (transitions + 1) viol
+          | none => .err
+      | none => .err
+  else
+    let j' := j + 1
+    if hj : j' < fLen then
+      let s' : PackedState := ⟨fBytes.ugetUInt64LE (j' <<< 3) (bufOff hfSz hfCap hj)⟩
+      let viol' := if critCountP n s' 0 0 > 1 then incViol viol else viol
+      levelUnbatched n fBytes fLen hfSz hfCap j' hj s' 0
+        tData tMask tCount tHasSent htSz htCap
+        nBytes nCap nLen hnSz hnCap hnLen batch transitions viol'
+    else
+      .ok { data := tData, mask := tMask, count := tCount, hasSent := tHasSent, hsz := htSz, hcap := htCap }
+          { bytes := nBytes, cap := nCap, len := nLen, hsz := hnSz, hcap := hnCap, hlen := hnLen }
+          batch transitions viol 0
+termination_by (fLen.toNat - j.toNat, n.toNat - i.toNat)
+decreasing_by
+  all_goals first
+    | (apply Prod.Lex.right
+       have hlt : i.toNat < n.toNat := UInt64.lt_iff_toNat_lt.mp hi
+       have hsz : n.toNat < 2 ^ 64 := n.toBitVec.isLt
+       rw [UInt64.toNat_add, UInt64.toNat_one, Nat.mod_eq_of_lt (by omega)]
+       omega)
+    | (apply Prod.Lex.left
+       have hlt0 : j.toNat < fLen.toNat := USize.lt_iff_toNat_lt.mp hj0
+       change fLen.toNat - (j + 1).toNat < fLen.toNat - j.toNat
+       rw [usize_add_one_toNat hj0]
+       omega)
+
+def bfsUnbatched (n : UInt64) : Nat → U64Buf → U64Buf → U64Buf →
+    TF.PLoop.Tbl → UInt64 → UInt64 → UInt64 → Option PlainResult
+  | 0, _, _, _, _, _, _, _ => none
+  | fuel + 1, front, next, batch, table, count, transitions, viol =>
+    have hfLeNat : front.len.toNat ≤ front.cap.toNat := USize.le_iff_toNat_le.mp front.hlen
+    have hfSz : front.len.toNat * 8 ≤ front.bytes.size :=
+      Nat.le_trans (Nat.mul_le_mul_right 8 hfLeNat) front.hsz
+    have hfCap : front.len.toNat * 8 ≤ 2 ^ 32 :=
+      Nat.le_trans (Nat.mul_le_mul_right 8 hfLeNat) front.hcap
+    if h : (0 : USize) < front.len then
+      let s0 : PackedState := ⟨front.bytes.ugetUInt64LE ((0 : USize) <<< 3) (bufOff hfSz hfCap h)⟩
+      let viol0 := if critCountP n s0 0 0 > 1 then incViol viol else viol
+      let ⟨tData, tMask, tCount, tHasSent, htSz, htCap⟩ := table
+      let ⟨nBytes, nCap, _, hnSz, hnCap, _⟩ := next
+      match levelUnbatched n front.bytes front.len hfSz hfCap 0 h s0 0
+          tData tMask tCount tHasSent htSz htCap
+          nBytes nCap 0 hnSz hnCap USize.zero_le batch transitions viol0 with
+      | .err => none
+      | .ok table' next' batch' transitions' viol' _ =>
+        bfsUnbatched n fuel next' { front with len := 0, hlen := USize.zero_le } batch' table'
+          (count + next'.len.toUInt64) transitions' viol'
+    else
+      some { table, count, transitions, violations := viol, acc := 0 }
+
+def runPackedPlainUnbatched (nNat capBits fuel : Nat) : Option PlainResult :=
+  let init : PackedState := ⟨0⟩
+  match (TF.PLoop.Tbl.empty 8 (1 <<< capBits)).insert init with
+  | none => none
+  | some (table, _) =>
+    match growAndPush (mkBuf 8192).bytes 8192 0 init with
+    | some f1 => bfsUnbatched nNat.toUInt64 fuel f1 (mkBuf 8192) (mkBuf 1) table 1 0 0
+    | none => none
+
 def main (args : List String) : IO Unit := do
   let nNat := (args.headD "5").toNat!
   let n := nNat.toUInt64
   let capBits := (args.getD 1 "26").toNat!
   let t0 ← Counters.start
-  match runPackedPlain nNat capBits (1 <<< 30) with
+  let run := if args.getD 2 "" == "unbatched" then runPackedPlainUnbatched else runPackedPlain
+  match run nNat capBits (1 <<< 30) with
   | none =>
     IO.println "overflow or fuel exhausted"
   | some res =>

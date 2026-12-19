@@ -33,6 +33,7 @@ packedshared = { kind = "lake", dir = "lean/proved", target = "packedshared" }
 climb = { kind = "lake", dir = "lean/climb", target = "packedproved" }
 parallelClimb = { kind = "lake", dir = "lean/climb", target = "parallelclimb" }
 climbPlain = { kind = "lake", dir = "lean/climb", target = "packedplain" }
+climbPlainUnbatched = { kind = "lake", dir = "lean/climb", target = "packedplain" }
 Natural-O0 = { kind = "ir", dir = "lean", target = "Natural", opt = 0 }
 Natural-O1 = { kind = "ir", dir = "lean", target = "Natural", opt = 1 }
 Natural-O2 = { kind = "ir", dir = "lean", target = "Natural", opt = 2 }
@@ -125,6 +126,7 @@ variants = [
   { label = "PackedU64", program = "packedU64" },
   { label = "packedproved", program = "packedproved" },
   { label = "climb plain", program = "climbPlain" },
+  { label = "climb plain unbatched", program = "climbPlainUnbatched", args = ["6", "22", "unbatched"] },
   { label = "Rust plain unbatched", program = "filtermc6" },
   { label = "Rust plain batched", program = "filtermc5" },
 ]
@@ -312,6 +314,18 @@ variants = [
   { label = "Rust ported", program = "filtermc2" },
 ]
 
+[experiments.batching]
+title = "Batching alone: the same checker with and without it, in Lean and in Rust"
+memo = "Batch the lookups"
+rounds = 10
+args = ["6", "22"]
+variants = [
+  { label = "climb plain", program = "climbPlain" },
+  { label = "climb plain unbatched", program = "climbPlainUnbatched", args = ["6", "22", "unbatched"] },
+  { label = "Rust plain unbatched", program = "filtermc6" },
+  { label = "Rust plain batched", program = "filtermc5" },
+]
+
 [experiments.climb_n4]
 title = "Counts at N=4: the climb's checker against Rust"
 memo = "Where it lands"
@@ -381,6 +395,7 @@ packedproved = "proved Lean"
 packedshared = "proved Lean, table shared"
 climb = "proved Lean, tuned"
 climbPlain = "proved Lean, tuned, plain step"
+climbPlainUnbatched = "tuned Lean, plain step, unbatched"
 membench = "C memory loads"
 window = "C misses with a gap"
 steelman = "independent Lean checker"
@@ -435,6 +450,7 @@ packedproved = "Lean with the table's correctness proved in Lean: the 64-bit pac
 packedshared = "The proved Lean checker keeping a second reference to its table, so each update copies the whole table"
 climb = "The proved Lean checker after tuning: batches of 256 successors and a read-ahead pass before inserting, still proved"
 climbPlain = "The tuned proved Lean checker with the step written field by field, as the plain Rust variants are: no word-level tricks"
+climbPlainUnbatched = "The same program as the tuned Lean with the plain step, inserting each successor as soon as it is made: no batch and no read-ahead"
 membench = "A C microbenchmark of memory loads"
 window = "A C microbenchmark of the out-of-order window: two independent misses with a chosen number of instructions between them"
 steelman = "A Lean checker written independently by another AI model from the specification alone"
@@ -473,6 +489,7 @@ packedproved = { base = "packedU64", proof = "table" }
 packedshared = { base = "packedproved", sharing = "shared" }
 climb = { base = "packedproved", batch = "256", readahead = "yes", step = "tricks" }
 climbPlain = { base = "climb", step = "plain" }
+climbPlainUnbatched = { base = "climbPlain", batch = "none", readahead = "no" }
 parallelU64 = { base = "packedU64", harness = "parallel" }
 parallelOwned = { base = "parallelU64", parallel = "owned" }
 parallelClimb = { base = "climb", harness = "parallel", parallel = "owned" }
