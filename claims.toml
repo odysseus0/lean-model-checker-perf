@@ -167,7 +167,7 @@ of = "pointer chase"
 band = { low = 0.95, high = 1.1 }
 
 [claims.window_edge]
-text = "Two independent misses overlap with 416 instructions between them and stop overlapping with 464, so the core's out-of-order window lies between."
+text = "Two independent misses overlap with 416 instructions between them and stop overlapping with 464, so the core's instruction window ends between the two."
 kind = "ratio"
 change = "gap"
 experiment = "window"
