@@ -249,7 +249,7 @@
    ]
   },
   "packedshared": {
-   "summary": "The search on the proved table, reading its record again after each insert, so the record still holds the table and each new state copies it whole",
+   "summary": "The search on the proved table, reading its record again after each insert, so the record often still holds the table and the insert copies it whole (38,475 copies for 88,560 states at N=5)",
    "sources": [
     "lean/proved/PackedProvedShared.lean"
    ]

@@ -101,7 +101,7 @@ variants = [
 ]
 
 [experiments.silent_copy]
-title = "Lost uniqueness: the table copied on every insert"
+title = "Lost uniqueness: inserts that copy the whole table"
 memo = "section 2"
 rounds = 3
 args = ["5", "22"]
@@ -438,7 +438,7 @@ packedU64 = "Packed Lean reading and writing the byte array 64 bits at a time, w
 packedPair = "The 64-bit Lean with the state carried as a two-field structure (the word and its search depth), which Lean puts on the heap"
 packedNat = "Packed Lean with the word and the table as Nats, which stay in the slot below 2^63 but check on every operation whether they are small"
 packedFloat = "Packed Lean with the table as an array of 64-bit floats holding the words' bits, bounds checked"
-packedShared = "Packed Lean that keeps a second reference to its table, so each update copies the whole table"
+packedShared = "Packed Lean that keeps a second reference to its table, so updates copy the whole table"
 packedGeneric = "Packed Lean with the search written once for any model, taking the successor function as an argument that returns an array"
 packedGenericSpec = "The generic search, specialised by the compiler to this model"
 packedGenericFold = "The specialised generic search, with successors passed one at a time to a fold instead of returned in an array"
@@ -449,7 +449,7 @@ parallelOwned = "Lean in parallel: each thread owns one shard of the table, stat
 parallelClimb = "The proved Lean checker in parallel: one shard of the table per thread, with the tuned Lean's batch and read-ahead"
 sharedRead = "A loop of reads from one table, in Lean"
 packedproved = "Lean with the table's correctness proved in Lean: the 64-bit packed search on a verified hash table"
-packedshared = "The search on the proved table, reading its record again after each insert, so the record still holds the table and each new state copies it whole"
+packedshared = "The search on the proved table, reading its record again after each insert, so the record often still holds the table and the insert copies it whole (38,475 copies for 88,560 states at N=5)"
 packedinplace = "The same search, taking its record apart before each insert, so the table has one owner and is updated in place"
 climb = "The proved Lean checker after tuning: batches of 256 successors and a read-ahead pass before inserting, still proved"
 climbPlain = "The tuned proved Lean checker with the step written field by field, as the plain Rust variants are: no word-level tricks"
