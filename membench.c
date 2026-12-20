@@ -4,6 +4,7 @@
 #include <string.h>
 #include <time.h>
 #include <unistd.h>
+#ifdef __linux__
 #include <sys/ioctl.h>
 #include <sys/syscall.h>
 #include <linux/perf_event.h>
@@ -11,6 +12,11 @@ static int fds[16]; static const char *nm[16]; static int ne;
 static void openall(const char *spec){ char *s=strdup(spec); for(char*t=strtok(s,",");t&&ne<16;t=strtok(NULL,",")){ struct perf_event_attr a; memset(&a,0,sizeof a); a.size=sizeof a; a.disabled=1; a.exclude_kernel=1; a.exclude_hv=1; if(!strcmp(t,"cycles")){a.type=PERF_TYPE_HARDWARE;a.config=PERF_COUNT_HW_CPU_CYCLES;} else if(!strcmp(t,"instructions")){a.type=PERF_TYPE_HARDWARE;a.config=PERF_COUNT_HW_INSTRUCTIONS;} else { unsigned ev=0,um=0,cm=0,inv=0; sscanf(t,"%x:%x:%x:%x",&ev,&um,&cm,&inv); a.type=PERF_TYPE_RAW; a.config=(uint64_t)(ev&0xff)|((uint64_t)(ev>>8)<<32)|((uint64_t)um<<8)|((uint64_t)cm<<24)|((uint64_t)inv<<23);} nm[ne]=t; fds[ne++]=(int)syscall(SYS_perf_event_open,&a,0,-1,-1,0);} }
 static void ctl(int on){ for(int i=0;i<ne;i++) if(fds[i]>=0) ioctl(fds[i], on?PERF_EVENT_IOC_ENABLE:PERF_EVENT_IOC_DISABLE, 0);}
 static void dump(void){ for(int i=0;i<ne;i++){ uint64_t v=0; if(fds[i]>=0&&read(fds[i],&v,8)==8) fprintf(stderr,"%s=%llu ",nm[i],(unsigned long long)v); else fprintf(stderr,"%s=NA ",nm[i]);} fprintf(stderr,"\n"); }
+#else
+static void openall(const char *spec){ (void)spec; }
+static void ctl(int on){ (void)on; }
+static void dump(void){}
+#endif
 static uint64_t rng = 88172645463325252ull;
 static uint64_t xr(void) { rng ^= rng << 13; rng ^= rng >> 7; rng ^= rng << 17; return rng; }
 int main(int argc, char **argv) {

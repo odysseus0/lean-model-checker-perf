@@ -1,6 +1,6 @@
 receipt: recursive_loop_raw
 claim: Rewritten as tail-recursive functions, the counters stay uint64_t across iterations; they are boxed only once, on return
-toolchain: Lean (version 4.38.0-nightly-2026-12-15, x86_64-unknown-linux-gnu, commit b39a7016bb6c2435f10d81686009ca94f11d9e0e, Release)
+toolchain: Lean (version 4.38.0-nightly-2026-12-15, arm64-apple-darwin24.6.0, commit b39a7016bb6c2435f10d81686009ca94f11d9e0e, Release)
 source: steelman/variants/loops/Peterson/Packed.lean sha256 3255956b1fbf495cf8ef2eb030825589f2b54b4a31de1144f4a22ce709fdb09d
 command: lake build +Peterson.Packed:c (in steelman/variants/loops; Lake release build)
 selected: lp_peterson_Peterson_PackedLayout_(maxLevelLoop|stepLoop)

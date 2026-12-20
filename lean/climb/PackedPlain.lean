@@ -83,8 +83,8 @@ inductive ExpandOut where
 @[inline] def incViol (viol : UInt64) : UInt64 :=
   if viol == 0xFFFFFFFFFFFFFFFF then viol else viol + 1
 
-/-- Stage 1: expand states into an L1-resident batch buffer completely branchlessly (even `blocked`
-is branchless via conditional index advance `bLen + (1 - blockedBit)`). -/
+/-- Stage 1: expand states into an L1-resident batch buffer using the plain field-by-field step
+(shifts, masks, and `conflictP` loop, with no word-level bit tricks). -/
 def conflictP (n : UInt64) (s : PackedState) (i l k : UInt64) : Bool :=
   if h : k < n then
     if k != i && s.level k >= l then true
@@ -109,7 +109,7 @@ decreasing_by
   omega
 
 def expandBatch
-    (n pcMask : UInt64)
+    (n : UInt64)
     (fBytes : ByteArray) (fLen : USize)
     (hfSz : fLen.toNat * 8 ≤ fBytes.size) (hfCap : fLen.toNat * 8 ≤ 2 ^ 32)
     (j : USize) (hj0 : j < fLen) (s : PackedState) (i : UInt64)
@@ -130,7 +130,7 @@ def expandBatch
         else (s.setLevel i 0).setPc i 0
       let bBytes' := bBytes.usetUInt64LE (bLen <<< 3) t.bits (bufOff hbSz hbCap hb)
       let bLen' := if blocked then bLen else bLen + 1
-      expandBatch n pcMask fBytes fLen hfSz hfCap j hj0 s (i + 1) bBytes' bCap bLimit bLen'
+      expandBatch n fBytes fLen hfSz hfCap j hj0 s (i + 1) bBytes' bCap bLimit bLen'
         (by rw [Lean.Runtime.Big.BigNat.size_usetUInt64LE]; exact hbSz) hbCap
         (by dsimp only [bLen']; split; exact hbLen; exact usize_add_one_le hb)
         viol
@@ -142,7 +142,7 @@ def expandBatch
       if bLen < bLimit then
         let s' : PackedState := ⟨fBytes.ugetUInt64LE (j' <<< 3) (bufOff hfSz hfCap hj)⟩
         let viol' := if critCountP n s' 0 0 > 1 then incViol viol else viol
-        expandBatch n pcMask fBytes fLen hfSz hfCap j' hj s' 0 bBytes bCap bLimit bLen hbSz hbCap hbLen viol'
+        expandBatch n fBytes fLen hfSz hfCap j' hj s' 0 bBytes bCap bLimit bLen hbSz hbCap hbLen viol'
       else
         .ok j' { bytes := bBytes, cap := bCap, len := bLen, hsz := hbSz, hcap := hbCap, hlen := hbLen } viol
     else
@@ -161,7 +161,7 @@ decreasing_by
     omega
 
 theorem expandBatch_j_gt
-    (n pcMask : UInt64)
+    (n : UInt64)
     (fBytes : ByteArray) (fLen : USize)
     (hfSz : fLen.toNat * 8 ≤ fBytes.size) (hfCap : fLen.toNat * 8 ≤ 2 ^ 32)
     (j : USize) (hj0 : j < fLen) (s : PackedState) (i : UInt64)
@@ -169,14 +169,14 @@ theorem expandBatch_j_gt
     (hbSz : bCap.toNat * 8 ≤ bBytes.size) (hbCap : bCap.toNat * 8 ≤ 2 ^ 32)
     (hbLen : bLen ≤ bCap) (viol : UInt64)
     (jOut : USize) (batchOut : U64Buf) (violOut : UInt64)
-    (h : expandBatch n pcMask fBytes fLen hfSz hfCap j hj0 s i bBytes bCap bLimit bLen hbSz hbCap hbLen viol
+    (h : expandBatch n fBytes fLen hfSz hfCap j hj0 s i bBytes bCap bLimit bLen hbSz hbCap hbLen viol
            = .ok jOut batchOut violOut) :
     j.toNat < jOut.toNat := by
   suffices ∀ (m : Nat) (j : USize) (hj0 : j < fLen) (s : PackedState) (i : UInt64)
       (bBytes : ByteArray) (bLen : USize)
       (hbSz : bCap.toNat * 8 ≤ bBytes.size) (hbLen : bLen ≤ bCap) (viol : UInt64),
       (fLen.toNat - j.toNat) * (n.toNat + 1) + (n.toNat - i.toNat) = m →
-      expandBatch n pcMask fBytes fLen hfSz hfCap j hj0 s i bBytes bCap bLimit bLen hbSz hbCap hbLen viol
+      expandBatch n fBytes fLen hfSz hfCap j hj0 s i bBytes bCap bLimit bLen hbSz hbCap hbLen viol
         = .ok jOut batchOut violOut →
       j.toNat < jOut.toNat from
     this _ j hj0 s i bBytes bLen hbSz hbLen viol rfl h
@@ -287,7 +287,7 @@ inductive LevelOut where
   | err
 
 def levelBatched
-    (n pcMask : UInt64)
+    (n : UInt64)
     (fBytes : ByteArray) (fLen : USize)
     (hfSz : fLen.toNat * 8 ≤ fBytes.size) (hfCap : fLen.toNat * 8 ≤ 2 ^ 32)
     (j : USize) (bLimit : USize)
@@ -297,7 +297,7 @@ def levelBatched
     let s0 : PackedState := ⟨fBytes.ugetUInt64LE (j <<< 3) (bufOff hfSz hfCap hj)⟩
     let viol0 := if critCountP n s0 0 0 > 1 then incViol viol else viol
     let ⟨bBytes, bCap, _, hbSz, hbCap, _⟩ := batch
-    match _heo : expandBatch n pcMask fBytes fLen hfSz hfCap j hj s0 0 bBytes bCap bLimit 0 hbSz hbCap USize.zero_le viol0 with
+    match _heo : expandBatch n fBytes fLen hfSz hfCap j hj s0 0 bBytes bCap bLimit 0 hbSz hbCap USize.zero_le viol0 with
     | .overflow => .err
     | .ok j' batch1 viol1 =>
       have hbLeNat : batch1.len.toNat ≤ batch1.cap.toNat := USize.le_iff_toNat_le.mp batch1.hlen
@@ -311,14 +311,14 @@ def levelBatched
       match insertBatch batch1.bytes batch1.len hbSz1 hbCap1 0 tData tMask tCount tHasSent htSz htCap nBytes nCap nLen hnSz hnCap hnLen with
       | .full => .err
       | .ok table' next' =>
-        levelBatched n pcMask fBytes fLen hfSz hfCap j' bLimit table' next' batch1
+        levelBatched n fBytes fLen hfSz hfCap j' bLimit table' next' batch1
           (transitions + batch1.len.toUInt64) viol1 acc'
   else
     .ok table next batch transitions viol acc
 termination_by fLen.toNat - j.toNat
 decreasing_by
   have hlt : j.toNat < fLen.toNat := USize.lt_iff_toNat_lt.mp hj
-  have hgt : j.toNat < j'.toNat := expandBatch_j_gt _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _heo
+  have hgt : j.toNat < j'.toNat := expandBatch_j_gt _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _heo
   omega
 
 structure PlainResult where
@@ -328,7 +328,7 @@ structure PlainResult where
   violations : UInt64
   acc : UInt64
 
-def bfs (n pcMask : UInt64) (bLimit : USize) : Nat → U64Buf → U64Buf → U64Buf →
+def bfs (n : UInt64) (bLimit : USize) : Nat → U64Buf → U64Buf → U64Buf →
     TF.PLoop.Tbl → UInt64 → UInt64 → UInt64 → UInt64 → Option PlainResult
   | 0, front, _, _, table, count, transitions, viol, acc =>
     if (0 : USize) < front.len then none
@@ -340,25 +340,17 @@ def bfs (n pcMask : UInt64) (bLimit : USize) : Nat → U64Buf → U64Buf → U64
         Nat.le_trans (Nat.mul_le_mul_right 8 hfLeNat) front.hsz
       have hfCap : front.len.toNat * 8 ≤ 2 ^ 32 :=
         Nat.le_trans (Nat.mul_le_mul_right 8 hfLeNat) front.hcap
-      match levelBatched n pcMask front.bytes front.len hfSz hfCap 0 bLimit
+      match levelBatched n front.bytes front.len hfSz hfCap 0 bLimit
           table { next with len := 0, hlen := USize.zero_le } batch transitions viol acc with
       | .err => none
       | .ok table' next' batch' transitions' viol' acc' =>
-        bfs n pcMask bLimit fuel next' { front with len := 0, hlen := USize.zero_le } batch' table'
+        bfs n bLimit fuel next' { front with len := 0, hlen := USize.zero_le } batch' table'
           (count + next'.len.toUInt64) transitions' viol' acc'
     else
       some { table, count, transitions, violations := viol, acc }
 
-def mkPcMask (n : Nat) : UInt64 :=
-  go n 0 0
-where
-  go : Nat → UInt64 → UInt64 → UInt64
-    | 0, _, acc => acc
-    | k + 1, sh, acc => go k (sh + 5) (acc ||| (1 <<< sh))
-
 def runPackedPlain (nNat capBits fuel : Nat) : Option PlainResult :=
   let n := nNat.toUInt64
-  let pcMask := mkPcMask nNat
   let cap := 1 <<< capBits
   let init : PackedState := ⟨0⟩
   match (TF.PLoop.Tbl.empty 8 cap).insert init with
@@ -376,7 +368,7 @@ def runPackedPlain (nNat capBits fuel : Nat) : Option PlainResult :=
       let bCapNat := max 256 (nNat * 4 + 16)
       let b0 := mkBuf bCapNat
       let bLimit : USize := USize.ofNat (bCapNat - nNat - 1)
-      bfs n pcMask bLimit fuel f1 n0 b0 table 1 0 0 0
+      bfs n bLimit fuel f1 n0 b0 table 1 0 0 0
     else none
 
 def levelUnbatched

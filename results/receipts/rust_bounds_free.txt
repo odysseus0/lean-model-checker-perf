@@ -1,21 +1,22 @@
 receipt: rust_bounds_free
-claim: The memo's Rust indexes its table by the slice's own length, so its release build has no bounds check in the search loop
+claim: The bounds-check-free Rust indexes its table by the slice's own length, so its release build has no bounds check in the search loop
 toolchain: rustc 1.100.1 (20ddd0171 2026-11-25); host: aarch64-apple-darwin; LLVM version: 23.1.5
-source: rust/src/bin/filtermc4.rs sha256 4d47841ceecdec9466a30e547965f7f508ea4709b62e5317134ba6c38d125dee
+source: rust/src/bin/filtermc4.rs sha256 f7252989f101de4de854c77f66ba2d65fec708dcfd0cb56c6b859a4fd17ed38f
 command: cargo rustc --release --locked --bin filtermc4 -- --emit asm (in rust)
 selected: _*RNvCs\w+_9filtermc44main
-__RNvCs7vbjL9bKFWB_9filtermc44main:
+__RNvCsdE1vlm10wkS_9filtermc44main:
 Lfunc_begin1:
 	.cfi_startproc
 	.cfi_personality 155, _rust_eh_personality
 	.cfi_lsda 16, Lexception0
-	stp	x28, x27, [sp, #-96]!
-	stp	x26, x25, [sp, #16]
-	stp	x24, x23, [sp, #32]
-	stp	x22, x21, [sp, #48]
-	stp	x20, x19, [sp, #64]
-	stp	x29, x30, [sp, #80]
-	add	x29, sp, #80
+	stp	d9, d8, [sp, #-112]!
+	stp	x28, x27, [sp, #16]
+	stp	x26, x25, [sp, #32]
+	stp	x24, x23, [sp, #48]
+	stp	x22, x21, [sp, #64]
+	stp	x20, x19, [sp, #80]
+	stp	x29, x30, [sp, #96]
+	add	x29, sp, #96
 	sub	sp, sp, #2384
 	ldr	xzr, [sp]
 	.cfi_def_cfa w29, 16
@@ -31,6 +32,8 @@ Lfunc_begin1:
 	.cfi_offset w26, -80
 	.cfi_offset w27, -88
 	.cfi_offset w28, -96
+	.cfi_offset b8, -104
+	.cfi_offset b9, -112
 	add	x0, sp, #176
 	bl	__RNvNtCslElat0oqjV8_3std3env4args
 	ldr	x21, [sp, #200]
@@ -43,11 +46,11 @@ Lfunc_begin1:
 	cmn	x23, #1
 	b.eq	LBB1_11
 	ldp	x19, x20, [x24, #8]
-	sub	x0, x29, #216
+	sub	x0, x29, #232
 	mov	x1, x19
 	mov	x2, x20
 	bl	__RNvNtNtCsaHfKWZq67oM_4core3str8converts9from_utf8
-	ldur	w8, [x29, #-216]
+	ldur	w8, [x29, #-232]
 	tbnz	w8, #0, LBB1_162
 	cbz	x23, LBB1_5
 	mov	x0, x19
@@ -61,11 +64,11 @@ LBB1_5:
 	cmn	x23, #1
 	b.eq	LBB1_11
 	ldp	x19, x20, [x24, #32]
-	sub	x0, x29, #216
+	sub	x0, x29, #232
 	mov	x1, x19
 	mov	x2, x20
 	bl	__RNvNtNtCsaHfKWZq67oM_4core3str8converts9from_utf8
-	ldur	x8, [x29, #-216]
+	ldur	x8, [x29, #-232]
 	cbnz	x8, LBB1_164
 	cmp	x20, #1
 	b.eq	LBB1_14
@@ -155,11 +158,11 @@ LBB1_29:
 	cmn	x23, #1
 	b.eq	LBB1_45
 	ldp	x19, x20, [x24, #8]
-	sub	x0, x29, #216
+	sub	x0, x29, #232
 	mov	x1, x19
 	mov	x2, x20
 	bl	__RNvNtNtCsaHfKWZq67oM_4core3str8converts9from_utf8
-	ldur	x8, [x29, #-216]
+	ldur	x8, [x29, #-232]
 	cbnz	x8, LBB1_163
 	cbz	x23, LBB1_34
 	mov	x0, x19
@@ -173,11 +176,11 @@ LBB1_34:
 	cmn	x23, #1
 	b.eq	LBB1_45
 	ldp	x19, x20, [x24, #32]
-	sub	x0, x29, #216
+	sub	x0, x29, #232
 	mov	x1, x19
 	mov	x2, x20
 	bl	__RNvNtNtCsaHfKWZq67oM_4core3str8converts9from_utf8
-	ldur	x8, [x29, #-216]
+	ldur	x8, [x29, #-232]
 	cbnz	x8, LBB1_165
 	cbz	x23, LBB1_39
 	mov	x0, x19
@@ -191,11 +194,11 @@ LBB1_39:
 	cmn	x23, #1
 	b.eq	LBB1_45
 	ldp	x19, x20, [x24, #56]
-	sub	x0, x29, #216
+	sub	x0, x29, #232
 	mov	x1, x19
 	mov	x2, x20
 	bl	__RNvNtNtCsaHfKWZq67oM_4core3str8converts9from_utf8
-	ldur	x8, [x29, #-216]
+	ldur	x8, [x29, #-232]
 	cbnz	x8, LBB1_167
 	cmp	x20, #1
 	b.eq	LBB1_57
@@ -340,20 +343,20 @@ LBB1_78:
 	mov	w24, #513
 LBB1_83:
 	lsr	x8, x24, #8
-	sturb	w8, [x29, #-216]
+	sturb	w8, [x29, #-232]
 Lloh0:
 	adrp	x0, l_anon.d6ff487609d11c32c0000927ad67527f.163@PAGE
 Lloh1:
 	add	x0, x0, l_anon.d6ff487609d11c32c0000927ad67527f.163@PAGEOFF
 Lloh2:
-	adrp	x3, l_anon.09a6cc2ee30ff78c46aa9b0b5698887c.7@PAGE
+	adrp	x3, l_anon.a8e1b8ab4f5005dc8503795953e70989.7@PAGE
 Lloh3:
-	add	x3, x3, l_anon.09a6cc2ee30ff78c46aa9b0b5698887c.7@PAGEOFF
+	add	x3, x3, l_anon.a8e1b8ab4f5005dc8503795953e70989.7@PAGEOFF
 Lloh4:
-	adrp	x4, l_anon.09a6cc2ee30ff78c46aa9b0b5698887c.3@PAGE
+	adrp	x4, l_anon.a8e1b8ab4f5005dc8503795953e70989.3@PAGE
 Lloh5:
-	add	x4, x4, l_anon.09a6cc2ee30ff78c46aa9b0b5698887c.3@PAGEOFF
-	sub	x2, x29, #216
+	add	x4, x4, l_anon.a8e1b8ab4f5005dc8503795953e70989.3@PAGEOFF
+	sub	x2, x29, #232
 	mov	w1, #43
 	bl	__RNvNtCsaHfKWZq67oM_4core6result13unwrap_failed
 LBB1_84:
@@ -428,6 +431,12 @@ LBB1_99:
 	subs	x8, x8, #1
 	b.ne	LBB1_99
 LBB1_100:
+Lloh6:
+	adrp	x0, l_anon.ecdc83e70ad9105e5f62430306474875.25@PAGE
+Lloh7:
+	add	x0, x0, l_anon.ecdc83e70ad9105e5f62430306474875.25@PAGEOFF
+	mov	w1, #6
+	bl	__RNvNtCs7s2LqrNNCxT_8filtermc8counters4send
 	bl	__RNvMNtNtNtNtCslElat0oqjV8_3std3sys3pal4unix4timeNtB2_8Timespec3now
 	mov	w8, #8
 	lsl	x22, x8, x19
@@ -506,7 +515,7 @@ LBB1_110:
 	mov	w8, #0
 	mov	x15, x20
 	str	xzr, [x20]
-	stur	xzr, [x29, #-232]
+	stur	xzr, [x29, #-248]
 	lsl	x27, x26, #3
 	add	x9, x25, x25, lsl #2
 	add	x28, x9, #61
@@ -538,7 +547,7 @@ LBB1_114:
 	b	LBB1_117
 LBB1_115:
 	ldr	x10, [sp, #88]
-	stur	x10, [x29, #-240]
+	stur	x10, [x29, #-256]
 LBB1_116:
 	ldr	x10, [sp, #128]
 	cmp	x11, x10
@@ -560,7 +569,7 @@ LBB1_119:
 	ldr	x11, [sp, #136]
 	cinc	x11, x11, ne
 	str	x11, [sp, #136]
-	stur	x11, [x29, #-232]
+	stur	x11, [x29, #-248]
 	cbz	x25, LBB1_122
 	mov	x11, #0
 	sub	x12, x27, x26
@@ -632,7 +641,7 @@ LBB1_124:
 	ldr	x10, [sp, #88]
 	add	x10, x10, x1
 	str	x10, [sp, #88]
-	stur	x10, [x29, #-240]
+	stur	x10, [x29, #-256]
 	cmp	x1, #257
 	b.hs	LBB1_149
 	cbz	x1, LBB1_130
@@ -746,7 +755,7 @@ LBB1_144:
 	stp	x14, x13, [sp, #96]
 	str	x15, [sp, #80]
 	str	w10, [sp, #76]
-	bl	__RNvMs7_NtCsknDr5v74dwp_5alloc7raw_vecINtB5_6RawVecyE8grow_oneCs7vbjL9bKFWB_9filtermc4
+	bl	__RNvMs7_NtCsknDr5v74dwp_5alloc7raw_vecINtB5_6RawVecyE8grow_oneCsdE1vlm10wkS_9filtermc4
 	ldr	w10, [sp, #76]
 	ldr	x15, [sp, #80]
 	ldp	x3, x0, [sp, #56]
@@ -763,26 +772,25 @@ LBB1_145:
 	ldr	x11, [sp, #40]
 	b	LBB1_116
 LBB1_146:
-	mov	x24, x16
-	mov	x23, x15
+	mov	x25, x16
+	mov	x24, x15
 	mov	x21, x13
 	bl	__RNvMNtNtNtNtCslElat0oqjV8_3std3sys3pal4unix4timeNtB2_8Timespec3now
-	stur	x0, [x29, #-120]
-	stur	w1, [x29, #-112]
+	stur	x0, [x29, #-136]
+	stur	w1, [x29, #-128]
 	ldr	x8, [sp, #8]
-	stur	x8, [x29, #-104]
+	stur	x8, [x29, #-120]
 	ldr	w8, [sp, #4]
-	stur	w8, [x29, #-96]
-	sub	x20, x29, #120
-	sub	x19, x29, #104
-	sub	x0, x29, #216
-	sub	x1, x29, #120
-	sub	x2, x29, #104
+	stur	w8, [x29, #-112]
+	sub	x20, x29, #136
+	sub	x19, x29, #120
+	sub	x0, x29, #232
+	sub	x1, x29, #136
+	sub	x2, x29, #120
 	bl	__RNvMNtNtNtNtCslElat0oqjV8_3std3sys3pal4unix4timeNtB2_8Timespec12sub_timespec
-	mov	x10, x21
-	ldur	w8, [x29, #-216]
-	ldur	d0, [x29, #-208]
-	ldur	s1, [x29, #-200]
+	ldur	w8, [x29, #-232]
+	ldur	d0, [x29, #-224]
+	ldur	s1, [x29, #-216]
 	ucvtf	d0, d0
 	ucvtf	d1, d1
 	mov	x9, #225833675390976
@@ -792,84 +800,91 @@ LBB1_146:
 	fadd	d0, d1, d0
 	cmp	w8, #0
 	movi.2d	v1, #0000000000000000
-	fcsel	d0, d1, d0, ne
-	stur	d0, [x29, #-224]
-	stur	x21, [x29, #-120]
+	fcsel	d8, d1, d0, ne
+Lloh8:
+	adrp	x0, l_anon.ecdc83e70ad9105e5f62430306474875.24@PAGE
+Lloh9:
+	add	x0, x0, l_anon.ecdc83e70ad9105e5f62430306474875.24@PAGEOFF
+	mov	w1, #7
+	bl	__RNvNtCs7s2LqrNNCxT_8filtermc8counters4send
+	stur	d8, [x29, #-240]
+	stur	x21, [x29, #-136]
 	cbnz	x21, LBB1_150
 	ldr	x8, [sp, #48]
 	cmp	x8, #1
-	ldr	x21, [sp, #16]
-	ldr	x22, [sp, #120]
+	ldr	x22, [sp, #16]
+	ldr	x23, [sp, #120]
 	b.ne	LBB1_151
-Lloh6:
+Lloh10:
 	adrp	x0, l_anon.d6ff487609d11c32c0000927ad67527f.355@PAGE
-Lloh7:
+Lloh11:
 	add	x0, x0, l_anon.d6ff487609d11c32c0000927ad67527f.355@PAGEOFF
 	mov	w1, #3
 	bl	__RNvNtNtCslElat0oqjV8_3std2io5stdio6__print
-	ldur	d0, [x29, #-224]
-	ldur	x10, [x29, #-120]
+	ldur	d8, [x29, #-240]
+	ldur	x21, [x29, #-136]
 	b	LBB1_151
 LBB1_149:
-Lloh8:
-	adrp	x3, l_anon.09a6cc2ee30ff78c46aa9b0b5698887c.4@PAGE
-Lloh9:
-	add	x3, x3, l_anon.09a6cc2ee30ff78c46aa9b0b5698887c.4@PAGEOFF
+Lloh12:
+	adrp	x3, l_anon.a8e1b8ab4f5005dc8503795953e70989.4@PAGE
+Lloh13:
+	add	x3, x3, l_anon.a8e1b8ab4f5005dc8503795953e70989.4@PAGEOFF
 	mov	x0, #0
 	mov	w2, #256
 	bl	__RNvNtNtCsaHfKWZq67oM_4core5slice5index16slice_index_fail
 LBB1_150:
-	ldr	x21, [sp, #16]
-	ldr	x22, [sp, #120]
+	ldr	x22, [sp, #16]
+	ldr	x23, [sp, #120]
 LBB1_151:
 	mov	x8, #225833675390976
 	movk	x8, #16845, lsl #48
-	fmov	d1, x8
-	fmul	d0, d0, d1
-	ucvtf	d1, x10
+	fmov	d0, x8
+	fmul	d0, d8, d0
+	ucvtf	d1, x21
 	fdiv	d0, d0, d1
-	stur	d0, [x29, #-104]
-Lloh10:
+	stur	d0, [x29, #-120]
+Lloh14:
 	adrp	x8, __RNvXsd_NtNtNtCsaHfKWZq67oM_4core3fmt3num3impyNtB9_7Display3fmt@PAGE
-Lloh11:
+Lloh15:
 	add	x8, x8, __RNvXsd_NtNtNtCsaHfKWZq67oM_4core3fmt3num3impyNtB9_7Display3fmt@PAGEOFF
 	add	x9, sp, #144
-	stp	x9, x8, [x29, #-216]
-	stp	x20, x8, [x29, #-200]
-	sub	x9, x29, #240
+	stp	x9, x8, [x29, #-232]
+	stp	x20, x8, [x29, #-216]
+	sub	x9, x29, #256
+	stp	x9, x8, [x29, #-200]
+	sub	x9, x29, #248
 	stp	x9, x8, [x29, #-184]
-	sub	x9, x29, #232
-	stp	x9, x8, [x29, #-168]
-	sub	x8, x29, #224
-Lloh12:
+	sub	x8, x29, #240
+Lloh16:
 	adrp	x9, __RNvXs7_NtNtCsaHfKWZq67oM_4core3fmt5floatdNtB7_7Display3fmt@PAGE
-Lloh13:
+Lloh17:
 	add	x9, x9, __RNvXs7_NtNtCsaHfKWZq67oM_4core3fmt5floatdNtB7_7Display3fmt@PAGEOFF
-	stp	x8, x9, [x29, #-152]
-	stp	x19, x9, [x29, #-136]
-Lloh14:
-	adrp	x0, l_anon.09a6cc2ee30ff78c46aa9b0b5698887c.6@PAGE
-Lloh15:
-	add	x0, x0, l_anon.09a6cc2ee30ff78c46aa9b0b5698887c.6@PAGEOFF
-	sub	x1, x29, #216
+	stp	x8, x9, [x29, #-168]
+	stp	x19, x9, [x29, #-152]
+Lloh18:
+	adrp	x0, l_anon.a8e1b8ab4f5005dc8503795953e70989.6@PAGE
+Lloh19:
+	add	x0, x0, l_anon.a8e1b8ab4f5005dc8503795953e70989.6@PAGEOFF
+	sub	x1, x29, #232
 	bl	__RNvNtNtCslElat0oqjV8_3std2io5stdio6__print
-	cbz	x21, LBB1_153
-	mov	x0, x22
+	cbz	x22, LBB1_153
+	mov	x0, x23
 	bl	_free
 LBB1_153:
-	cbz	x24, LBB1_155
-	mov	x0, x23
+	cbz	x25, LBB1_155
+	mov	x0, x24
 	bl	_free
 LBB1_155:
 	ldr	x0, [sp, #32]
 	bl	_free
 	add	sp, sp, #2384
-	ldp	x29, x30, [sp, #80]
-	ldp	x20, x19, [sp, #64]
-	ldp	x22, x21, [sp, #48]
-	ldp	x24, x23, [sp, #32]
-	ldp	x26, x25, [sp, #16]
-	ldp	x28, x27, [sp], #96
+	ldp	x29, x30, [sp, #96]
+	ldp	x20, x19, [sp, #80]
+	ldp	x22, x21, [sp, #64]
+	ldp	x24, x23, [sp, #48]
+	ldp	x26, x25, [sp, #32]
+	ldp	x28, x27, [sp, #16]
+	ldp	d9, d8, [sp], #112
 	ret
 LBB1_156:
 	sub	w8, w11, #48
@@ -877,20 +892,20 @@ LBB1_156:
 	mov	w8, #1
 	cinc	w8, w8, lo
 LBB1_157:
-	sturb	w8, [x29, #-216]
-Lloh16:
-	adrp	x0, l_anon.d6ff487609d11c32c0000927ad67527f.163@PAGE
-Lloh17:
-	add	x0, x0, l_anon.d6ff487609d11c32c0000927ad67527f.163@PAGEOFF
-Lloh18:
-	adrp	x3, l_anon.09a6cc2ee30ff78c46aa9b0b5698887c.7@PAGE
-Lloh19:
-	add	x3, x3, l_anon.09a6cc2ee30ff78c46aa9b0b5698887c.7@PAGEOFF
+	sturb	w8, [x29, #-232]
 Lloh20:
-	adrp	x4, l_anon.09a6cc2ee30ff78c46aa9b0b5698887c.2@PAGE
+	adrp	x0, l_anon.d6ff487609d11c32c0000927ad67527f.163@PAGE
 Lloh21:
-	add	x4, x4, l_anon.09a6cc2ee30ff78c46aa9b0b5698887c.2@PAGEOFF
-	sub	x2, x29, #216
+	add	x0, x0, l_anon.d6ff487609d11c32c0000927ad67527f.163@PAGEOFF
+Lloh22:
+	adrp	x3, l_anon.a8e1b8ab4f5005dc8503795953e70989.7@PAGE
+Lloh23:
+	add	x3, x3, l_anon.a8e1b8ab4f5005dc8503795953e70989.7@PAGEOFF
+Lloh24:
+	adrp	x4, l_anon.a8e1b8ab4f5005dc8503795953e70989.2@PAGE
+Lloh25:
+	add	x4, x4, l_anon.a8e1b8ab4f5005dc8503795953e70989.2@PAGEOFF
+	sub	x2, x29, #232
 	mov	w1, #43
 	bl	__RNvNtCsaHfKWZq67oM_4core6result13unwrap_failed
 LBB1_158:
@@ -913,85 +928,85 @@ LBB1_161:
 	mov	x1, x22
 	bl	__RNvNtCsknDr5v74dwp_5alloc7raw_vec12handle_error
 LBB1_162:
-	stp	x23, x19, [x29, #-216]
-	stur	x20, [x29, #-200]
+	stp	x23, x19, [x29, #-232]
+	stur	x20, [x29, #-216]
 Ltmp3:
-Lloh22:
-	adrp	x0, l_anon.d6ff487609d11c32c0000927ad67527f.163@PAGE
-Lloh23:
-	add	x0, x0, l_anon.d6ff487609d11c32c0000927ad67527f.163@PAGEOFF
-Lloh24:
-	adrp	x3, l_anon.d6ff487609d11c32c0000927ad67527f.166@PAGE
-Lloh25:
-	add	x3, x3, l_anon.d6ff487609d11c32c0000927ad67527f.166@PAGEOFF
 Lloh26:
-	adrp	x4, l_anon.d6ff487609d11c32c0000927ad67527f.153@PAGE
+	adrp	x0, l_anon.d6ff487609d11c32c0000927ad67527f.163@PAGE
 Lloh27:
+	add	x0, x0, l_anon.d6ff487609d11c32c0000927ad67527f.163@PAGEOFF
+Lloh28:
+	adrp	x3, l_anon.d6ff487609d11c32c0000927ad67527f.166@PAGE
+Lloh29:
+	add	x3, x3, l_anon.d6ff487609d11c32c0000927ad67527f.166@PAGEOFF
+Lloh30:
+	adrp	x4, l_anon.d6ff487609d11c32c0000927ad67527f.153@PAGE
+Lloh31:
 	add	x4, x4, l_anon.d6ff487609d11c32c0000927ad67527f.153@PAGEOFF
-	sub	x2, x29, #216
+	sub	x2, x29, #232
 	mov	w1, #43
 	bl	__RNvNtCsaHfKWZq67oM_4core6result13unwrap_failed
 Ltmp4:
 	b	LBB1_168
 LBB1_163:
-	stp	x23, x19, [x29, #-216]
-	stur	x20, [x29, #-200]
+	stp	x23, x19, [x29, #-232]
+	stur	x20, [x29, #-216]
 Ltmp12:
-Lloh28:
-	adrp	x0, l_anon.d6ff487609d11c32c0000927ad67527f.163@PAGE
-Lloh29:
-	add	x0, x0, l_anon.d6ff487609d11c32c0000927ad67527f.163@PAGEOFF
-Lloh30:
-	adrp	x3, l_anon.d6ff487609d11c32c0000927ad67527f.166@PAGE
-Lloh31:
-	add	x3, x3, l_anon.d6ff487609d11c32c0000927ad67527f.166@PAGEOFF
 Lloh32:
-	adrp	x4, l_anon.d6ff487609d11c32c0000927ad67527f.153@PAGE
+	adrp	x0, l_anon.d6ff487609d11c32c0000927ad67527f.163@PAGE
 Lloh33:
+	add	x0, x0, l_anon.d6ff487609d11c32c0000927ad67527f.163@PAGEOFF
+Lloh34:
+	adrp	x3, l_anon.d6ff487609d11c32c0000927ad67527f.166@PAGE
+Lloh35:
+	add	x3, x3, l_anon.d6ff487609d11c32c0000927ad67527f.166@PAGEOFF
+Lloh36:
+	adrp	x4, l_anon.d6ff487609d11c32c0000927ad67527f.153@PAGE
+Lloh37:
 	add	x4, x4, l_anon.d6ff487609d11c32c0000927ad67527f.153@PAGEOFF
-	sub	x2, x29, #216
+	sub	x2, x29, #232
 	mov	w1, #43
 	bl	__RNvNtCsaHfKWZq67oM_4core6result13unwrap_failed
 Ltmp13:
 	b	LBB1_168
 LBB1_164:
-	stp	x23, x19, [x29, #-216]
-	stur	x20, [x29, #-200]
+	stp	x23, x19, [x29, #-232]
+	stur	x20, [x29, #-216]
 Ltmp0:
-Lloh34:
-	adrp	x0, l_anon.d6ff487609d11c32c0000927ad67527f.163@PAGE
-Lloh35:
-	add	x0, x0, l_anon.d6ff487609d11c32c0000927ad67527f.163@PAGEOFF
-Lloh36:
-	adrp	x3, l_anon.d6ff487609d11c32c0000927ad67527f.166@PAGE
-Lloh37:
-	add	x3, x3, l_anon.d6ff487609d11c32c0000927ad67527f.166@PAGEOFF
 Lloh38:
-	adrp	x4, l_anon.d6ff487609d11c32c0000927ad67527f.153@PAGE
+	adrp	x0, l_anon.d6ff487609d11c32c0000927ad67527f.163@PAGE
 Lloh39:
+	add	x0, x0, l_anon.d6ff487609d11c32c0000927ad67527f.163@PAGEOFF
+Lloh40:
+	adrp	x3, l_anon.d6ff487609d11c32c0000927ad67527f.166@PAGE
+Lloh41:
+	add	x3, x3, l_anon.d6ff487609d11c32c0000927ad67527f.166@PAGEOFF
+Lloh42:
+	adrp	x4, l_anon.d6ff487609d11c32c0000927ad67527f.153@PAGE
+Lloh43:
 	add	x4, x4, l_anon.d6ff487609d11c32c0000927ad67527f.153@PAGEOFF
-	sub	x2, x29, #216
+	sub	x2, x29, #232
 	mov	w1, #43
 	bl	__RNvNtCsaHfKWZq67oM_4core6result13unwrap_failed
 Ltmp1:
 	b	LBB1_168
 LBB1_165:
-	stp	x23, x19, [x29, #-216]
-	stur	x20, [x29, #-200]
+	stp	x23, x19, [x29, #-232]
+	stur	x20, [x29, #-216]
 Ltmp9:
-Lloh40:
-	adrp	x0, l_anon.d6ff487609d11c32c0000927ad67527f.163@PAGE
-Lloh41:
-	add	x0, x0, l_anon.d6ff487609d11c32c0000927ad67527f.163@PAGEOFF
-Lloh42:
-	adrp	x3, l_anon.d6ff487609d11c32c0000927ad67527f.166@PAGE
-Lloh43:
-	add	x3, x3, l_anon.d6ff487609d11c32c0000927ad67527f.166@PAGEOFF
 Lloh44:
-	adrp	x4, l_anon.d6ff487609d11c32c0000927ad67527f.153@PAGE
+	adrp	x0, l_anon.d6ff487609d11c32c0000927ad67527f.163@PAGE
 Lloh45:
+	add	x0, x0, l_anon.d6ff487609d11c32c0000927ad67527f.163@PAGEOFF
+Lloh46:
+	adrp	x3, l_anon.d6ff487609d11c32c0000927ad67527f.166@PAGE
+Lloh47:
+	add	x3, x3, l_anon.d6ff487609d11c32c0000927ad67527f.166@PAGEOFF
+Lloh48:
+	adrp	x4, l_anon.d6ff487609d11c32c0000927ad67527f.153@PAGE
+Lloh49:
 	add	x4, x4, l_anon.d6ff487609d11c32c0000927ad67527f.153@PAGEOFF
-	sub	x2, x29, #216
+	sub	x2, x29, #232
 	mov	w1, #43
 	bl	__RNvNtCsaHfKWZq67oM_4core6result13unwrap_failed
 Ltmp10:
@@ -1000,22 +1015,22 @@ LBB1_166:
 	mov	w8, #0
 	b	LBB1_157
 LBB1_167:
-	stp	x23, x19, [x29, #-216]
-	stur	x20, [x29, #-200]
+	stp	x23, x19, [x29, #-232]
+	stur	x20, [x29, #-216]
 Ltmp6:
-Lloh46:
-	adrp	x0, l_anon.d6ff487609d11c32c0000927ad67527f.163@PAGE
-Lloh47:
-	add	x0, x0, l_anon.d6ff487609d11c32c0000927ad67527f.163@PAGEOFF
-Lloh48:
-	adrp	x3, l_anon.d6ff487609d11c32c0000927ad67527f.166@PAGE
-Lloh49:
-	add	x3, x3, l_anon.d6ff487609d11c32c0000927ad67527f.166@PAGEOFF
 Lloh50:
-	adrp	x4, l_anon.d6ff487609d11c32c0000927ad67527f.153@PAGE
+	adrp	x0, l_anon.d6ff487609d11c32c0000927ad67527f.163@PAGE
 Lloh51:
+	add	x0, x0, l_anon.d6ff487609d11c32c0000927ad67527f.163@PAGEOFF
+Lloh52:
+	adrp	x3, l_anon.d6ff487609d11c32c0000927ad67527f.166@PAGE
+Lloh53:
+	add	x3, x3, l_anon.d6ff487609d11c32c0000927ad67527f.166@PAGEOFF
+Lloh54:
+	adrp	x4, l_anon.d6ff487609d11c32c0000927ad67527f.153@PAGE
+Lloh55:
 	add	x4, x4, l_anon.d6ff487609d11c32c0000927ad67527f.153@PAGEOFF
-	sub	x2, x29, #216
+	sub	x2, x29, #232
 	mov	w1, #43
 	bl	__RNvNtCsaHfKWZq67oM_4core6result13unwrap_failed
 Ltmp7:
@@ -1030,34 +1045,34 @@ LBB1_170:
 LBB1_171:
 Ltmp8:
 	mov	x19, x0
-	ldur	x8, [x29, #-216]
+	ldur	x8, [x29, #-232]
 	cbnz	x8, LBB1_176
 	b	LBB1_177
 LBB1_172:
 Ltmp11:
 	mov	x19, x0
-	ldur	x8, [x29, #-216]
+	ldur	x8, [x29, #-232]
 	cbnz	x8, LBB1_176
 	b	LBB1_177
 LBB1_173:
 Ltmp2:
 	mov	x19, x0
-	ldur	x8, [x29, #-216]
+	ldur	x8, [x29, #-232]
 	cbnz	x8, LBB1_176
 	b	LBB1_177
 LBB1_174:
 Ltmp14:
 	mov	x19, x0
-	ldur	x8, [x29, #-216]
+	ldur	x8, [x29, #-232]
 	cbnz	x8, LBB1_176
 	b	LBB1_177
 LBB1_175:
 Ltmp5:
 	mov	x19, x0
-	ldur	x8, [x29, #-216]
+	ldur	x8, [x29, #-232]
 	cbz	x8, LBB1_177
 LBB1_176:
-	ldur	x0, [x29, #-208]
+	ldur	x0, [x29, #-224]
 	bl	_free
 LBB1_177:
 	mov	x0, x19
@@ -1067,26 +1082,28 @@ LBB1_177:
 	.loh AdrpAdd	Lloh0, Lloh1
 	.loh AdrpAdd	Lloh6, Lloh7
 	.loh AdrpAdd	Lloh8, Lloh9
-	.loh AdrpAdd	Lloh14, Lloh15
-	.loh AdrpAdd	Lloh12, Lloh13
 	.loh AdrpAdd	Lloh10, Lloh11
-	.loh AdrpAdd	Lloh20, Lloh21
+	.loh AdrpAdd	Lloh12, Lloh13
 	.loh AdrpAdd	Lloh18, Lloh19
 	.loh AdrpAdd	Lloh16, Lloh17
-	.loh AdrpAdd	Lloh26, Lloh27
+	.loh AdrpAdd	Lloh14, Lloh15
 	.loh AdrpAdd	Lloh24, Lloh25
 	.loh AdrpAdd	Lloh22, Lloh23
-	.loh AdrpAdd	Lloh32, Lloh33
+	.loh AdrpAdd	Lloh20, Lloh21
 	.loh AdrpAdd	Lloh30, Lloh31
 	.loh AdrpAdd	Lloh28, Lloh29
-	.loh AdrpAdd	Lloh38, Lloh39
+	.loh AdrpAdd	Lloh26, Lloh27
 	.loh AdrpAdd	Lloh36, Lloh37
 	.loh AdrpAdd	Lloh34, Lloh35
-	.loh AdrpAdd	Lloh44, Lloh45
+	.loh AdrpAdd	Lloh32, Lloh33
 	.loh AdrpAdd	Lloh42, Lloh43
 	.loh AdrpAdd	Lloh40, Lloh41
-	.loh AdrpAdd	Lloh50, Lloh51
+	.loh AdrpAdd	Lloh38, Lloh39
 	.loh AdrpAdd	Lloh48, Lloh49
 	.loh AdrpAdd	Lloh46, Lloh47
+	.loh AdrpAdd	Lloh44, Lloh45
+	.loh AdrpAdd	Lloh54, Lloh55
+	.loh AdrpAdd	Lloh52, Lloh53
+	.loh AdrpAdd	Lloh50, Lloh51
 Lfunc_end1:
 	.cfi_endproc

@@ -1,7 +1,7 @@
 receipt: owned_counts
 claim: The owned loop increments and decrements the table's count; the borrowed one never touches it
-toolchain: Lean (version 4.38.0-nightly-2026-12-15, x86_64-unknown-linux-gnu, commit b39a7016bb6c2435f10d81686009ca94f11d9e0e, Release)
-source: lean/SharedRead.lean sha256 28ac9f5bfbf8e1b99f7e904e0f22e88325887d72bfddfa5abb0d9f4e845e24c0
+toolchain: Lean (version 4.38.0-nightly-2026-12-15, arm64-apple-darwin24.6.0, commit b39a7016bb6c2435f10d81686009ca94f11d9e0e, Release)
+source: lean/SharedRead.lean sha256 35f3a1284cdf3874185180484b76125f0559e270fcdfb0bfc723299448dc0a3a
 command: lake env lean -Dtrace.compiler.ir.result=true SharedRead.lean (in lean)
 selected: loopOwned, stepOwned, loopBorrow, stepBorrow
     def stepOwned (x_1 : obj) (x_2 : u64) (x_3 : u64) : u64 :=

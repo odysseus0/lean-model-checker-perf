@@ -1,4 +1,4 @@
-"""Check each memo claim against the newest results on one machine."""
+"""Check each claim of the post against the pinned results on one machine."""
 
 from __future__ import annotations
 

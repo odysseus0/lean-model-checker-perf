@@ -1,17 +1,17 @@
 receipt: destructured_ir
-claim: Destructured first, the record is released before the insert
-toolchain: Lean (version 4.38.0-nightly-2026-12-15, x86_64-unknown-linux-gnu, commit b39a7016bb6c2435f10d81686009ca94f11d9e0e, Release)
-source: lean/proved/PackedProved.lean sha256 eddd5657ab9849ddbb5c633d4601aef33d53a5dfd8cdc4913d74f619cbfc7d03
-command: lake env lean -Dtrace.compiler.ir.result=true PackedProved.lean (in lean/proved)
-selected: expand\._redArg
-    def expand._redArg (x_1 : u64) (x_2 : u64) (x_3 : u64) (x_4 : obj) : obj :=
+claim: Destructured first, the record is released with dec before ByteArray.usetUInt64LE, so the table updates in place
+toolchain: Lean (version 4.38.0-nightly-2026-12-15, arm64-apple-darwin24.6.0, commit b39a7016bb6c2435f10d81686009ca94f11d9e0e, Release)
+source: lean/proved/PackedProvedInPlace.lean sha256 c899ba6a3822f114cf4e3d38b1d31324a4f8008d000eae1980235ec0d6edd628
+command: lake env lean -Dtrace.compiler.ir.result=true PackedProvedInPlace.lean (in lean/proved)
+selected: expand
+    def expand (x_1 : u64) (x_2 : u64) (x_3 : u64) (x_4 : obj) : obj :=
       block_1 (x_5 : obj) :=
         let x_6 : u64 := 1;
         let x_7 : u64 := UInt64.add x_3 x_6;
-        let x_8 : obj := expand._redArg x_1 x_2 x_7 x_5;
+        let x_8 : obj := expand x_1 x_2 x_7 x_5;
         ret x_8;
       block_2 :=
-        let x_9 : obj := visit._redArg._closed_3;
+        let x_9 : obj := visit._closed_3;
         inc x_9;
         let x_10 : obj := panic._at_.expand.spec_0 x_9;
         jmp block_1 x_10;
@@ -21,49 +21,49 @@ selected: expand\._redArg
         dec x_13;
         let x_17 : obj := ctor_0[Search.mk] x_14 x_11 x_12 x_16;
         jmp block_1 x_17;
-      block_4 (x_18 : u64) (x_19 : obj) (x_20 : tobj) (x_21 : tobj) (x_22 : obj) :=
-        let x_23 : tobj := box x_18;
-        let x_24 : obj := Array.push ◾ x_19 x_23;
+      block_4 (x_18 : obj) (x_19 : tobj) (x_20 : u64) (x_21 : tobj) (x_22 : obj) :=
+        let x_23 : tobj := box x_20;
+        let x_24 : obj := Array.push ◾ x_18 x_23;
         let x_25 : tagged := 1;
-        let x_26 : tobj := Nat.add x_21 x_25;
+        let x_26 : tobj := Nat.add x_19 x_25;
+        dec x_19;
+        let x_27 : tobj := Nat.add x_21 x_25;
         dec x_21;
-        let x_27 : tobj := Nat.add x_20 x_25;
-        dec x_20;
         let x_28 : obj := ctor_0[Search.mk] x_22 x_24 x_26 x_27;
         jmp block_1 x_28;
       block_5 :=
-        let x_29 : obj := visit._redArg._closed_3;
+        let x_29 : obj := visit._closed_3;
         inc x_29;
         let x_30 : obj := panic._at_.expand.spec_0 x_29;
         jmp block_1 x_30;
-      block_6 (x_31 : tobj) (x_32 : obj) (x_33 : tobj) (x_34 : obj) :=
+      block_6 (x_31 : obj) (x_32 : tobj) (x_33 : tobj) (x_34 : obj) :=
         let x_35 : tagged := 1;
-        let x_36 : tobj := Nat.add x_33 x_35;
-        dec x_33;
-        let x_37 : obj := ctor_0[Search.mk] x_34 x_32 x_31 x_36;
+        let x_36 : tobj := Nat.add x_32 x_35;
+        dec x_32;
+        let x_37 : obj := ctor_0[Search.mk] x_34 x_31 x_33 x_36;
         jmp block_1 x_37;
-      block_7 (x_38 : tobj) (x_39 : obj) (x_40 : u64) (x_41 : tobj) (x_42 : obj) :=
+      block_7 (x_38 : obj) (x_39 : tobj) (x_40 : u64) (x_41 : tobj) (x_42 : obj) :=
         let x_43 : tobj := box x_40;
-        let x_44 : obj := Array.push ◾ x_39 x_43;
+        let x_44 : obj := Array.push ◾ x_38 x_43;
         let x_45 : tagged := 1;
-        let x_46 : tobj := Nat.add x_38 x_45;
-        dec x_38;
-        let x_47 : tobj := Nat.add x_41 x_45;
+        let x_46 : tobj := Nat.add x_41 x_45;
         dec x_41;
+        let x_47 : tobj := Nat.add x_39 x_45;
+        dec x_39;
         let x_48 : obj := ctor_0[Search.mk] x_42 x_44 x_46 x_47;
         jmp block_1 x_48;
       block_8 :=
-        let x_49 : obj := visit._redArg._closed_3;
+        let x_49 : obj := visit._closed_3;
         inc x_49;
         let x_50 : obj := panic._at_.expand.spec_0 x_49;
         jmp block_1 x_50;
       block_9 :=
-        let x_51 : obj := visit._redArg._closed_3;
+        let x_51 : obj := visit._closed_3;
         inc x_51;
         let x_52 : obj := panic._at_.expand.spec_0 x_51;
         jmp block_1 x_52;
       block_10 :=
-        let x_53 : obj := visit._redArg._closed_3;
+        let x_53 : obj := visit._closed_3;
         inc x_53;
         let x_54 : obj := panic._at_.expand.spec_0 x_53;
         jmp block_1 x_54;
@@ -374,7 +374,7 @@ selected: expand\._redArg
                           let x_225 : usize := USize.add x_184 x_196;
                           block_21 (x_226 : obj) :=
                             uset x_226[3] := x_225;
-                            jmp block_4 x_195 x_178 x_180 x_179 x_226;
+                            jmp block_4 x_178 x_179 x_195 x_180 x_226;
                           case x_218 : u8 of
                           Bool.false →
                             set x_217[1] := x_224;
@@ -455,7 +455,7 @@ selected: expand\._redArg
                             let x_263 : usize := USize.add x_236 x_196;
                             block_23 (x_264 : obj) :=
                               uset x_264[3] := x_263;
-                              jmp block_4 x_195 x_178 x_180 x_179 x_264;
+                              jmp block_4 x_178 x_179 x_195 x_180 x_264;
                             case x_256 : u8 of
                             Bool.false →
                               set x_255[1] := x_262;
@@ -543,7 +543,7 @@ selected: expand\._redArg
                           let x_310 : usize := USize.add x_276 x_281;
                           block_25 (x_311 : obj) :=
                             uset x_311[3] := x_310;
-                            jmp block_7 x_271 x_270 x_280 x_272 x_311;
+                            jmp block_7 x_270 x_272 x_280 x_271 x_311;
                           case x_303 : u8 of
                           Bool.false →
                             set x_302[1] := x_309;
@@ -565,7 +565,7 @@ selected: expand\._redArg
                         dec x_269;
                         jmp block_24 ◾ x_313
                     Bool.true →
-                      jmp block_6 x_271 x_270 x_272 x_269
+                      jmp block_6 x_270 x_272 x_271 x_269
                   Bool.true →
                     let x_316 : tobj := TF.PLoop.Tbl.grow._at_.expand.spec_2 x_269;
                     case x_316 : tobj of
@@ -624,7 +624,7 @@ selected: expand\._redArg
                             let x_348 : usize := USize.add x_321 x_281;
                             block_27 (x_349 : obj) :=
                               uset x_349[3] := x_348;
-                              jmp block_7 x_271 x_270 x_280 x_272 x_349;
+                              jmp block_7 x_270 x_272 x_280 x_271 x_349;
                             case x_341 : u8 of
                             Bool.false →
                               set x_340[1] := x_347;
@@ -646,7 +646,7 @@ selected: expand\._redArg
                           dec x_317;
                           jmp block_26 ◾ x_351
                       Bool.true →
-                        jmp block_6 x_271 x_270 x_272 x_317;
+                        jmp block_6 x_270 x_272 x_271 x_317;
               let x_354 : u8 := conflict x_1 x_2 x_3 x_174 x_61;
               case x_354 : u8 of
               Bool.false →

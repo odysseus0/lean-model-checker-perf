@@ -1,7 +1,7 @@
 receipt: u64_expand_unboxed
 claim: In the timed PackedU64, the search step takes the state as a bare uint64_t and allocates no state object
 toolchain: Lean (version 4.38.0-nightly-2026-12-15, arm64-apple-darwin24.6.0, commit b39a7016bb6c2435f10d81686009ca94f11d9e0e, Release)
-source: lean/PackedU64.lean sha256 8c21bbce97b917c191368ed9e681c2444bb2d8d92f40f272b89977240689300d
+source: lean/PackedU64.lean sha256 9bf47bef88c71237e81063ce76b87934dd7fe4a8fc6f011493e3a98f6a0e4716
 command: lake build +PackedU64:c (in lean; Lake release build)
 selected: lp_bench_expand
 LEAN_EXPORT lean_object* lp_bench_expand(uint64_t v_n_336_, uint64_t v_s_337_, uint64_t v_i_338_, lean_object* v_a_339_){

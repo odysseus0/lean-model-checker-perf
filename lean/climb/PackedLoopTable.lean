@@ -1,9 +1,9 @@
 import PackedLoop
 import PackedLoopProof
 
-/-! # The packed table is a visited set (milestone E2)
+/-! # The sentinel-based packed table is a visited set
 
-`Tbl` (open addressing, one flag byte per slot, records inline) and the 64-shard array of them are
+`Tbl` (open addressing, all-ones empty sentinel, records inline) and the sharded array of them are
 instances of `TF.PLoopProof.VSet`. Membership is "some occupied slot holds the key", so what is
 proved is: every occupied slot holds an inserted key, after `insert k` some slot holds `k`, and a
 rehash (growth) keeps the set of held keys. There is no probe-chain invariant and no count: a

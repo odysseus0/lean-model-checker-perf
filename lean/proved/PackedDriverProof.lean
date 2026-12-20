@@ -925,20 +925,6 @@ end TF.PLoop
 
 open TF.PLoop TF.PLoopProof
 
-/-- Transport an `Impl` along extensionally equivalent `step'` and `chk'`.
-Useful when a fast fold visits the same successors as `step` in a different order. -/
-def TF.PLoopProof.Impl.of_equiv {σ K : Type} {sys : Sys σ}
-    {step step' : K → List K} {chk chk' : K → Bool} {good : σ → Prop}
-    (I : Impl sys step chk good)
-    (hstep : ∀ k k', k' ∈ step' k ↔ k' ∈ step k)
-    (hchk : ∀ k, chk' k = chk k) : Impl sys step' chk' good where
-  R := I.R
-  step_fwd s k hR hc k' hk' := I.step_fwd s k hR (by rw [← hchk k]; exact hc) k' ((hstep k k').mp hk')
-  step_bwd s k hR hc t ht := by
-    obtain ⟨k', hk', hRt⟩ := I.step_bwd s k hR (by rw [← hchk k]; exact hc) t ht
-    exact ⟨k', (hstep k k').mpr hk', hRt⟩
-  chk_spec s k hR hc := I.chk_spec s k hR (by rw [← hchk k]; exact hc)
-
 /-- **Soundness of the executable BFS driver (`TF.PLoop.runDriver`)**, generic for any
 `TF.PLoopProof.Impl`. Speaks directly about the exact function `PackedProved.main` calls. -/
 theorem driver_sound {σ K : Type} [PRec K] [PRecLaws K]

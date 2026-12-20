@@ -39,22 +39,18 @@ to these rules, after the identical-and-idiomatic rules of Are We Fast Yet
   `codegen-units = 1`, `lto = "fat"`, `panic = "abort"`; no PGO and no
   `target-cpu`, as Lean's C gets neither.
 - **Rust with the tricks, and references.** The Rust with the word-level
-  tricks is `filtermc4`: native
-  safe Rust given the same representation as the fastest Lean versions
-  (all-ones empty slots, one-multiply hash, branchless successors written
-  into a batch of 256, a pass reading each batched key's first probe slot,
-  then a tight insert loop), with every hot index masked by its slice's own
-  length so that the compiler drops the bounds checks, as a Rust reviewer
-  would ask (the proved Lean table needs none: its indices carry proofs).
-  `parallel3` is the same for the threads comparison. Neither is the
-  fastest Rust possible. The receipts `rust_bounds_free` and
-  `rust_parallel_bounds_free` show their release assembly has no bounds
-  check in the search loop, and `rust_bounds_checked` and
-  `rust_parallel_bounds_checked` show the check biting on their
-  predecessors; the receipts are generated on the M4 Max (aarch64). The
-  references: `filtermc`, Rust as first written from the specification, and
-  `parallel`; `filtermc2`, the representation without the read-ahead;
-  `filtermc3` and `parallel2`, with the read-ahead but indexed through a
+  tricks is `filtermc4`: native safe Rust given the same representation as
+  the tuned bit-trick Lean version (all-ones empty slots, one-multiply hash,
+  branchless successors written into a batch of 256, a pass reading each
+  batched key's first probe slot, then a tight insert loop), with every hot
+  index masked by its slice's own length so that the compiler drops the
+  bounds checks, as a Rust reviewer would ask (the proved Lean table needs
+  none: its indices carry proofs). Neither is the fastest Rust possible.
+  The receipt `rust_bounds_free` shows its release assembly has no bounds
+  check in the search loop, and `rust_bounds_checked` shows the check biting
+  on its predecessor `filtermc3`; the receipts are generated on the M4 Max
+  (aarch64). `filtermc2` uses the bit-trick representation without the
+  read-ahead; `filtermc3` adds the read-ahead while indexing through a
   separate mask field, which keeps a bounds check per probe. Dropping it
   makes Rust about 15 percent faster on the M4 Max and no faster on the AMD
   reference machine, where the loop waits on memory rather than on
@@ -154,12 +150,12 @@ the module and functions it rests on. `receipts` regenerates each one from
 the pinned toolchain into `results/receipts/<id>.txt` (an excerpt of the
 generated C, the final IR, a compiler trace, or the toolchain's own source),
 with a header naming the toolchain, the source's SHA-256 and the command.
-`check` runs each receipt's FileCheck directives against it, so a compiler
-change that breaks a claim fails like a number out of its band. The
-directives use LLVM's FileCheck language (`CHECK`, `CHECK-NEXT`,
-`CHECK-NOT`, `CHECK-LABEL`), run by the `filecheck` Python port, which
-comes with the harness's locked dependencies and so needs no LLVM build to
-check the committed receipts.
+`check` verifies each receipt's source path and SHA-256 header and runs its
+FileCheck directives against it, so a source or compiler change that breaks
+a claim fails like a number out of its band. The directives use LLVM's
+FileCheck language (`CHECK`, `CHECK-NEXT`, `CHECK-NOT`, `CHECK-LABEL`), run
+by the `filecheck` Python port, which comes with the harness's locked
+dependencies and so needs no LLVM build to check the committed receipts.
 
 ## Numbers
 
@@ -210,10 +206,10 @@ showyourwork!, Luger et al. 2021), held to four rules:
   are GCC's.
 - At least 4 cores for `parallel` and `shared_read`, and 2 GB of memory.
 
-The post's numbers come from the machine `max-memo-pmu`, a cloud KVM
+The post's numbers come from the machine `epyc-zen5-vm`, a cloud KVM
 guest: AMD EPYC-v4, 4 vCPU, 12 GB, Linux 6.12, Ubuntu 24.04, with a virtual
 PMU. The runs of 2026-12-19, which the post cites, used a second guest of the
-same kind with 4 GB (their `machine.name` is `max-memo-pmu2`), because the
+same kind with 4 GB (their `machine.name` is `epyc-zen5-vm-2`), because the
 first stopped accepting commands; `steelman` is from the first.
 
 ## Where the misses come from: a tally from the code

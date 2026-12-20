@@ -1,7 +1,7 @@
 receipt: forin_no_allocation
-claim: The ForIn version's specialised loop hands each successor on without allocating or boxing
-toolchain: Lean (version 4.38.0-nightly-2026-12-15, x86_64-unknown-linux-gnu, commit b39a7016bb6c2435f10d81686009ca94f11d9e0e, Release)
-source: lean/PackedGenericForIn.lean sha256 9ceb6299446d6c7a9f14bbb9a592a002c35db4010d2b1b36d48a87c242dee567
+claim: In the ForIn version's specialised loop no closure is called and no collection of successors is built: each successor goes as a uint64_t to the table's probe
+toolchain: Lean (version 4.38.0-nightly-2026-12-15, arm64-apple-darwin24.6.0, commit b39a7016bb6c2435f10d81686009ca94f11d9e0e, Release)
+source: lean/PackedGenericForIn.lean sha256 b3181070962f8a419ebb04ce2c8aaa785a0ab56fe13324960429250f37e3642d
 command: lake build +PackedGenericForIn:c (in lean; Lake release build)
 selected: lp_bench_FLSuccs_loop___at___\w*spec__\d+, lp_bench_level___at___\w*spec__\d+
 LEAN_EXPORT lean_object* lp_bench_FLSuccs_loop___at___00level___at___00bfs___at___00main_spec__0_spec__0_spec__1(uint64_t v_mask_664_, uint64_t v_n_665_, uint64_t v_s_666_, uint64_t v_i_667_, lean_object* v_b_668_){

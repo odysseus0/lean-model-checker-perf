@@ -16,8 +16,7 @@ class Frozen(BaseModel):
 class Program(Frozen):
     """One binary and how to build it.
 
-    kind: cargo (a bin of rust/), lake (an exe of a Lake package), ir (the C
-    Lake emitted for a module, compiled again by leanc at `opt`), cc (one C
+    kind: cargo (a bin of rust/), lake (an exe of a Lake package), cc (one C
     file compiled by the C compiler).
 
     window: what its counters cover. search: only its timed search, which
@@ -27,10 +26,9 @@ class Program(Frozen):
     of its own, so its time is the run's wall time.
     """
 
-    kind: Literal["cargo", "lake", "ir", "cc"]
+    kind: Literal["cargo", "lake", "cc"]
     dir: str = "."
     target: str
-    opt: int = 3
     window: Literal["search", "process"] = "search"
 
 
@@ -50,10 +48,10 @@ class Variant(Frozen):
 
 
 class Experiment(Frozen):
-    """A memo table: the variants it compares, run under one protocol."""
+    """A table of the post: the variants it compares, run under one protocol."""
 
     title: str
-    memo: str
+    section: str
     rounds: int = Field(ge=1)
     args: list[str] = []
     events: Literal["standard", "mlp", "slots", "stalls", "pipeline", "self", "none"] = "standard"
@@ -103,8 +101,7 @@ class Config(Frozen):
 
     def variant_factors(self, experiment: str, label: str) -> dict[str, str]:
         v = next(v for v in self.experiments[experiment].variants if v.label == label)
-        p = self.programs[v.program]
-        implicit = {"opt": f"O{p.opt}", "threads": str(v.cores), "pad": str(v.pad)}
+        implicit = {"threads": str(v.cores), "pad": str(v.pad)}
         return {**implicit, **self.program_factors(v.program), **v.factors}
 
     @model_validator(mode="after")
@@ -132,7 +129,7 @@ class Band(Frozen):
 
 
 class Claim(Frozen):
-    """A sentence of the memo and the measurement that must hold for it.
+    """A sentence of the post and the measurement that must hold for it.
 
     kind ratio: median(metric of `of`) / median(metric of `to`) lies in band;
     its change names the one factor in which `of` and `to` differ, or, for a
@@ -174,7 +171,7 @@ class Claim(Frozen):
 
 
 class Claims(Frozen):
-    """The memo's claims, and the run each experiment's numbers come from.
+    """The post's claims, and the run each experiment's numbers come from.
 
     runs maps a machine to {experiment: result file}; an experiment with no
     pinned run on a machine is read from its newest result there.
@@ -238,23 +235,21 @@ class Result(Frozen):
 
 
 class Receipt(Frozen):
-    """One memo claim that rests on compiler output or runtime source.
+    """One claim of the post that rests on compiler output or runtime source.
 
     kind c: the functions of a module's generated C whose names match
     `select`. kind ir: the declarations of its final IR
     (`trace.compiler.ir.result`) whose names match. kind trace: the lines of
     the trace `option` that match. kind source: the lines of `file`, a path
     under the toolchain's prefix, from each `select` match to the end of its
-    braces or, for a line without a brace, that line. kind search: every line
-    of the .lean files under the directory `file` that matches a `select`
-    pattern, with its path and line number. kind asm: the functions of the
-    Rust binary `module`'s release assembly (under `dir`, rust/) whose
+    braces or, for a line without a brace, that line. kind asm: the functions
+    of the Rust binary `module`'s release assembly (under `dir`, rust/) whose
     labels match. `check` holds FileCheck directives run against the receipt.
     """
 
     claim: str
-    memo: str
-    kind: Literal["c", "ir", "trace", "source", "search", "asm"]
+    section: str
+    kind: Literal["c", "ir", "trace", "source", "asm"]
     dir: str = "lean"
     module: str = ""
     file: str = ""
@@ -264,9 +259,9 @@ class Receipt(Frozen):
 
     @model_validator(mode="after")
     def complete(self) -> Receipt:
-        if self.kind in ("source", "search") and not self.file:
-            raise ValueError(f"a {self.kind} receipt names a file")
-        if self.kind not in ("source", "search") and not self.module:
+        if self.kind == "source" and not self.file:
+            raise ValueError("a source receipt names a file")
+        if self.kind != "source" and not self.module:
             raise ValueError(f"a {self.kind} receipt names a module")
         if self.kind == "trace" and not self.option:
             raise ValueError("a trace receipt names its option")

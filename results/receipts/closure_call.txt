@@ -1,7 +1,7 @@
 receipt: closure_call
 claim: The generic loop calls the step through a closure
-toolchain: Lean (version 4.38.0-nightly-2026-12-15, x86_64-unknown-linux-gnu, commit b39a7016bb6c2435f10d81686009ca94f11d9e0e, Release)
-source: lean/PackedGeneric.lean sha256 c48cb66ea50474dee0396a96c6083b6d42099761c824ac4751ec9428c00765d2
+toolchain: Lean (version 4.38.0-nightly-2026-12-15, arm64-apple-darwin24.6.0, commit b39a7016bb6c2435f10d81686009ca94f11d9e0e, Release)
+source: lean/PackedGeneric.lean sha256 d341dd5325afe9464cdf6ab856335be23b29f69caaa55cf7c2caed7da05e296c
 command: lake build +PackedGeneric:c (in lean; Lake release build)
 selected: lp_bench_level
 LEAN_EXPORT lean_object* lp_bench_level(lean_object* v_step_480_, lean_object* v_bad_481_, uint64_t v_mask_482_, lean_object* v_frontier_483_, lean_object* v_j_484_, lean_object* v_a_485_, lean_object* v_viol_486_){

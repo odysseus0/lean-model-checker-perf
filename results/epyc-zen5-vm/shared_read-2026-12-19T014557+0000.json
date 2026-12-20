@@ -1,0 +1,2735 @@
+{
+ "experiment": "shared_read",
+ "started": "2026-12-19T01:45:57+00:00",
+ "machine": {
+  "name": "epyc-zen5-vm-2",
+  "cpu": "AMD EPYC-v4 Processor",
+  "cores": 4,
+  "kernel": "6.12.8",
+  "toolchains": {
+   "lean": "Lean (version 4.38.0-nightly-2026-12-15, x86_64-unknown-linux-gnu, commit b39a7016bb6c2435f10d81686009ca94f11d9e0e, Release)",
+   "leanc": "clang version 23.1.3 (https://github.com/llvm/llvm-project 0d261d1ca552c95a8f007e061c787ac7132fbcbc)",
+   "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+   "cc": "clang version 21.1.8",
+   "perf": "perf version 7.3.6",
+   "python": "3.14.10"
+  }
+ },
+ "seed": 20261217,
+ "orders": [
+  [
+   "persistent k4",
+   "borrowed k4",
+   "persistent k1",
+   "borrowed k1",
+   "owned k4",
+   "owned k1",
+   "owned k2",
+   "persistent k2",
+   "borrowed k2"
+  ],
+  [
+   "borrowed k4",
+   "owned k2",
+   "borrowed k1",
+   "persistent k2",
+   "owned k4",
+   "persistent k1",
+   "borrowed k2",
+   "owned k1",
+   "persistent k4"
+  ],
+  [
+   "owned k4",
+   "persistent k2",
+   "persistent k1",
+   "owned k1",
+   "persistent k4",
+   "borrowed k1",
+   "borrowed k2",
+   "owned k2",
+   "borrowed k4"
+  ],
+  [
+   "persistent k1",
+   "borrowed k2",
+   "owned k2",
+   "borrowed k4",
+   "owned k4",
+   "persistent k4",
+   "borrowed k1",
+   "persistent k2",
+   "owned k1"
+  ],
+  [
+   "borrowed k1",
+   "borrowed k2",
+   "owned k2",
+   "persistent k4",
+   "owned k4",
+   "borrowed k4",
+   "owned k1",
+   "persistent k1",
+   "persistent k2"
+  ],
+  [
+   "borrowed k4",
+   "owned k1",
+   "owned k2",
+   "persistent k2",
+   "persistent k4",
+   "borrowed k2",
+   "persistent k1",
+   "owned k4",
+   "borrowed k1"
+  ],
+  [
+   "persistent k2",
+   "persistent k1",
+   "owned k2",
+   "borrowed k1",
+   "borrowed k2",
+   "owned k1",
+   "persistent k4",
+   "owned k4",
+   "borrowed k4"
+  ],
+  [
+   "owned k1",
+   "borrowed k2",
+   "borrowed k4",
+   "borrowed k1",
+   "owned k2",
+   "persistent k1",
+   "persistent k4",
+   "persistent k2",
+   "owned k4"
+  ],
+  [
+   "owned k1",
+   "borrowed k2",
+   "persistent k4",
+   "borrowed k4",
+   "persistent k1",
+   "owned k2",
+   "borrowed k1",
+   "owned k4",
+   "persistent k2"
+  ],
+  [
+   "borrowed k1",
+   "owned k1",
+   "persistent k4",
+   "owned k2",
+   "borrowed k4",
+   "owned k4",
+   "persistent k1",
+   "borrowed k2",
+   "persistent k2"
+  ]
+ ],
+ "runs": [
+  {
+   "round": 1,
+   "label": "persistent k4",
+   "exitcode": 0,
+   "output": {
+    "k": "4",
+    "mode": "persistent",
+    "result": "5759896531965349797",
+    "ns_per_iter": "2.906988"
+   },
+   "counters": {
+    "instructions:u": 1260092032.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 290908526.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 12764.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 732850.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.05539681100026428,
+    "cputime": 0.07789,
+    "memory": 10342400.0,
+    "pressure-cpu-some": 0.000103
+   },
+   "window": "search"
+  },
+  {
+   "round": 1,
+   "label": "borrowed k4",
+   "exitcode": 0,
+   "output": {
+    "k": "4",
+    "mode": "borrowed",
+    "result": "5759896531965349797",
+    "ns_per_iter": "2.684881"
+   },
+   "counters": {
+    "instructions:u": 1040093116.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 281786476.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 15278.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 86491.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.025411366000298585,
+    "cputime": 0.064302,
+    "memory": 10121216.0,
+    "pressure-cpu-some": 0.000105
+   },
+   "window": "search"
+  },
+  {
+   "round": 1,
+   "label": "persistent k1",
+   "exitcode": 0,
+   "output": {
+    "k": "1",
+    "mode": "persistent",
+    "result": "6518037795897643897",
+    "ns_per_iter": "2.609748"
+   },
+   "counters": {
+    "instructions:u": 315023350.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 70436164.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 3902.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 9806.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.0248917869998877,
+    "cputime": 0.024372,
+    "memory": 9449472.0,
+    "pressure-cpu-some": 0.006439
+   },
+   "window": "search"
+  },
+  {
+   "round": 1,
+   "label": "borrowed k1",
+   "exitcode": 0,
+   "output": {
+    "k": "1",
+    "mode": "borrowed",
+    "result": "6518037795897643897",
+    "ns_per_iter": "2.575988"
+   },
+   "counters": {
+    "instructions:u": 260024126.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 70393864.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 4085.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 13699.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.025057869000193023,
+    "cputime": 0.024581,
+    "memory": 9445376.0,
+    "pressure-cpu-some": 0.00595
+   },
+   "window": "search"
+  },
+  {
+   "round": 1,
+   "label": "owned k4",
+   "exitcode": 0,
+   "output": {
+    "k": "4",
+    "mode": "owned",
+    "result": "5759896531965349797",
+    "ns_per_iter": "89.367121"
+   },
+   "counters": {
+    "instructions:u": 1540096786.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 9642892216.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 29776133.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 30581379.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.45995392599979823,
+    "cputime": 1.744248,
+    "memory": 10334208.0,
+    "pressure-cpu-some": 0.001554
+   },
+   "window": "search"
+  },
+  {
+   "round": 1,
+   "label": "owned k1",
+   "exitcode": 0,
+   "output": {
+    "k": "1",
+    "mode": "owned",
+    "result": "6518037795897643897",
+    "ns_per_iter": "8.222298"
+   },
+   "counters": {
+    "instructions:u": 385034844.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 230331820.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 5259.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 28418.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.053168402000210335,
+    "cputime": 0.05257,
+    "memory": 9498624.0,
+    "pressure-cpu-some": 0.000852
+   },
+   "window": "search"
+  },
+  {
+   "round": 1,
+   "label": "owned k2",
+   "exitcode": 0,
+   "output": {
+    "k": "2",
+    "mode": "owned",
+    "result": "14395499092216299864",
+    "ns_per_iter": "46.906704"
+   },
+   "counters": {
+    "instructions:u": 770056329.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 2620801578.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 18544322.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 18795581.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.2473947850003242,
+    "cputime": 0.479994,
+    "memory": 9879552.0,
+    "pressure-cpu-some": 0.000287
+   },
+   "window": "search"
+  },
+  {
+   "round": 1,
+   "label": "persistent k2",
+   "exitcode": 0,
+   "output": {
+    "k": "2",
+    "mode": "persistent",
+    "result": "14395499092216299864",
+    "ns_per_iter": "2.742119"
+   },
+   "counters": {
+    "instructions:u": 630054890.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 145505441.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 6959.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 360413.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.02528179099999761,
+    "cputime": 0.038487,
+    "memory": 9822208.0,
+    "pressure-cpu-some": 0.000147
+   },
+   "window": "search"
+  },
+  {
+   "round": 1,
+   "label": "borrowed k2",
+   "exitcode": 0,
+   "output": {
+    "k": "2",
+    "mode": "borrowed",
+    "result": "14395499092216299864",
+    "ns_per_iter": "2.616605"
+   },
+   "counters": {
+    "instructions:u": 520055722.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 140684774.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 8673.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 19565.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.025056587000108266,
+    "cputime": 0.037633,
+    "memory": 9871360.0,
+    "pressure-cpu-some": 0.000136
+   },
+   "window": "search"
+  },
+  {
+   "round": 2,
+   "label": "borrowed k4",
+   "exitcode": 0,
+   "output": {
+    "k": "4",
+    "mode": "borrowed",
+    "result": "5759896531965349797",
+    "ns_per_iter": "2.781361"
+   },
+   "counters": {
+    "instructions:u": 1040093125.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 281384044.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 16489.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 26116.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.05316319099983957,
+    "cputime": 0.07442,
+    "memory": 10313728.0,
+    "pressure-cpu-some": 0.0001
+   },
+   "window": "search"
+  },
+  {
+   "round": 2,
+   "label": "owned k2",
+   "exitcode": 0,
+   "output": {
+    "k": "2",
+    "mode": "owned",
+    "result": "14395499092216299864",
+    "ns_per_iter": "40.560116"
+   },
+   "counters": {
+    "instructions:u": 770056443.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 2281433597.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 11853980.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 12005438.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.21495520500002385,
+    "cputime": 0.417225,
+    "memory": 9822208.0,
+    "pressure-cpu-some": 0.000131
+   },
+   "window": "search"
+  },
+  {
+   "round": 2,
+   "label": "borrowed k1",
+   "exitcode": 0,
+   "output": {
+    "k": "1",
+    "mode": "borrowed",
+    "result": "6518037795897643897",
+    "ns_per_iter": "2.589975"
+   },
+   "counters": {
+    "instructions:u": 260024126.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 70383513.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 3839.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 12675.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.025067407000278763,
+    "cputime": 0.024537,
+    "memory": 9674752.0,
+    "pressure-cpu-some": 0.006062
+   },
+   "window": "search"
+  },
+  {
+   "round": 2,
+   "label": "persistent k2",
+   "exitcode": 0,
+   "output": {
+    "k": "2",
+    "mode": "persistent",
+    "result": "14395499092216299864",
+    "ns_per_iter": "2.642027"
+   },
+   "counters": {
+    "instructions:u": 630054888.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 140972071.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 9205.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 18990.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.025060845000098197,
+    "cputime": 0.037927,
+    "memory": 9830400.0,
+    "pressure-cpu-some": 0.00014
+   },
+   "window": "search"
+  },
+  {
+   "round": 2,
+   "label": "owned k4",
+   "exitcode": 0,
+   "output": {
+    "k": "4",
+    "mode": "owned",
+    "result": "5759896531965349797",
+    "ns_per_iter": "84.603543"
+   },
+   "counters": {
+    "instructions:u": 1540096655.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 9364564543.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 24171218.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 24772506.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.43576495499974044,
+    "cputime": 1.692193,
+    "memory": 10100736.0,
+    "pressure-cpu-some": 0.000656
+   },
+   "window": "search"
+  },
+  {
+   "round": 2,
+   "label": "persistent k1",
+   "exitcode": 0,
+   "output": {
+    "k": "1",
+    "mode": "persistent",
+    "result": "6518037795897643897",
+    "ns_per_iter": "2.600797"
+   },
+   "counters": {
+    "instructions:u": 315023345.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 70398489.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 2667.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 7635.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.02500582199991186,
+    "cputime": 0.024559,
+    "memory": 9535488.0,
+    "pressure-cpu-some": 0.006147
+   },
+   "window": "search"
+  },
+  {
+   "round": 2,
+   "label": "borrowed k2",
+   "exitcode": 0,
+   "output": {
+    "k": "2",
+    "mode": "borrowed",
+    "result": "14395499092216299864",
+    "ns_per_iter": "2.548963"
+   },
+   "counters": {
+    "instructions:u": 520058620.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 140588518.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 7053.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 14750.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.024446548000014445,
+    "cputime": 0.037054,
+    "memory": 9805824.0,
+    "pressure-cpu-some": 7.9e-05
+   },
+   "window": "search"
+  },
+  {
+   "round": 2,
+   "label": "owned k1",
+   "exitcode": 0,
+   "output": {
+    "k": "1",
+    "mode": "owned",
+    "result": "6518037795897643897",
+    "ns_per_iter": "8.219541"
+   },
+   "counters": {
+    "instructions:u": 385024145.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 230211352.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 3900.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 22049.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.05320406800001365,
+    "cputime": 0.052677,
+    "memory": 9641984.0,
+    "pressure-cpu-some": 0.00589
+   },
+   "window": "search"
+  },
+  {
+   "round": 2,
+   "label": "persistent k4",
+   "exitcode": 0,
+   "output": {
+    "k": "4",
+    "mode": "persistent",
+    "result": "5759896531965349797",
+    "ns_per_iter": "3.532096"
+   },
+   "counters": {
+    "instructions:u": 1260096113.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 328335804.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 11072.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 3298987.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.02915577099975053,
+    "cputime": 0.072754,
+    "memory": 10366976.0,
+    "pressure-cpu-some": 0.000127
+   },
+   "window": "search"
+  },
+  {
+   "round": 3,
+   "label": "owned k4",
+   "exitcode": 0,
+   "output": {
+    "k": "4",
+    "mode": "owned",
+    "result": "5759896531965349797",
+    "ns_per_iter": "90.110081"
+   },
+   "counters": {
+    "instructions:u": 1540096708.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 9805852821.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 30664079.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 31271408.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.48718901799975356,
+    "cputime": 1.77503,
+    "memory": 10309632.0,
+    "pressure-cpu-some": 0.000624
+   },
+   "window": "search"
+  },
+  {
+   "round": 3,
+   "label": "persistent k2",
+   "exitcode": 0,
+   "output": {
+    "k": "2",
+    "mode": "persistent",
+    "result": "14395499092216299864",
+    "ns_per_iter": "2.670590"
+   },
+   "counters": {
+    "instructions:u": 630054650.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 140899165.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 9017.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 16047.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.02626310100004048,
+    "cputime": 0.039086,
+    "memory": 9826304.0,
+    "pressure-cpu-some": 0.000136
+   },
+   "window": "search"
+  },
+  {
+   "round": 3,
+   "label": "persistent k1",
+   "exitcode": 0,
+   "output": {
+    "k": "1",
+    "mode": "persistent",
+    "result": "6518037795897643897",
+    "ns_per_iter": "2.574732"
+   },
+   "counters": {
+    "instructions:u": 315034036.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 70461582.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 4344.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 8032.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.025198584999998275,
+    "cputime": 0.024599,
+    "memory": 9428992.0,
+    "pressure-cpu-some": 0.000796
+   },
+   "window": "search"
+  },
+  {
+   "round": 3,
+   "label": "owned k1",
+   "exitcode": 0,
+   "output": {
+    "k": "1",
+    "mode": "owned",
+    "result": "6518037795897643897",
+    "ns_per_iter": "8.195101"
+   },
+   "counters": {
+    "instructions:u": 385024151.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 230133056.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 3138.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 18451.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.05298898399996688,
+    "cputime": 0.052347,
+    "memory": 9662464.0,
+    "pressure-cpu-some": 0.005947
+   },
+   "window": "search"
+  },
+  {
+   "round": 3,
+   "label": "persistent k4",
+   "exitcode": 0,
+   "output": {
+    "k": "4",
+    "mode": "persistent",
+    "result": "5759896531965349797",
+    "ns_per_iter": "3.206945"
+   },
+   "counters": {
+    "instructions:u": 1260092088.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 305577167.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 13851.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 1582351.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.028718306999962806,
+    "cputime": 0.07008,
+    "memory": 10088448.0,
+    "pressure-cpu-some": 0.000102
+   },
+   "window": "search"
+  },
+  {
+   "round": 3,
+   "label": "borrowed k1",
+   "exitcode": 0,
+   "output": {
+    "k": "1",
+    "mode": "borrowed",
+    "result": "6518037795897643897",
+    "ns_per_iter": "2.581605"
+   },
+   "counters": {
+    "instructions:u": 260024125.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 70315245.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 3359.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 8239.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.024978539000130695,
+    "cputime": 0.024404,
+    "memory": 9674752.0,
+    "pressure-cpu-some": 0.006039
+   },
+   "window": "search"
+  },
+  {
+   "round": 3,
+   "label": "borrowed k2",
+   "exitcode": 0,
+   "output": {
+    "k": "2",
+    "mode": "borrowed",
+    "result": "14395499092216299864",
+    "ns_per_iter": "2.605079"
+   },
+   "counters": {
+    "instructions:u": 520055730.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 140772164.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 9116.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 23015.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.02531765899993843,
+    "cputime": 0.038042,
+    "memory": 9822208.0,
+    "pressure-cpu-some": 0.000137
+   },
+   "window": "search"
+  },
+  {
+   "round": 3,
+   "label": "owned k2",
+   "exitcode": 0,
+   "output": {
+    "k": "2",
+    "mode": "owned",
+    "result": "14395499092216299864",
+    "ns_per_iter": "45.072724"
+   },
+   "counters": {
+    "instructions:u": 770056531.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 2530387205.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 15078744.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 15286672.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.261711474999629,
+    "cputime": 0.470995,
+    "memory": 9601024.0,
+    "pressure-cpu-some": 0.000158
+   },
+   "window": "search"
+  },
+  {
+   "round": 3,
+   "label": "borrowed k4",
+   "exitcode": 0,
+   "output": {
+    "k": "4",
+    "mode": "borrowed",
+    "result": "5759896531965349797",
+    "ns_per_iter": "3.193772"
+   },
+   "counters": {
+    "instructions:u": 1040093371.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 309820155.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 13318.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 2819033.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.028492852999988827,
+    "cputime": 0.070328,
+    "memory": 10326016.0,
+    "pressure-cpu-some": 9.1e-05
+   },
+   "window": "search"
+  },
+  {
+   "round": 4,
+   "label": "persistent k1",
+   "exitcode": 0,
+   "output": {
+    "k": "1",
+    "mode": "persistent",
+    "result": "6518037795897643897",
+    "ns_per_iter": "2.560709"
+   },
+   "counters": {
+    "instructions:u": 315026467.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 70574178.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 4096.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 28943.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.06955269599984604,
+    "cputime": 0.030294,
+    "memory": 9527296.0,
+    "pressure-cpu-some": 0.001923
+   },
+   "window": "search"
+  },
+  {
+   "round": 4,
+   "label": "borrowed k2",
+   "exitcode": 0,
+   "output": {
+    "k": "2",
+    "mode": "borrowed",
+    "result": "14395499092216299864",
+    "ns_per_iter": "2.535710"
+   },
+   "counters": {
+    "instructions:u": 520055118.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 140619776.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 7482.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 15374.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.025416075000066485,
+    "cputime": 0.037857,
+    "memory": 9834496.0,
+    "pressure-cpu-some": 0.000171
+   },
+   "window": "search"
+  },
+  {
+   "round": 4,
+   "label": "owned k2",
+   "exitcode": 0,
+   "output": {
+    "k": "2",
+    "mode": "owned",
+    "result": "14395499092216299864",
+    "ns_per_iter": "46.176840"
+   },
+   "counters": {
+    "instructions:u": 770056570.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 2589214481.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 18227118.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 18410240.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.24303028100030133,
+    "cputime": 0.471009,
+    "memory": 9822208.0,
+    "pressure-cpu-some": 0.000248
+   },
+   "window": "search"
+  },
+  {
+   "round": 4,
+   "label": "borrowed k4",
+   "exitcode": 0,
+   "output": {
+    "k": "4",
+    "mode": "borrowed",
+    "result": "5759896531965349797",
+    "ns_per_iter": "2.988646"
+   },
+   "counters": {
+    "instructions:u": 1040093496.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 293860441.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 12973.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 1253429.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.027790768999693682,
+    "cputime": 0.067933,
+    "memory": 10334208.0,
+    "pressure-cpu-some": 0.000123
+   },
+   "window": "search"
+  },
+  {
+   "round": 4,
+   "label": "owned k4",
+   "exitcode": 0,
+   "output": {
+    "k": "4",
+    "mode": "owned",
+    "result": "5759896531965349797",
+    "ns_per_iter": "88.547078"
+   },
+   "counters": {
+    "instructions:u": 1540096187.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 9257637205.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 25298496.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 25830259.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.4558645490001254,
+    "cputime": 1.669733,
+    "memory": 10334208.0,
+    "pressure-cpu-some": 0.002034
+   },
+   "window": "search"
+  },
+  {
+   "round": 4,
+   "label": "persistent k4",
+   "exitcode": 0,
+   "output": {
+    "k": "4",
+    "mode": "persistent",
+    "result": "5759896531965349797",
+    "ns_per_iter": "2.980827"
+   },
+   "counters": {
+    "instructions:u": 1260092243.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 292234279.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 14653.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 747146.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.026746902000013506,
+    "cputime": 0.067007,
+    "memory": 10350592.0,
+    "pressure-cpu-some": 0.000322
+   },
+   "window": "search"
+  },
+  {
+   "round": 4,
+   "label": "borrowed k1",
+   "exitcode": 0,
+   "output": {
+    "k": "1",
+    "mode": "borrowed",
+    "result": "6518037795897643897",
+    "ns_per_iter": "2.555566"
+   },
+   "counters": {
+    "instructions:u": 260024124.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 70223234.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 2897.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 6701.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.024792729999717267,
+    "cputime": 0.024241,
+    "memory": 9519104.0,
+    "pressure-cpu-some": 0.005566
+   },
+   "window": "search"
+  },
+  {
+   "round": 4,
+   "label": "persistent k2",
+   "exitcode": 0,
+   "output": {
+    "k": "2",
+    "mode": "persistent",
+    "result": "14395499092216299864",
+    "ns_per_iter": "2.557604"
+   },
+   "counters": {
+    "instructions:u": 630054286.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 140874214.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 6814.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 18119.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.02478771999994933,
+    "cputime": 0.03752,
+    "memory": 9818112.0,
+    "pressure-cpu-some": 7e-05
+   },
+   "window": "search"
+  },
+  {
+   "round": 4,
+   "label": "owned k1",
+   "exitcode": 0,
+   "output": {
+    "k": "1",
+    "mode": "owned",
+    "result": "6518037795897643897",
+    "ns_per_iter": "8.310118"
+   },
+   "counters": {
+    "instructions:u": 385024145.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 230156128.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 3688.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 17923.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.053447335999862844,
+    "cputime": 0.052826,
+    "memory": 9629696.0,
+    "pressure-cpu-some": 0.005963
+   },
+   "window": "search"
+  },
+  {
+   "round": 5,
+   "label": "borrowed k1",
+   "exitcode": 0,
+   "output": {
+    "k": "1",
+    "mode": "borrowed",
+    "result": "6518037795897643897",
+    "ns_per_iter": "2.539720"
+   },
+   "counters": {
+    "instructions:u": 260023245.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 70338117.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 4626.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 8982.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.052794506999816804,
+    "cputime": 0.030535,
+    "memory": 9617408.0,
+    "pressure-cpu-some": 0.000589
+   },
+   "window": "search"
+  },
+  {
+   "round": 5,
+   "label": "borrowed k2",
+   "exitcode": 0,
+   "output": {
+    "k": "2",
+    "mode": "borrowed",
+    "result": "14395499092216299864",
+    "ns_per_iter": "2.547424"
+   },
+   "counters": {
+    "instructions:u": 520055235.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 140683396.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 8054.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 18975.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.02516942000011113,
+    "cputime": 0.037661,
+    "memory": 9834496.0,
+    "pressure-cpu-some": 0.000113
+   },
+   "window": "search"
+  },
+  {
+   "round": 5,
+   "label": "owned k2",
+   "exitcode": 0,
+   "output": {
+    "k": "2",
+    "mode": "owned",
+    "result": "14395499092216299864",
+    "ns_per_iter": "39.893486"
+   },
+   "counters": {
+    "instructions:u": 770056514.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 2238501306.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 11600941.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 11763951.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.2126434589999917,
+    "cputime": 0.411011,
+    "memory": 9842688.0,
+    "pressure-cpu-some": 0.000162
+   },
+   "window": "search"
+  },
+  {
+   "round": 5,
+   "label": "persistent k4",
+   "exitcode": 0,
+   "output": {
+    "k": "4",
+    "mode": "persistent",
+    "result": "5759896531965349797",
+    "ns_per_iter": "2.813754"
+   },
+   "counters": {
+    "instructions:u": 1260091945.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 282375646.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 13936.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 78981.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.026269882999713445,
+    "cputime": 0.065757,
+    "memory": 10354688.0,
+    "pressure-cpu-some": 7.4e-05
+   },
+   "window": "search"
+  },
+  {
+   "round": 5,
+   "label": "owned k4",
+   "exitcode": 0,
+   "output": {
+    "k": "4",
+    "mode": "owned",
+    "result": "5759896531965349797",
+    "ns_per_iter": "90.149075"
+   },
+   "counters": {
+    "instructions:u": 1540096654.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 9678052473.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 30157491.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 31151109.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.463330679000137,
+    "cputime": 1.750069,
+    "memory": 10358784.0,
+    "pressure-cpu-some": 0.003686
+   },
+   "window": "search"
+  },
+  {
+   "round": 5,
+   "label": "borrowed k4",
+   "exitcode": 0,
+   "output": {
+    "k": "4",
+    "mode": "borrowed",
+    "result": "5759896531965349797",
+    "ns_per_iter": "2.668272"
+   },
+   "counters": {
+    "instructions:u": 1040092509.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 281852119.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 12985.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 102565.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.025371800999892002,
+    "cputime": 0.064106,
+    "memory": 10330112.0,
+    "pressure-cpu-some": 8.3e-05
+   },
+   "window": "search"
+  },
+  {
+   "round": 5,
+   "label": "owned k1",
+   "exitcode": 0,
+   "output": {
+    "k": "1",
+    "mode": "owned",
+    "result": "6518037795897643897",
+    "ns_per_iter": "8.212145"
+   },
+   "counters": {
+    "instructions:u": 385024145.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 230161072.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 3196.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 17721.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.05296569899974202,
+    "cputime": 0.052487,
+    "memory": 9519104.0,
+    "pressure-cpu-some": 0.006198
+   },
+   "window": "search"
+  },
+  {
+   "round": 5,
+   "label": "persistent k1",
+   "exitcode": 0,
+   "output": {
+    "k": "1",
+    "mode": "persistent",
+    "result": "6518037795897643897",
+    "ns_per_iter": "2.588337"
+   },
+   "counters": {
+    "instructions:u": 315023346.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 70382793.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 2828.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 7482.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.024871909000012238,
+    "cputime": 0.024427,
+    "memory": 9674752.0,
+    "pressure-cpu-some": 0.005899
+   },
+   "window": "search"
+  },
+  {
+   "round": 5,
+   "label": "persistent k2",
+   "exitcode": 0,
+   "output": {
+    "k": "2",
+    "mode": "persistent",
+    "result": "14395499092216299864",
+    "ns_per_iter": "2.583739"
+   },
+   "counters": {
+    "instructions:u": 630054392.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 140947446.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 8170.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 20055.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.02502086100002998,
+    "cputime": 0.037648,
+    "memory": 9814016.0,
+    "pressure-cpu-some": 0.000153
+   },
+   "window": "search"
+  },
+  {
+   "round": 6,
+   "label": "borrowed k4",
+   "exitcode": 0,
+   "output": {
+    "k": "4",
+    "mode": "borrowed",
+    "result": "5759896531965349797",
+    "ns_per_iter": "3.821575"
+   },
+   "counters": {
+    "instructions:u": 1040092930.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 304100482.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 13662.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 2312527.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.06396775099983643,
+    "cputime": 0.074451,
+    "memory": 10313728.0,
+    "pressure-cpu-some": 0.00188
+   },
+   "window": "search"
+  },
+  {
+   "round": 6,
+   "label": "owned k1",
+   "exitcode": 0,
+   "output": {
+    "k": "1",
+    "mode": "owned",
+    "result": "6518037795897643897",
+    "ns_per_iter": "8.189414"
+   },
+   "counters": {
+    "instructions:u": 385024150.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 230144131.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 3116.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 16358.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.05319007200023407,
+    "cputime": 0.052732,
+    "memory": 9519104.0,
+    "pressure-cpu-some": 0.006177
+   },
+   "window": "search"
+  },
+  {
+   "round": 6,
+   "label": "owned k2",
+   "exitcode": 0,
+   "output": {
+    "k": "2",
+    "mode": "owned",
+    "result": "14395499092216299864",
+    "ns_per_iter": "45.432031"
+   },
+   "counters": {
+    "instructions:u": 770056551.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 2542533527.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 15238774.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 15465114.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.2396082719997139,
+    "cputime": 0.463915,
+    "memory": 9883648.0,
+    "pressure-cpu-some": 0.000235
+   },
+   "window": "search"
+  },
+  {
+   "round": 6,
+   "label": "persistent k2",
+   "exitcode": 0,
+   "output": {
+    "k": "2",
+    "mode": "persistent",
+    "result": "14395499092216299864",
+    "ns_per_iter": "2.604117"
+   },
+   "counters": {
+    "instructions:u": 630054927.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 141101787.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 8400.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 22133.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.024483747999966,
+    "cputime": 0.037126,
+    "memory": 9842688.0,
+    "pressure-cpu-some": 0.000181
+   },
+   "window": "search"
+  },
+  {
+   "round": 6,
+   "label": "persistent k4",
+   "exitcode": 0,
+   "output": {
+    "k": "4",
+    "mode": "persistent",
+    "result": "5759896531965349797",
+    "ns_per_iter": "3.961555"
+   },
+   "counters": {
+    "instructions:u": 1260092161.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 301610319.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 16760.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 1523500.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.032515653999780625,
+    "cputime": 0.071447,
+    "memory": 10338304.0,
+    "pressure-cpu-some": 0.002574
+   },
+   "window": "search"
+  },
+  {
+   "round": 6,
+   "label": "borrowed k2",
+   "exitcode": 0,
+   "output": {
+    "k": "2",
+    "mode": "borrowed",
+    "result": "14395499092216299864",
+    "ns_per_iter": "2.592652"
+   },
+   "counters": {
+    "instructions:u": 520055727.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 140616816.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 7470.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 12133.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.02469548599992777,
+    "cputime": 0.037293,
+    "memory": 9818112.0,
+    "pressure-cpu-some": 0.000141
+   },
+   "window": "search"
+  },
+  {
+   "round": 6,
+   "label": "persistent k1",
+   "exitcode": 0,
+   "output": {
+    "k": "1",
+    "mode": "persistent",
+    "result": "6518037795897643897",
+    "ns_per_iter": "2.675534"
+   },
+   "counters": {
+    "instructions:u": 315026463.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 70446919.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 5595.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 8889.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.05110664600033488,
+    "cputime": 0.036152,
+    "memory": 9568256.0,
+    "pressure-cpu-some": 0.001547
+   },
+   "window": "search"
+  },
+  {
+   "round": 6,
+   "label": "owned k4",
+   "exitcode": 0,
+   "output": {
+    "k": "4",
+    "mode": "owned",
+    "result": "5759896531965349797",
+    "ns_per_iter": "84.876256"
+   },
+   "counters": {
+    "instructions:u": 1540096510.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 9339748780.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 24252338.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 24890556.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.43620237799996175,
+    "cputime": 1.690894,
+    "memory": 10354688.0,
+    "pressure-cpu-some": 0.001223
+   },
+   "window": "search"
+  },
+  {
+   "round": 6,
+   "label": "borrowed k1",
+   "exitcode": 0,
+   "output": {
+    "k": "1",
+    "mode": "borrowed",
+    "result": "6518037795897643897",
+    "ns_per_iter": "2.596665"
+   },
+   "counters": {
+    "instructions:u": 260024127.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 70332290.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 3748.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 9284.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.02483965800001897,
+    "cputime": 0.024335,
+    "memory": 9576448.0,
+    "pressure-cpu-some": 0.006275
+   },
+   "window": "search"
+  },
+  {
+   "round": 7,
+   "label": "persistent k2",
+   "exitcode": 0,
+   "output": {
+    "k": "2",
+    "mode": "persistent",
+    "result": "14395499092216299864",
+    "ns_per_iter": "2.708807"
+   },
+   "counters": {
+    "instructions:u": 630055022.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 140951931.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 10754.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 18042.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.0583752640000057,
+    "cputime": 0.044304,
+    "memory": 9830400.0,
+    "pressure-cpu-some": 0.000187
+   },
+   "window": "search"
+  },
+  {
+   "round": 7,
+   "label": "persistent k1",
+   "exitcode": 0,
+   "output": {
+    "k": "1",
+    "mode": "persistent",
+    "result": "6518037795897643897",
+    "ns_per_iter": "2.693918"
+   },
+   "counters": {
+    "instructions:u": 315023346.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 70407300.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 4772.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 10497.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.025694108000152482,
+    "cputime": 0.02512,
+    "memory": 9490432.0,
+    "pressure-cpu-some": 0.005583
+   },
+   "window": "search"
+  },
+  {
+   "round": 7,
+   "label": "owned k2",
+   "exitcode": 0,
+   "output": {
+    "k": "2",
+    "mode": "owned",
+    "result": "14395499092216299864",
+    "ns_per_iter": "40.733377"
+   },
+   "counters": {
+    "instructions:u": 770055952.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 2283306563.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 12249384.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 12603288.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.21705544299993562,
+    "cputime": 0.420173,
+    "memory": 9834496.0,
+    "pressure-cpu-some": 0.000273
+   },
+   "window": "search"
+  },
+  {
+   "round": 7,
+   "label": "borrowed k1",
+   "exitcode": 0,
+   "output": {
+    "k": "1",
+    "mode": "borrowed",
+    "result": "6518037795897643897",
+    "ns_per_iter": "2.585250"
+   },
+   "counters": {
+    "instructions:u": 260024128.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 70258755.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 3790.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 8671.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.024627529000099457,
+    "cputime": 0.02415,
+    "memory": 9449472.0,
+    "pressure-cpu-some": 0.006459
+   },
+   "window": "search"
+  },
+  {
+   "round": 7,
+   "label": "borrowed k2",
+   "exitcode": 0,
+   "output": {
+    "k": "2",
+    "mode": "borrowed",
+    "result": "14395499092216299864",
+    "ns_per_iter": "2.544062"
+   },
+   "counters": {
+    "instructions:u": 520055232.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 140678025.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 7956.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 19407.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.025067607999972097,
+    "cputime": 0.037677,
+    "memory": 9830400.0,
+    "pressure-cpu-some": 7.9e-05
+   },
+   "window": "search"
+  },
+  {
+   "round": 7,
+   "label": "owned k1",
+   "exitcode": 0,
+   "output": {
+    "k": "1",
+    "mode": "owned",
+    "result": "6518037795897643897",
+    "ns_per_iter": "8.236579"
+   },
+   "counters": {
+    "instructions:u": 385024156.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 230208550.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 4100.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 23088.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.05300012399993648,
+    "cputime": 0.052508,
+    "memory": 9572352.0,
+    "pressure-cpu-some": 0.006319
+   },
+   "window": "search"
+  },
+  {
+   "round": 7,
+   "label": "persistent k4",
+   "exitcode": 0,
+   "output": {
+    "k": "4",
+    "mode": "persistent",
+    "result": "5759896531965349797",
+    "ns_per_iter": "2.796636"
+   },
+   "counters": {
+    "instructions:u": 1260095592.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 283075994.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 14920.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 116389.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.054893001000436925,
+    "cputime": 0.072342,
+    "memory": 10084352.0,
+    "pressure-cpu-some": 9.5e-05
+   },
+   "window": "search"
+  },
+  {
+   "round": 7,
+   "label": "owned k4",
+   "exitcode": 0,
+   "output": {
+    "k": "4",
+    "mode": "owned",
+    "result": "5759896531965349797",
+    "ns_per_iter": "89.687190"
+   },
+   "counters": {
+    "instructions:u": 1540096358.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 9476265673.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 27040362.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 28023366.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.4612134489998425,
+    "cputime": 1.716445,
+    "memory": 10354688.0,
+    "pressure-cpu-some": 0.000754
+   },
+   "window": "search"
+  },
+  {
+   "round": 7,
+   "label": "borrowed k4",
+   "exitcode": 0,
+   "output": {
+    "k": "4",
+    "mode": "borrowed",
+    "result": "5759896531965349797",
+    "ns_per_iter": "2.943130"
+   },
+   "counters": {
+    "instructions:u": 1040093327.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 292873266.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 12715.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 1182291.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.026677460999962932,
+    "cputime": 0.067405,
+    "memory": 10137600.0,
+    "pressure-cpu-some": 4.9e-05
+   },
+   "window": "search"
+  },
+  {
+   "round": 8,
+   "label": "owned k1",
+   "exitcode": 0,
+   "output": {
+    "k": "1",
+    "mode": "owned",
+    "result": "6518037795897643897",
+    "ns_per_iter": "8.200016"
+   },
+   "counters": {
+    "instructions:u": 385023281.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 230192037.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 4793.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 22493.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.07382215200004794,
+    "cputime": 0.058351,
+    "memory": 9510912.0,
+    "pressure-cpu-some": 0.000543
+   },
+   "window": "search"
+  },
+  {
+   "round": 8,
+   "label": "borrowed k2",
+   "exitcode": 0,
+   "output": {
+    "k": "2",
+    "mode": "borrowed",
+    "result": "14395499092216299864",
+    "ns_per_iter": "2.560846"
+   },
+   "counters": {
+    "instructions:u": 520055729.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 140770957.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 8726.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 24067.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.024601789999906032,
+    "cputime": 0.037165,
+    "memory": 9814016.0,
+    "pressure-cpu-some": 0.000115
+   },
+   "window": "search"
+  },
+  {
+   "round": 8,
+   "label": "borrowed k4",
+   "exitcode": 0,
+   "output": {
+    "k": "4",
+    "mode": "borrowed",
+    "result": "5759896531965349797",
+    "ns_per_iter": "3.256869"
+   },
+   "counters": {
+    "instructions:u": 1040093154.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 343240974.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 11518.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 6185221.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.029559491999862075,
+    "cputime": 0.076914,
+    "memory": 10338304.0,
+    "pressure-cpu-some": 8.7e-05
+   },
+   "window": "search"
+  },
+  {
+   "round": 8,
+   "label": "borrowed k1",
+   "exitcode": 0,
+   "output": {
+    "k": "1",
+    "mode": "borrowed",
+    "result": "6518037795897643897",
+    "ns_per_iter": "2.579509"
+   },
+   "counters": {
+    "instructions:u": 260024126.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 70330971.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 3888.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 15442.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.024850219000200013,
+    "cputime": 0.024348,
+    "memory": 9564160.0,
+    "pressure-cpu-some": 0.006229
+   },
+   "window": "search"
+  },
+  {
+   "round": 8,
+   "label": "owned k2",
+   "exitcode": 0,
+   "output": {
+    "k": "2",
+    "mode": "owned",
+    "result": "14395499092216299864",
+    "ns_per_iter": "46.431334"
+   },
+   "counters": {
+    "instructions:u": 770056075.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 2600184598.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 17692761.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 18018945.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.24397003199965184,
+    "cputime": 0.474552,
+    "memory": 9818112.0,
+    "pressure-cpu-some": 0.000791
+   },
+   "window": "search"
+  },
+  {
+   "round": 8,
+   "label": "persistent k1",
+   "exitcode": 0,
+   "output": {
+    "k": "1",
+    "mode": "persistent",
+    "result": "6518037795897643897",
+    "ns_per_iter": "2.635386"
+   },
+   "counters": {
+    "instructions:u": 315023343.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 70449726.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 3617.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 10024.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.025077515999782918,
+    "cputime": 0.024575,
+    "memory": 9510912.0,
+    "pressure-cpu-some": 0.006054
+   },
+   "window": "search"
+  },
+  {
+   "round": 8,
+   "label": "persistent k4",
+   "exitcode": 0,
+   "output": {
+    "k": "4",
+    "mode": "persistent",
+    "result": "5759896531965349797",
+    "ns_per_iter": "2.751365"
+   },
+   "counters": {
+    "instructions:u": 1260096463.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 283440779.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 15079.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 179231.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.050062528000125894,
+    "cputime": 0.075523,
+    "memory": 10084352.0,
+    "pressure-cpu-some": 0.0001
+   },
+   "window": "search"
+  },
+  {
+   "round": 8,
+   "label": "persistent k2",
+   "exitcode": 0,
+   "output": {
+    "k": "2",
+    "mode": "persistent",
+    "result": "14395499092216299864",
+    "ns_per_iter": "2.698457"
+   },
+   "counters": {
+    "instructions:u": 630054657.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 140845512.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 8290.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 13906.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.025560827000390418,
+    "cputime": 0.03839,
+    "memory": 9830400.0,
+    "pressure-cpu-some": 0.000159
+   },
+   "window": "search"
+  },
+  {
+   "round": 8,
+   "label": "owned k4",
+   "exitcode": 0,
+   "output": {
+    "k": "4",
+    "mode": "owned",
+    "result": "5759896531965349797",
+    "ns_per_iter": "85.564740"
+   },
+   "counters": {
+    "instructions:u": 1540096637.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 9353192018.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 24394776.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 25261723.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.4409910519998448,
+    "cputime": 1.702372,
+    "memory": 10100736.0,
+    "pressure-cpu-some": 0.000685
+   },
+   "window": "search"
+  },
+  {
+   "round": 9,
+   "label": "owned k1",
+   "exitcode": 0,
+   "output": {
+    "k": "1",
+    "mode": "owned",
+    "result": "6518037795897643897",
+    "ns_per_iter": "8.230680"
+   },
+   "counters": {
+    "instructions:u": 385027317.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 230209796.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 5138.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 51838.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.0778701189997264,
+    "cputime": 0.058813,
+    "memory": 9609216.0,
+    "pressure-cpu-some": 0.001947
+   },
+   "window": "search"
+  },
+  {
+   "round": 9,
+   "label": "borrowed k2",
+   "exitcode": 0,
+   "output": {
+    "k": "2",
+    "mode": "borrowed",
+    "result": "14395499092216299864",
+    "ns_per_iter": "2.567881"
+   },
+   "counters": {
+    "instructions:u": 520055759.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 140608022.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 8094.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 13124.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.024596901000222715,
+    "cputime": 0.037203,
+    "memory": 9822208.0,
+    "pressure-cpu-some": 8.7e-05
+   },
+   "window": "search"
+  },
+  {
+   "round": 9,
+   "label": "persistent k4",
+   "exitcode": 0,
+   "output": {
+    "k": "4",
+    "mode": "persistent",
+    "result": "5759896531965349797",
+    "ns_per_iter": "3.499330"
+   },
+   "counters": {
+    "instructions:u": 1260092374.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 281592299.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 14985.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 28590.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.030694169999605947,
+    "cputime": 0.06739,
+    "memory": 10338304.0,
+    "pressure-cpu-some": 0.000834
+   },
+   "window": "search"
+  },
+  {
+   "round": 9,
+   "label": "borrowed k4",
+   "exitcode": 0,
+   "output": {
+    "k": "4",
+    "mode": "borrowed",
+    "result": "5759896531965349797",
+    "ns_per_iter": "2.692171"
+   },
+   "counters": {
+    "instructions:u": 1040093276.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 281088184.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 13944.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 28977.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.02687906200026191,
+    "cputime": 0.065727,
+    "memory": 10338304.0,
+    "pressure-cpu-some": 0.000144
+   },
+   "window": "search"
+  },
+  {
+   "round": 9,
+   "label": "persistent k1",
+   "exitcode": 0,
+   "output": {
+    "k": "1",
+    "mode": "persistent",
+    "result": "6518037795897643897",
+    "ns_per_iter": "2.580591"
+   },
+   "counters": {
+    "instructions:u": 315023343.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 70374367.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 2829.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 7190.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.024863263000042934,
+    "cputime": 0.024318,
+    "memory": 9678848.0,
+    "pressure-cpu-some": 0.005873
+   },
+   "window": "search"
+  },
+  {
+   "round": 9,
+   "label": "owned k2",
+   "exitcode": 0,
+   "output": {
+    "k": "2",
+    "mode": "owned",
+    "result": "14395499092216299864",
+    "ns_per_iter": "46.073297"
+   },
+   "counters": {
+    "instructions:u": 770056517.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 2574686246.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 18064498.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 18253786.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.24223479200009024,
+    "cputime": 0.469454,
+    "memory": 9809920.0,
+    "pressure-cpu-some": 0.000353
+   },
+   "window": "search"
+  },
+  {
+   "round": 9,
+   "label": "borrowed k1",
+   "exitcode": 0,
+   "output": {
+    "k": "1",
+    "mode": "borrowed",
+    "result": "6518037795897643897",
+    "ns_per_iter": "2.631912"
+   },
+   "counters": {
+    "instructions:u": 260027250.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 70608484.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 5269.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 6809.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.05408014899967384,
+    "cputime": 0.030763,
+    "memory": 9646080.0,
+    "pressure-cpu-some": 0.001997
+   },
+   "window": "search"
+  },
+  {
+   "round": 9,
+   "label": "owned k4",
+   "exitcode": 0,
+   "output": {
+    "k": "4",
+    "mode": "owned",
+    "result": "5759896531965349797",
+    "ns_per_iter": "92.408192"
+   },
+   "counters": {
+    "instructions:u": 1540096816.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 9987262223.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 30120883.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 31406247.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.4754963140003383,
+    "cputime": 1.80184,
+    "memory": 10358784.0,
+    "pressure-cpu-some": 0.000718
+   },
+   "window": "search"
+  },
+  {
+   "round": 9,
+   "label": "persistent k2",
+   "exitcode": 0,
+   "output": {
+    "k": "2",
+    "mode": "persistent",
+    "result": "14395499092216299864",
+    "ns_per_iter": "2.596761"
+   },
+   "counters": {
+    "instructions:u": 630054402.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 140871099.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 8166.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 15848.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.025117521000083798,
+    "cputime": 0.037792,
+    "memory": 9822208.0,
+    "pressure-cpu-some": 0.000175
+   },
+   "window": "search"
+  },
+  {
+   "round": 10,
+   "label": "borrowed k1",
+   "exitcode": 0,
+   "output": {
+    "k": "1",
+    "mode": "borrowed",
+    "result": "6518037795897643897",
+    "ns_per_iter": "2.572497"
+   },
+   "counters": {
+    "instructions:u": 260027248.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 70289234.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 4537.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 6209.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.05760043300006146,
+    "cputime": 0.031077,
+    "memory": 9625600.0,
+    "pressure-cpu-some": 0.001958
+   },
+   "window": "search"
+  },
+  {
+   "round": 10,
+   "label": "owned k1",
+   "exitcode": 0,
+   "output": {
+    "k": "1",
+    "mode": "owned",
+    "result": "6518037795897643897",
+    "ns_per_iter": "8.193133"
+   },
+   "counters": {
+    "instructions:u": 385024151.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 230172030.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 3427.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 18484.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.05280761200037887,
+    "cputime": 0.052108,
+    "memory": 9678848.0,
+    "pressure-cpu-some": 0.006488
+   },
+   "window": "search"
+  },
+  {
+   "round": 10,
+   "label": "persistent k4",
+   "exitcode": 0,
+   "output": {
+    "k": "4",
+    "mode": "persistent",
+    "result": "5759896531965349797",
+    "ns_per_iter": "2.903543"
+   },
+   "counters": {
+    "instructions:u": 1260092056.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 291186272.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 12463.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 637493.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.026991763999831164,
+    "cputime": 0.066779,
+    "memory": 10338304.0,
+    "pressure-cpu-some": 8.5e-05
+   },
+   "window": "search"
+  },
+  {
+   "round": 10,
+   "label": "owned k2",
+   "exitcode": 0,
+   "output": {
+    "k": "2",
+    "mode": "owned",
+    "result": "14395499092216299864",
+    "ns_per_iter": "40.290420"
+   },
+   "counters": {
+    "instructions:u": 770056433.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 2258488295.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 12080365.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 12430643.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.21329791299967837,
+    "cputime": 0.412606,
+    "memory": 9838592.0,
+    "pressure-cpu-some": 0.00019
+   },
+   "window": "search"
+  },
+  {
+   "round": 10,
+   "label": "borrowed k4",
+   "exitcode": 0,
+   "output": {
+    "k": "4",
+    "mode": "borrowed",
+    "result": "5759896531965349797",
+    "ns_per_iter": "3.901005"
+   },
+   "counters": {
+    "instructions:u": 1040093035.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 303628779.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 13026.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 2216192.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.03189869000016188,
+    "cputime": 0.06938,
+    "memory": 10141696.0,
+    "pressure-cpu-some": 0.000927
+   },
+   "window": "search"
+  },
+  {
+   "round": 10,
+   "label": "owned k4",
+   "exitcode": 0,
+   "output": {
+    "k": "4",
+    "mode": "owned",
+    "result": "5759896531965349797",
+    "ns_per_iter": "85.061061"
+   },
+   "counters": {
+    "instructions:u": 1540096435.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 9347767717.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 24354476.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 25716685.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.43748393299983945,
+    "cputime": 1.689373,
+    "memory": 10350592.0,
+    "pressure-cpu-some": 0.000661
+   },
+   "window": "search"
+  },
+  {
+   "round": 10,
+   "label": "persistent k1",
+   "exitcode": 0,
+   "output": {
+    "k": "1",
+    "mode": "persistent",
+    "result": "6518037795897643897",
+    "ns_per_iter": "2.564465"
+   },
+   "counters": {
+    "instructions:u": 315038035.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 70449769.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 3576.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 6932.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.02504763000024468,
+    "cputime": 0.024577,
+    "memory": 9576448.0,
+    "pressure-cpu-some": 0.001372
+   },
+   "window": "search"
+  },
+  {
+   "round": 10,
+   "label": "borrowed k2",
+   "exitcode": 0,
+   "output": {
+    "k": "2",
+    "mode": "borrowed",
+    "result": "14395499092216299864",
+    "ns_per_iter": "2.603536"
+   },
+   "counters": {
+    "instructions:u": 520055239.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 140760494.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 9239.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 17453.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.025735957000051712,
+    "cputime": 0.03835,
+    "memory": 9818112.0,
+    "pressure-cpu-some": 0.00026
+   },
+   "window": "search"
+  },
+  {
+   "round": 10,
+   "label": "persistent k2",
+   "exitcode": 0,
+   "output": {
+    "k": "2",
+    "mode": "persistent",
+    "result": "14395499092216299864",
+    "ns_per_iter": "2.597579"
+   },
+   "counters": {
+    "instructions:u": 630054284.0,
+    "running:instructions:u": 100.0,
+    "cycles:u": 140979506.0,
+    "running:cycles:u": 100.0,
+    "cache-misses:u": 7534.0,
+    "running:cache-misses:u": 100.0,
+    "L1-dcache-load-misses:u": 19536.0,
+    "running:L1-dcache-load-misses:u": 100.0
+   },
+   "executor": {
+    "walltime": 0.024985863999972935,
+    "cputime": 0.037744,
+    "memory": 9830400.0,
+    "pressure-cpu-some": 0.000138
+   },
+   "window": "search"
+  }
+ ],
+ "idle": [
+  {
+   "time": "2026-12-19T01:45:58+00:00",
+   "checked": true,
+   "load1": 0.91552734375,
+   "busy": 0.0,
+   "steal": 0.0,
+   "processes": []
+  },
+  {
+   "time": "2026-12-19T01:46:01+00:00",
+   "checked": true,
+   "load1": 0.841796875,
+   "busy": 0.01,
+   "steal": 0.0,
+   "processes": []
+  },
+  {
+   "time": "2026-12-19T01:46:04+00:00",
+   "checked": true,
+   "load1": 0.841796875,
+   "busy": 0.01,
+   "steal": 0.0,
+   "processes": []
+  },
+  {
+   "time": "2026-12-19T01:46:07+00:00",
+   "checked": true,
+   "load1": 0.9345703125,
+   "busy": 0.01,
+   "steal": 0.0,
+   "processes": []
+  },
+  {
+   "time": "2026-12-19T01:46:11+00:00",
+   "checked": true,
+   "load1": 0.9345703125,
+   "busy": 0.0,
+   "steal": 0.0,
+   "processes": []
+  },
+  {
+   "time": "2026-12-19T01:46:14+00:00",
+   "checked": true,
+   "load1": 1.02001953125,
+   "busy": 0.010025062656641603,
+   "steal": 0.0,
+   "processes": []
+  },
+  {
+   "time": "2026-12-19T01:46:17+00:00",
+   "checked": true,
+   "load1": 0.93798828125,
+   "busy": 0.0,
+   "steal": 0.0,
+   "processes": []
+  },
+  {
+   "time": "2026-12-19T01:46:20+00:00",
+   "checked": true,
+   "load1": 0.93798828125,
+   "busy": 0.029776674937965257,
+   "steal": 0.0,
+   "processes": []
+  },
+  {
+   "time": "2026-12-19T01:46:23+00:00",
+   "checked": true,
+   "load1": 0.943359375,
+   "busy": 0.019950124688279305,
+   "steal": 0.0,
+   "processes": []
+  },
+  {
+   "time": "2026-12-19T01:46:26+00:00",
+   "checked": true,
+   "load1": 0.943359375,
+   "busy": 0.01,
+   "steal": 0.0,
+   "processes": []
+  }
+ ]
+}

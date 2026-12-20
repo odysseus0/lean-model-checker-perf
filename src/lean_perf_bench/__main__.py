@@ -180,7 +180,7 @@ def main(argv: list[str] | None = None) -> int:
         failed += v.status == "FAIL"
         print(f"{v.status:7} {cid}: {v.detail}")
     for rid, r in Receipts.load(root / "receipts.toml").receipts.items():
-        rv = receipts.check(root / "results" / "receipts" / f"{rid}.txt", r)
+        rv = receipts.check(root / "results" / "receipts" / f"{rid}.txt", r, root=root)
         failed += rv.status == "FAIL"
         print(f"{rv.status:7} receipt {rid}: {rv.detail}")
     return 1 if failed else 0

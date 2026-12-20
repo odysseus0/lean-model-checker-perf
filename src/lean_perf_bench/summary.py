@@ -47,17 +47,17 @@ def counter(run: Run, name: str) -> float | None:
     return None
 
 
-def metrics(run: Run, variant: Variant, experiment: Experiment) -> dict[str, float | None]:
+def metrics(run: Run, variant: Variant, experiment: Experiment) -> dict[str, float | str | None]:
     n = units(run, variant, experiment)
     ns = next((float(run.output[k]) for k in TIMERS if k in run.output), None)
     if ns is None and "walltime" in run.executor:
         ns = float(run.executor["walltime"]) * 1e9 / n
-    row: dict[str, float | None] = {"ns": ns}
+    row: dict[str, float | str | None] = {"ns": ns}
     for name in COUNTER_NAMES:
         v = counter(run, name)
         row[name] = None if v is None else v / n
     ins, cyc = row["instructions"], row["cycles"]
-    row["ipc"] = ins / cyc if ins is not None and cyc else None
+    row["ipc"] = ins / cyc if isinstance(ins, float) and isinstance(cyc, float) and cyc else None
     mab, busy = counter(run, "mab"), counter(run, "mab_busy")
     row["mlp"] = mab / busy if mab is not None and busy else None
     row |= topdown(run)
@@ -164,7 +164,8 @@ def clock(calibration: pl.DataFrame | None) -> float | None:
     ratios = (
         calibration.select(pl.col("cycles") / pl.col("ns")).to_series().drop_nulls().drop_nans()
     )
-    return float(ratios.max()) if len(ratios) else None
+    top = ratios.max()
+    return float(top) if isinstance(top, int | float) else None
 
 
 def over_clock(df: pl.DataFrame, ghz: float, slack: float = 1.05) -> int:

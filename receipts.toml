@@ -1,6 +1,6 @@
 [receipts.one_field_raw]
 claim = "PackedState.setPc compiles to a function of three uint64_t to a uint64_t, with no object"
-memo = "section 1, the mechanism"
+section = "Waiting on memory, Structures live on the heap"
 kind = "c"
 module = "Layout"
 select = ["lp_bench_PackedState_setPc"]
@@ -13,7 +13,7 @@ CHECK-NEXT: }
 
 [receipts.two_fields_boxed]
 claim = "A structure with two UInt64 fields is a heap object: setPc takes and returns a lean_object*, reads its fields from the heap, and allocates a new one unless the old is unshared"
-memo = "section 1, the mechanism"
+section = "Waiting on memory, Structures live on the heap"
 kind = "c"
 module = "Layout"
 select = ["lp_bench_PackedStatePair_setPc"]
@@ -26,7 +26,7 @@ CHECK: lean_alloc_ctor(0, 0, 16)
 
 [receipts.bounds_check_nat]
 claim = "A bounds check written as if h : o.toNat + 8 ≤ b.size calls the runtime's arbitrary-precision arithmetic three times"
-memo = "section 1, where you see it"
+section = "Changing the data costs one proof"
 kind = "c"
 module = "Layout"
 select = ["lp_bench_readChecked"]
@@ -41,7 +41,7 @@ CHECK: if (
 
 [receipts.bounds_proof_no_branch]
 claim = "The read that takes the bound as a proof emits no branch and no arithmetic on Nat"
-memo = "section 1, where you see it"
+section = "Changing the data costs one proof"
 kind = "c"
 module = "Layout"
 select = ["lp_bench_rd"]
@@ -55,32 +55,42 @@ CHECK: return
 '''
 
 [receipts.stray_reference_ir]
-claim = "With the record still live, its decrement comes after the insert, so the table is shared during it"
-memo = "section 2, where you see it"
+claim = "With the record still live, table is projected and incremented without releasing the record before ByteArray.usetUInt64LE, so the table is shared during the write"
+section = "An update that copies"
 kind = "ir"
 dir = "lean/proved"
 module = "PackedProvedShared"
-select = ["expand\\._redArg"]
+select = ["expand"]
 check = '''
-CHECK-LABEL: def expand._redArg
-CHECK: ByteArray.usetUInt64LE
+CHECK-LABEL: def expand (x_1 : u64) (x_2 : u64) (x_3 : u64) (x_4 : obj)
+CHECK: UInt64.sub x_1
+CHECK: let [[TBL:x_[0-9]+]] : obj := proj[0] x_4;
+CHECK-NEXT: inc [[TBL]];
+CHECK-NOT: dec x_4;
+CHECK-NEXT: let [[DATA:x_[0-9]+]] : obj := proj[0] [[TBL]];
+CHECK: ByteArray.usetUInt64LE [[DATA]]
 '''
 
 [receipts.destructured_ir]
-claim = "Destructured first, the record is released before the insert"
-memo = "section 2, the idiomatic fix"
+claim = "Destructured first, the record is released with dec before ByteArray.usetUInt64LE, so the table updates in place"
+section = "An update that copies"
 kind = "ir"
 dir = "lean/proved"
-module = "PackedProved"
-select = ["expand\\._redArg"]
+module = "PackedProvedInPlace"
+select = ["expand"]
 check = '''
-CHECK-LABEL: def expand._redArg
-CHECK: ByteArray.usetUInt64LE
+CHECK-LABEL: def expand (x_1 : u64) (x_2 : u64) (x_3 : u64) (x_4 : obj)
+CHECK: UInt64.sub x_1
+CHECK: let [[TBL:x_[0-9]+]] : obj := proj[0] x_4;
+CHECK-NEXT: inc [[TBL]];
+CHECK: dec x_4;
+CHECK-NEXT: let [[DATA:x_[0-9]+]] : obj := proj[0] [[TBL]];
+CHECK: ByteArray.usetUInt64LE [[DATA]]
 '''
 
 [receipts.closure_call]
 claim = "The generic loop calls the step through a closure"
-memo = "section 3, two costs"
+section = "A collection built only to be read once"
 kind = "c"
 module = "PackedGeneric"
 select = ["lp_bench_level"]
@@ -92,7 +102,7 @@ CHECK: lean_apply_1(v_step
 
 [receipts.specialisation_trace]
 claim = "The specialisation trace shows a copy of the loop made for this model"
-memo = "section 3, two costs"
+section = "A collection built only to be read once"
 kind = "trace"
 module = "PackedGenericSpec"
 option = "trace.Compiler.specialize.step"
@@ -104,7 +114,7 @@ CHECK: new: level._at_.bfs._at_.main.spec_{{[0-9]+}}.spec_{{[0-9]+}}: def level.
 
 [receipts.specialised_direct_call]
 claim = "The specialised copy calls the successor function directly"
-memo = "section 3, two costs"
+section = "A collection built only to be read once"
 kind = "c"
 module = "PackedGenericSpec"
 select = ["lp_bench_level___at___\\w*spec__\\d+", "lp_bench_successors", "lp_bench___private_Init_Data_Range_Basic_0__Std_Legacy_Range_forIn_x27_loop___at___00successors_spec__0___redArg"]
@@ -123,7 +133,7 @@ CHECK: goto _start;
 
 [receipts.forin_no_allocation]
 claim = "In the ForIn version's specialised loop no closure is called and no collection of successors is built: each successor goes as a uint64_t to the table's probe"
-memo = "section 3, the idiomatic fix"
+section = "A collection built only to be read once"
 kind = "c"
 module = "PackedGenericForIn"
 select = ["lp_bench_FLSuccs_loop___at___\\w*spec__\\d+", "lp_bench_level___at___\\w*spec__\\d+"]
@@ -135,26 +145,9 @@ CHECK-NOT: lp_bench_successors
 CHECK: lp_bench_probe(v_table_{{[0-9]+}}_, v_mask_{{[0-9]+}}_, v___x_{{[0-9]+}}_
 '''
 
-[receipts.pull_state_boxed]
-claim = "The pull iterator's state is a heap object allocated once a state, and a skip frees it and allocates another"
-memo = "section 3, Std.Iterators"
-kind = "c"
-module = "PackedGenericIter"
-select = ["lp_bench_WellFounded_opaqueFix\\w*___redArg", "lp_bench_level___at___\\w*spec__\\d+"]
-check = '''
-CHECK-LABEL: lp_bench_WellFounded_opaqueFix_u2083___at___{{.*}}___redArg(uint64_t
-CHECK-NOT: lean_apply
-CHECK: lean_del_object(
-CHECK: lean_alloc_ctor(0, 2, 8);
-CHECK: goto _start;
-CHECK-LABEL: lp_bench_level___at___
-CHECK: lean_alloc_ctor(0, 2, 8);
-CHECK: lp_bench_WellFounded_opaqueFix_u2083___at___{{.*}}___redArg(
-'''
-
 [receipts.tuple_loop_boxes]
-claim = "The steelman's for loops with let mut counters box the counters into a new tuple on every iteration"
-memo = "section 3, the loop's own state"
+claim = "The independent checker's for loops with let mut counters box the counters into a new tuple on every iteration"
+section = "Methods, Benchmark choice"
 kind = "c"
 dir = "steelman"
 module = "Peterson.Packed"
@@ -168,7 +161,7 @@ CHECK: goto _start;
 
 [receipts.recursive_loop_raw]
 claim = "Rewritten as tail-recursive functions, the counters stay uint64_t across iterations; they are boxed only once, on return"
-memo = "section 3, the loop's own state"
+section = "Methods, Benchmark choice"
 kind = "c"
 dir = "steelman/variants/loops"
 module = "Peterson.Packed"
@@ -184,7 +177,7 @@ CHECK: goto _start;
 
 [receipts.owned_counts]
 claim = "The owned loop increments and decrements the table's count; the borrowed one never touches it"
-memo = "section 5, a read can write"
+section = "Threads that write what they only read"
 kind = "ir"
 module = "SharedRead"
 select = ["loopOwned", "stepOwned", "loopBorrow", "stepBorrow"]
@@ -203,7 +196,7 @@ CHECK-NOT: dec x_1;
 
 [receipts.exclusive_rule]
 claim = "lean_is_exclusive is true only for a single-threaded object with count 1"
-memo = "section 5, note on exclusive"
+section = "Threads that write what they only read"
 kind = "source"
 file = "include/lean/lean.h"
 select = ["static inline bool lean_is_exclusive\\(", "static inline bool lean_is_st\\("]
@@ -219,7 +212,7 @@ CHECK-NEXT: return lean_internal_get_rc(o) > 0;
 
 [receipts.header]
 claim = "The object header is 8 bytes: an int m_rc and 32 bits of size, other and tag"
-memo = "section 1, note on the header"
+section = "Waiting on memory, Structures live on the heap"
 kind = "source"
 file = "include/lean/lean.h"
 select = ["int\\s+m_rc;", "m_cs_sz:16", "^\\s+unsigned m_other:8;", "m_tag:8", "\\} lean_object;"]
@@ -233,7 +226,7 @@ CHECK-NEXT: } lean_object;
 
 [receipts.small_nat]
 claim = "Nat values below 2^63 are packed into the pointer, larger ones are heap objects"
-memo = "section 1, the rule; section 5, the fix"
+section = "Waiting on memory, Unbox the array"
 kind = "source"
 file = "include/lean/lean.h"
 select = ["#define LEAN_MAX_SMALL_NAT", "static inline lean_obj_res lean_usize_to_nat\\("]
@@ -246,34 +239,9 @@ CHECK-NEXT: else
 CHECK-NEXT: return lean_big_usize_to_nat(n);
 '''
 
-[receipts.ir_struct_unused]
-claim = "The final IR declares an unboxed struct type, but no pass of the compiler builds one: outside its declaration, the formatter, the checker and the LLVM backend's panic, nothing names it"
-memo = "section 1, why a structure is boxed"
-kind = "search"
-file = "src/lean/Lean/Compiler"
-select = ["IRType\\.struct", "\\| struct\\b", "\\.struct\\b"]
-check = '''
-CHECK: matches:
-CHECK-NEXT: IR/Basic.lean:{{[0-9]+}}: | struct (leanTypeName : Option Name) (types : Array IRType) : IRType
-CHECK-NEXT: IR/Checker.lean:{{[0-9]+}}: | .struct _ tys | .union _ tys =>
-CHECK-NEXT: IR/EmitLLVM.lean:{{[0-9]+}}: | IRType.struct _ _ => panic! "not implemented yet"
-CHECK-NEXT: IR/Format.lean:{{[0-9]+}}: | IRType.struct _ tys =>
-CHECK-NOT: {{.}}
-'''
-
-[receipts.unbox_no_effect]
-claim = "The [unbox] attribute currently has no effect"
-memo = "section 1, why a structure is boxed"
-kind = "source"
-file = "src/lean/Lean/Compiler/IR/UnboxResult.lean"
-select = ["no effect"]
-check = '''
-CHECK: This attribute currently has no effect.
-'''
-
 [receipts.rust_bounds_free]
-claim = "The memo's Rust indexes its table by the slice's own length, so its release build has no bounds check in the search loop"
-memo = "One Rust"
+claim = "The bounds-check-free Rust indexes its table by the slice's own length, so its release build has no bounds check in the search loop"
+section = "Methods, The programs"
 kind = "asm"
 dir = "rust"
 module = "filtermc4"
@@ -286,7 +254,7 @@ CHECK: .cfi_endproc
 
 [receipts.rust_bounds_checked]
 claim = "Indexed with a separate mask field, the same loop keeps a bounds check (the check above bites)"
-memo = "One Rust"
+section = "Methods, The programs"
 kind = "asm"
 dir = "rust"
 module = "filtermc3"
@@ -296,38 +264,9 @@ CHECK-LABEL: _9filtermc34main:
 CHECK: panic_bounds_check
 '''
 
-[receipts.rust_parallel_bounds_free]
-claim = "The memo's threaded Rust has no bounds check in its expand or insert tasks"
-memo = "One Rust"
-kind = "asm"
-dir = "rust"
-module = "parallel3"
-select = ["\\w*rust_begin_short_backtraceNCNCNCNv\\w+9parallel34mains[34]_0\\w*"]
-check = '''
-CHECK-LABEL: rust_begin_short_backtraceNCNCNCNv{{.*}}9parallel34mains3_0
-CHECK-NOT: panic_bounds_check
-CHECK-LABEL: rust_begin_short_backtraceNCNCNCNv{{.*}}9parallel34mains4_0
-CHECK-NOT: panic_bounds_check
-CHECK: .cfi_endproc
-'''
-
-[receipts.rust_parallel_bounds_checked]
-claim = "Its predecessor, parallel2, keeps bounds checks in both tasks"
-memo = "One Rust"
-kind = "asm"
-dir = "rust"
-module = "parallel2"
-select = ["\\w*rust_begin_short_backtraceNCNCNCNv\\w+9parallel24mains[34]_0\\w*"]
-check = '''
-CHECK-LABEL: rust_begin_short_backtraceNCNCNCNv{{.*}}9parallel24mains3_0
-CHECK: panic_bounds_check
-CHECK-LABEL: rust_begin_short_backtraceNCNCNCNv{{.*}}9parallel24mains4_0
-CHECK: panic_bounds_check
-'''
-
 [receipts.pair_expand_boxed]
 claim = "In the timed PackedPair, the search step takes the state as a lean_object* and allocates a 16-byte object for every successor, where PackedU64 passes a bare uint64_t"
-memo = "opening and section 1"
+section = "Waiting on memory, Pack the state"
 kind = "c"
 module = "PackedPair"
 select = ["lp_bench_expand"]
@@ -339,7 +278,7 @@ CHECK: lean_alloc_ctor(0, 0, 16)
 
 [receipts.u64_expand_unboxed]
 claim = "In the timed PackedU64, the search step takes the state as a bare uint64_t and allocates no state object"
-memo = "opening and section 1"
+section = "Waiting on memory, Pack the state"
 kind = "c"
 module = "PackedU64"
 select = ["lp_bench_expand"]

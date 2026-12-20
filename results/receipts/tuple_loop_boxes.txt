@@ -1,6 +1,6 @@
 receipt: tuple_loop_boxes
-claim: The steelman's for loops with let mut counters box the counters into a new tuple on every iteration
-toolchain: Lean (version 4.38.0-nightly-2026-12-15, x86_64-unknown-linux-gnu, commit b39a7016bb6c2435f10d81686009ca94f11d9e0e, Release)
+claim: The independent checker's for loops with let mut counters box the counters into a new tuple on every iteration
+toolchain: Lean (version 4.38.0-nightly-2026-12-15, arm64-apple-darwin24.6.0, commit b39a7016bb6c2435f10d81686009ca94f11d9e0e, Release)
 source: steelman/Peterson/Packed.lean sha256 a240c2824ee139f01ade4b89906ec35053b4c49e13177e6f5bd60695533bfe82
 command: lake build +Peterson.Packed:c (in steelman; Lake release build)
 selected: \w*checkBFS_spec__\d+___redArg

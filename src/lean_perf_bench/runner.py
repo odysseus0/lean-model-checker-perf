@@ -6,6 +6,7 @@ import os
 from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Literal
 
 from lean_perf_bench.execute import Executor
 from lean_perf_bench.idle import wait_idle
@@ -29,7 +30,7 @@ def run(
     seed: int,
     rounds: int | None = None,
     idle: Callable[[], IdleCheck] | None = None,
-    windows: dict[str, str],
+    windows: dict[str, Literal["search", "process"]],
 ) -> Result:
     """Run the plan; before each round, `idle` waits for an idle machine (default wait_idle).
 

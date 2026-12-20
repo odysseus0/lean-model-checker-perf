@@ -1,14 +1,14 @@
 receipt: stray_reference_ir
-claim: With the record still live, its decrement comes after the insert, so the table is shared during it
-toolchain: Lean (version 4.38.0-nightly-2026-12-15, x86_64-unknown-linux-gnu, commit b39a7016bb6c2435f10d81686009ca94f11d9e0e, Release)
-source: lean/proved/PackedProvedShared.lean sha256 3fb7073bd4ff7eb952c091db043d64dbe7c4d089049a2bb63fa0c3c32868bfb7
+claim: With the record still live, table is projected and incremented without releasing the record before ByteArray.usetUInt64LE, so the table is shared during the write
+toolchain: Lean (version 4.38.0-nightly-2026-12-15, arm64-apple-darwin24.6.0, commit b39a7016bb6c2435f10d81686009ca94f11d9e0e, Release)
+source: lean/proved/PackedProvedShared.lean sha256 8f95728c1c9ad345526f843f7c93533cdea2c0f747b61832daed46cd35454e41
 command: lake env lean -Dtrace.compiler.ir.result=true PackedProvedShared.lean (in lean/proved)
-selected: expand\._redArg
-    def expand._redArg (x_1 : u64) (x_2 : u64) (x_3 : u64) (x_4 : obj) : obj :=
+selected: expand
+    def expand (x_1 : u64) (x_2 : u64) (x_3 : u64) (x_4 : obj) : obj :=
       block_1 (x_5 : obj) :=
         let x_6 : u64 := 1;
         let x_7 : u64 := UInt64.add x_3 x_6;
-        let x_8 : obj := expand._redArg x_1 x_2 x_7 x_5;
+        let x_8 : obj := expand x_1 x_2 x_7 x_5;
         ret x_8;
       block_2 (x_9 : obj) :=
         let x_10 : obj := proj[1] x_4;
@@ -107,7 +107,7 @@ selected: expand\._redArg
           dec x_4;
           jmp block_9 ◾ x_47;
       block_11 :=
-        let x_49 : obj := visit._redArg._closed_3;
+        let x_49 : obj := visit._closed_3;
         inc x_49;
         let x_50 : obj := panic._at_.expand.spec_0 x_49;
         jmp block_1 x_50;
@@ -148,22 +148,22 @@ selected: expand\._redArg
           dec x_4;
           jmp block_13 ◾ x_65;
       block_15 :=
-        let x_67 : obj := visit._redArg._closed_3;
+        let x_67 : obj := visit._closed_3;
         inc x_67;
         let x_68 : obj := panic._at_.expand.spec_0 x_67;
         jmp block_1 x_68;
       block_16 :=
-        let x_69 : obj := visit._redArg._closed_3;
+        let x_69 : obj := visit._closed_3;
         inc x_69;
         let x_70 : obj := panic._at_.expand.spec_0 x_69;
         jmp block_1 x_70;
       block_17 :=
-        let x_71 : obj := visit._redArg._closed_3;
+        let x_71 : obj := visit._closed_3;
         inc x_71;
         let x_72 : obj := panic._at_.expand.spec_0 x_71;
         jmp block_1 x_72;
       block_18 :=
-        let x_73 : obj := visit._redArg._closed_3;
+        let x_73 : obj := visit._closed_3;
         inc x_73;
         let x_74 : obj := panic._at_.expand.spec_0 x_73;
         jmp block_1 x_74;

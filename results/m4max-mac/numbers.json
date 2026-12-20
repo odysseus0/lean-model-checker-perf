@@ -9,15 +9,9 @@
  },
  "programs": {
   "climb": {
-   "summary": "The proved Lean checker after tuning: batches of 256 successors and a read-ahead pass before inserting, still proved",
+   "summary": "Unproved tuned Lean checker: batches of 256 successors, a read-ahead pass, and word-level bit tricks on the proved table",
    "sources": [
     "lean/climb/PackedProved.lean"
-   ]
-  },
-  "filtermc": {
-   "summary": "Rust as first written: each state packed into one 64-bit word, a flat open-addressing table of words, successors checked one at a time",
-   "sources": [
-    "rust/src/main.rs"
    ]
   },
   "filtermc2": {
@@ -43,10 +37,6 @@
   "headline": {
    "command": "nix run .#bench -- run headline && nix run .#bench -- check",
    "variants": {
-    "Rust": {
-     "program": "filtermc",
-     "name": "Rust as first written"
-    },
     "Rust ported": {
      "program": "filtermc2",
      "name": "Rust ported to Lean's design"
@@ -61,7 +51,7 @@
     },
     "climb 2": {
      "program": "climb",
-     "name": "proved Lean, tuned"
+     "name": "tuned Lean, word tricks"
     }
    }
   }
@@ -127,40 +117,6 @@
      "high": 36.8,
      "min": 35.3,
      "max": 38.0,
-     "n": 15
-    },
-    "multiplexed": {
-     "median": 0.0,
-     "low": 0.0,
-     "high": 0.0,
-     "min": 0.0,
-     "max": 0.0,
-     "n": 15
-    },
-    "states": {
-     "median": 1827936.0,
-     "low": 1827936.0,
-     "high": 1827936.0,
-     "min": 1827936.0,
-     "max": 1827936.0,
-     "n": 15
-    },
-    "transitions": {
-     "median": 6803688.0,
-     "low": 6803688.0,
-     "high": 6803688.0,
-     "min": 6803688.0,
-     "max": 6803688.0,
-     "n": 15
-    }
-   },
-   "Rust": {
-    "ns": {
-     "median": 69.5,
-     "low": 68.6,
-     "high": 72.4,
-     "min": 68.1,
-     "max": 74.7,
      "n": 15
     },
     "multiplexed": {
@@ -266,7 +222,7 @@
    "of": "climb 2",
    "to": "Rust ported",
    "exact": false,
-   "compares": "the tuned proved Lean against the plain Rust port, as wholes",
+   "compares": "the unproved tuned Lean (word tricks) against the bit-trick Rust port, as wholes",
    "stat": {
     "median": 1.0827007086614173,
     "low": 1.0550191282051282,

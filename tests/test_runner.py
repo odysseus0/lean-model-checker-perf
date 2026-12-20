@@ -26,7 +26,7 @@ def fake(
 
 EXPERIMENT = Experiment(
     title="t",
-    memo="m",
+    section="s",
     rounds=4,
     args=["6"],
     variants=[Variant(label="fast", program="fast"), Variant(label="slow", program="slow")],

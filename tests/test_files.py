@@ -3,11 +3,13 @@ from pathlib import Path
 
 import pytest
 
+from lean_perf_bench import receipts
 from lean_perf_bench.models import Claims, Config, Receipts
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = Config.load(ROOT / "experiments.toml")
 CLAIMS = Claims.load(ROOT / "claims.toml")
+RECEIPTS = Receipts.load(ROOT / "receipts.toml").receipts
 NAME_MAX = 34
 METRICS = {
     "ns",
@@ -46,13 +48,17 @@ def test_every_experiment_is_claimed():
     assert set(CONFIG.experiments) <= claimed
 
 
+def test_every_program_is_used_by_an_experiment():
+    used = {v.program for e in CONFIG.experiments.values() for v in e.variants}
+    unused = set(CONFIG.programs) - used
+    assert not unused, f"unused programs in experiments.toml: {sorted(unused)}"
+
+
 def test_programs_point_at_sources():
     for name, p in CONFIG.programs.items():
         d = ROOT / p.dir
         if p.kind == "cc":
             assert (d / p.target).is_file(), name
-        elif p.kind == "ir":
-            assert (d / f"{p.target}.lean").is_file(), name
         elif p.kind == "lake":
             assert any((d / f).is_file() for f in ("lakefile.lean", "lakefile.toml")), name
         else:
@@ -60,13 +66,34 @@ def test_programs_point_at_sources():
 
 
 def test_every_receipt_names_real_sources():
-    spec = Receipts.load(ROOT / "receipts.toml").receipts
-    for rid, r in spec.items():
+    for rid, r in RECEIPTS.items():
         if r.kind == "asm":
             assert (ROOT / r.dir / "src" / "bin" / f"{r.module}.rs").exists(), rid
-        elif r.kind not in ("source", "search"):
+        elif r.kind != "source":
             assert (ROOT / r.dir / (r.module.replace(".", "/") + ".lean")).exists(), rid
         assert (ROOT / "results" / "receipts" / f"{rid}.txt").exists(), rid
+
+
+def test_no_orphaned_receipt_files():
+    on_disk = {p.stem for p in (ROOT / "results" / "receipts").glob("*.txt")}
+    orphaned = on_disk - set(RECEIPTS)
+    assert not orphaned, f"orphaned receipts in results/receipts/: {sorted(orphaned)}"
+
+
+@pytest.mark.parametrize("rid", sorted(RECEIPTS))
+def test_committed_receipt_passes_filecheck_and_hash(rid: str):
+    verdict = receipts.check(ROOT / "results" / "receipts" / f"{rid}.txt", RECEIPTS[rid], root=ROOT)
+    assert verdict.status == "PASS", f"{rid}: {verdict.detail}"
+
+
+def test_no_unpinned_run_files():
+    for machine_dir in sorted((ROOT / "results").iterdir()):
+        if not machine_dir.is_dir() or machine_dir.name == "receipts":
+            continue
+        pinned = set(CLAIMS.runs.get(machine_dir.name, {}).values())
+        on_disk = {p.name for p in machine_dir.glob("*.json") if p.name != "numbers.json"}
+        extra = on_disk - pinned
+        assert not extra, f"unpinned runs in results/{machine_dir.name}/: {sorted(extra)}"
 
 
 @pytest.mark.parametrize("experiment", sorted(CONFIG.experiments))

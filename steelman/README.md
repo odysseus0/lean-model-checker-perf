@@ -1,12 +1,12 @@
 # Steelman: a Lean checker written without seeing ours
 
-The check that the benchmark's Natural version is no straw man. Gemini Neon
-(`gemini-4-neon-xhigh`, Antigravity CLI) got an empty directory holding only
+The check that the benchmark's Natural version is no straw man. Gemini 4
+Neon got an empty directory holding only
 [SPEC.md](SPEC.md) and [PROMPT.txt](PROMPT.txt), and one run, 2026-12-16 on
 an M4 Max MacBook. Its log shows it read only `SPEC.md` and ran only `ls`,
 `elan toolchain list`, `lake build` and the binary. Its first version that
 matched the counts at N = 4, 5 and 6 is committed here unedited. Not timed
-here; timing is on the x86 machine (`max-memo-pmu`).
+here; timing is on the x86 machine (`epyc-zen5-vm`).
 
 What it wrote, against [Natural.lean](../lean/Natural.lean):
 
@@ -25,7 +25,7 @@ What it wrote, against [Natural.lean](../lean/Natural.lean):
 
 ## Timing on the x86 machine (2026-12-17)
 
-Built with `lake build` on the rerun machine (`max-memo-pmu`, nightly-2026-12-15)
+Built with `lake build` on the reference machine (`epyc-zen5-vm`, nightly-2026-12-15)
 and timed against our versions as whole processes, since the steelman has no
 internal timer: N = 6, ten interleaved rounds, ns per state (median, range).
 

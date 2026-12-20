@@ -9,7 +9,7 @@ consumer that follows references and copies nothing. Everything is generated
 from `experiments.toml`, `claims.toml` and the pinned runs, and a test
 regenerates the file and checks that every reference resolves.
 
-- **Machine** (`machines`, by label such as `max-memo-pmu`): the CPU, core
+- **Machine** (`machines`, by label such as `epyc-zen5-vm`): the CPU, core
   count and kernel a run was measured on.
 - **Program** (`programs`, by its name in `experiments.toml`): one built
   executable, with a plain-words summary for a reader who knows C or Rust

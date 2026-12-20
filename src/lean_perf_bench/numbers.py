@@ -1,6 +1,6 @@
-"""Every number the memo may quote, computed from the pinned runs.
+"""Every number the post may quote, computed from the pinned runs.
 
-The memo's prose refers to these by key instead of typing them, so a rerun
+The post's prose refers to these by key instead of typing them, so a rerun
 updates every number at once and a stale or invented one cannot exist. The
 file is normalised: machines, programs, experiments, runs, measurements and
 claims are each stored once and refer to one another by id (DESIGN.md).

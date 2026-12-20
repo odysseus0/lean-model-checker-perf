@@ -1,24 +1,17 @@
 import Counters
+import PackedState
 import Std
 
-structure PackedState where
-  bits : UInt64
+/-! # Flat open-addressing `ByteArray` table and sharded visited set
 
-instance : Inhabited PackedState := ⟨⟨0⟩⟩
-
-/-! # Packed BFS loop (prototype, UNPROVED, plain Lean; docs/packed-loop.md design)
-
-Level-synchronous BFS over fixed-width records `K`. Expansion: one task per frontier chunk (a
-pure function of its chunk), successors bucketed by record hash into shards. Merge: one task per
-shard inserts its buckets into that shard's visited set; the new keys are the shard's slice of the
-next frontier. Two visited sets: V1 `Std.HashMap ByteArray Unit`, V2 a flat open-addressing table
-over one `ByteArray` with the records inline. Nothing here is proved or feeds a verdict. -/
+Fixed-width records `K` stored inline in a flat open-addressing `ByteArray` table (`Tbl`, with one
+flag byte per slot) and a sharded array of tables (`ShardArr`). `PackedLoopTable.lean` proves that
+both satisfy the abstract visited-set specification `TF.PLoopProof.VSet`. -/
 
 namespace TF.PLoop
 
-/-- What the loop needs of a record: its width in words, and word-wise hash, bytes and compare,
-at an offset in a flat table. Instances: `UInt64`, `W2`..`W8` and `W8 × B`, which cover every
-`TF.WStep.WordPack n`. -/
+/-- What the table needs of a fixed-width record: its width in 64-bit words, and word-wise hash,
+serialization, and equality at a byte offset in a flat `ByteArray`. -/
 class PRec (K : Type) where
   nw : Nat
   hacc : K → UInt64 → UInt64

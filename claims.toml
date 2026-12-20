@@ -1,13 +1,9 @@
-# The run each experiment's numbers come from, per machine: the memo quotes
+# The run each experiment's numbers come from, per machine: the post quotes
 # these, so a rerun changes nothing until its file is pinned here.
 
-[runs.max-memo-pmu]
+[runs.epyc-zen5-vm]
 boxing = "boxing-2026-12-19T013622+0000.json"
-atomics = "atomics-2026-12-19T014510+0000.json"
-backend = "backend-2026-12-19T014304+0000.json"
 climb = "climb-2026-12-19T014628+0000.json"
-climb_n4 = "climb_n4-2026-12-19T014730+0000.json"
-climb_n5 = "climb_n5-2026-12-19T014731+0000.json"
 env_padding = "env_padding-2026-12-19T014249+0000.json"
 hierarchy = "hierarchy-2026-12-19T013024+0000.json"
 topdown = "topdown-2026-12-19T013358+0000.json"
@@ -16,7 +12,6 @@ mlp = "mlp-2026-12-19T024917+0000.json"
 batching = "batching-2026-12-19T025001+0000.json"
 parallel = "parallel-2026-12-19T014422+0000.json"
 plainstep = "plainstep-2026-12-19T014658+0000.json"
-pull = "pull-2026-12-19T013549+0000.json"
 shared_read = "shared_read-2026-12-19T014557+0000.json"
 silent_copy = "silent_copy-2026-12-19T063929+0000.json"
 steelman = "steelman-2026-12-17T060858+0000.json"
@@ -30,7 +25,7 @@ text = "Every version reports 1,827,936 states at N=6."
 kind = "level"
 experiment = "ladder"
 metric = "states"
-series = ["Rust ported, read-ahead", "Rust tight", "Natural", "NaturalSized", "PackedHash", "Packed", "PackedBytes", "PackedU64", "PackedFloat", "PackedGeneric", "PackedGenericSpec", "PackedGenericFold", "PackedGenericForIn", "packedproved"]
+series = ["Rust ported, read-ahead", "Rust tight", "Natural", "NaturalSized", "PackedHash", "Packed", "PackedBytes", "PackedU64", "PackedNat", "PackedGeneric", "PackedGenericSpec", "PackedGenericForIn", "packedproved"]
 band = { low = 1.0, high = 1.0 }
 
 [claims.counts_value]
@@ -59,33 +54,8 @@ of = "NaturalSized"
 to = "Rust tight"
 band = { low = 12, high = 16 }
 
-[claims.backend_o1_up]
-text = "From -O1 up, the C optimisation level moves the time by at most 1.2 times."
-kind = "level"
-experiment = "backend"
-series = ["Natural -O1", "Natural -O2", "Natural -O3"]
-band = { low = 0.8, high = 1.2 }
-
-[claims.backend_o2_o3]
-text = "-O2 equals -O3."
-kind = "ratio"
-change = "opt"
-experiment = "backend"
-of = "PackedU64 -O2"
-to = "PackedU64 -O3"
-band = { low = 0.93, high = 1.07 }
-
-[claims.layout_at_o3]
-text = "At fixed -O3, the packed representation as a whole (one-word state, flat table, presized, proved bounds) runs 10 times faster than the record one (Natural to PackedU64)."
-kind = "ratio"
-compares = "the record representation against the packed one, as wholes"
-experiment = "backend"
-of = "Natural -O3"
-to = "PackedU64 -O3"
-band = { low = 8.5, high = 11.5 }
-
 [claims.mlp_versions]
-text = "Misses in flight stay between 1.5 and 2.8 in every Lean version."
+text = "Misses in flight stay between 1.5 and 2.8 in every unbatched Lean version."
 kind = "each"
 experiment = "mlp"
 metric = "mlp"
@@ -93,7 +63,7 @@ series = ["Natural", "NaturalSized", "PackedHash", "Packed", "PackedU64", "packe
 band = { low = 1.5, high = 2.8 }
 
 [claims.batch_overlap]
-text = "In the tuned Lean checker, batching with its read-ahead pass doubles the misses in flight: about 1.5 without it, 3.1 with it."
+text = "In the batched Lean checker, batching with its read-ahead pass doubles the misses in flight: about 1.5 without it, 3.1 with it."
 kind = "order"
 experiment = "mlp"
 metric = "mlp"
@@ -109,9 +79,9 @@ series = ["Rust plain unbatched", "Rust plain batched"]
 direction = "rising"
 
 [claims.batch_time_lean]
-text = "Batching with its read-ahead pass takes about a fifth off the tuned Lean checker's time."
+text = "Batching with its read-ahead pass takes about a fifth off the plain-step Lean checker's time."
 kind = "ratio"
-compares = "the tuned Lean with its batch and read-ahead pass against the same program with neither"
+compares = "the proved batched Lean with its read-ahead pass against the same program with neither"
 experiment = "batching"
 metric = "ns"
 of = "climb plain"
@@ -121,7 +91,7 @@ band = { low = 0.74, high = 0.88 }
 [claims.batch_misses_lean]
 text = "Batching with its read-ahead pass leaves Lean's misses a state within about a tenth."
 kind = "ratio"
-compares = "the tuned Lean with its batch and read-ahead pass against the same program with neither"
+compares = "the proved batched Lean with its read-ahead pass against the same program with neither"
 experiment = "batching"
 metric = "llc"
 of = "climb plain"
@@ -131,7 +101,7 @@ band = { low = 0.82, high = 1.0 }
 [claims.batch_instr_lean]
 text = "Batching with its read-ahead pass costs Lean about 15% more instructions a state."
 kind = "ratio"
-compares = "the tuned Lean with its batch and read-ahead pass against the same program with neither"
+compares = "the proved batched Lean with its read-ahead pass against the same program with neither"
 experiment = "batching"
 metric = "instructions"
 of = "climb plain"
@@ -208,7 +178,7 @@ of = "NaturalSized"
 band = { low = 0.4, high = 0.62 }
 
 [claims.topdown_memory_falls]
-text = "Once the state is packed, the share of slots stalled on memory falls as the climb removes pointers: about 69%, 42%, 32%, then 4% in Rust."
+text = "Once the state is packed, the share of slots stalled on memory falls as the ladder removes pointers: about 69%, 42%, 32%, then 4% in Rust."
 kind = "order"
 experiment = "topdown"
 metric = "backend_memory"
@@ -298,28 +268,19 @@ experiment = "ladder"
 series = ["PackedU64", "PackedBytes"]
 direction = "rising"
 
-[claims.float_level]
-text = "Reading the table as 64-bit floats instead of bytes, both bounds-checked: 141 against 165 ns."
-kind = "ratio"
-change = "table"
-experiment = "ladder"
-of = "PackedFloat"
-to = "PackedBytes"
-band = { low = 0.72, high = 0.92 }
-
 [claims.climb_vs_rust_ported]
-text = "Against the fastest Rust in the x86 run, the port without the read-ahead, the tuned proved checker is still faster."
+text = "Against the fastest Rust in the x86 bit-trick run, the port without the read-ahead, the unproved tuned Lean checker is still faster."
 kind = "ratio"
-compares = "the tuned proved Lean against the fastest Rust on this machine"
+compares = "the unproved tuned Lean (word tricks) against the fastest bit-trick Rust on this machine"
 experiment = "climb"
 of = "climb 2"
 to = "Rust ported"
 band = { low = 0.78, high = 0.96 }
 
 [claims.headline_climb_vs_ported]
-text = "On the M4 Max, against the port without the read-ahead, the tuned proved checker is slower."
+text = "On the M4 Max, against the bit-trick Rust port without the read-ahead, the unproved tuned Lean checker is slower."
 kind = "ratio"
-compares = "the tuned proved Lean against the plain Rust port, as wholes"
+compares = "the unproved tuned Lean (word tricks) against the bit-trick Rust port, as wholes"
 experiment = "headline"
 of = "climb 2"
 to = "Rust ported"
@@ -353,9 +314,9 @@ to = "owned k1"
 band = { low = 6, high = 16 }
 
 [claims.proved_vs_rust_ported]
-text = "The first proved Lean checker against the Rust port."
+text = "The unbatched proved Lean checker against the Rust port."
 kind = "ratio"
-compares = "the first proved Lean checker against the Rust port, as wholes"
+compares = "the unbatched proved Lean checker against the Rust port, as wholes"
 experiment = "ladder"
 of = "packedproved"
 to = "Rust ported"
@@ -425,7 +386,7 @@ to = "PackedGenericForIn"
 band = { low = 1.5, high = 2.0 }
 
 [claims.steelman_loops]
-text = "Rewriting the steelman's two loops takes it from 418 to 182 ns a state."
+text = "Rewriting the independent checker's two loops takes it from 418 to 182 ns a state."
 kind = "ratio"
 change = "loops"
 experiment = "steelman"
@@ -444,20 +405,11 @@ to = "loops"
 band = { low = 2.6, high = 3.8 }
 
 [claims.proved_fastest]
-text = "The proved table is the fastest Lean version: 97 ns against 129."
+text = "The unbatched proved checker is faster than every unproved ladder rung before it: 97 ns against 129."
 kind = "order"
 experiment = "ladder"
 series = ["packedproved", "PackedU64"]
 direction = "rising"
-
-[claims.atomics_alone]
-text = "Marking every state multi-threaded, so all its counts go atomic, costs 8 percent."
-kind = "ratio"
-change = "refcount"
-experiment = "atomics"
-of = "NaturalMT"
-to = "Natural"
-band = { low = 1.02, high = 1.2 }
 
 [claims.task_k4_worse]
 text = "Passing tables between tasks: on four threads 197 ns, no better than the same work on one thread (178)."
@@ -483,15 +435,6 @@ experiment = "parallel"
 of = "owned k1"
 to = "owned k4"
 band = { low = 2.3, high = 3.3 }
-
-[claims.rust_scaling]
-text = "Rust scales 1.9 times from one thread to four."
-kind = "ratio"
-change = "threads"
-experiment = "parallel"
-of = "Rust tight k1"
-to = "Rust tight k4"
-band = { low = 1.9, high = 2.6 }
 
 [claims.owned_matches_seq]
 text = "The shard-owning version's instructions match the one-thread run."
@@ -535,34 +478,17 @@ experiment = "env_padding"
 series = ["packedproved pad 0", "packedproved pad 1024", "packedproved pad 4096"]
 band = { low = 0.93, high = 1.07 }
 
-[claims.contended_veil]
-text = "veil-fast's decode at 16 threads: 7,900 ns a state until the shared buffer was borrowed, then 108."
-kind = "source"
-source = "veil-fast lessons 38 (16-thread run, not part of this artifact)"
-
 [claims.tokenizer]
 text = "LambdaClass's tokenizer rewrite ran 30 times slower because of one helper binding."
 kind = "source"
 source = "LambdaClass, blog.lambdaclass.com, 2026-12-13 (their measurement)"
-
-[claims.lock_model]
-text = "The Lock model's 23 actions check in 5.84 s."
-kind = "source"
-source = "veil-fast (not part of this artifact)"
-
-[claims.pull_between]
-text = "A pull iterator over core's Std.Iterators lands between the push ForIn loop and the specialised generic version (234 against 207 and 287 ns)."
-kind = "order"
-experiment = "pull"
-series = ["PackedGenericForIn", "PackedGenericIter", "PackedGenericSpec"]
-direction = "rising"
 
 [claims.climb_states]
 text = "At N=6 every version in this run finds 1,827,936 states."
 kind = "each"
 experiment = "climb"
 metric = "states"
-series = ["Rust", "Rust ported", "Rust ported, read-ahead", "Rust tight", "PackedU64", "climb 1", "climb 2"]
+series = ["Rust ported", "Rust ported, read-ahead", "Rust tight", "PackedU64", "climb 1", "climb 2"]
 band = { low = 1827936, high = 1827936 }
 
 [claims.climb_transitions]
@@ -570,52 +496,11 @@ text = "At N=6 every version in this run finds 6,803,688 transitions."
 kind = "each"
 experiment = "climb"
 metric = "transitions"
-series = ["Rust", "Rust ported", "Rust ported, read-ahead", "Rust tight", "PackedU64", "climb 1", "climb 2"]
+series = ["Rust ported", "Rust ported, read-ahead", "Rust tight", "PackedU64", "climb 1", "climb 2"]
 band = { low = 6803688, high = 6803688 }
 
-[claims.climb_n4_states]
-text = "At N=4 every version in this run finds 4,752 states."
-kind = "each"
-experiment = "climb_n4"
-metric = "states"
-series = ["Rust", "climb 2"]
-band = { low = 4752, high = 4752 }
-
-[claims.climb_n4_transitions]
-text = "At N=4 every version in this run finds 13,080 transitions."
-kind = "each"
-experiment = "climb_n4"
-metric = "transitions"
-series = ["Rust", "climb 2"]
-band = { low = 13080, high = 13080 }
-
-[claims.climb_n5_states]
-text = "At N=5 every version in this run finds 88,560 states."
-kind = "each"
-experiment = "climb_n5"
-metric = "states"
-series = ["Rust", "climb 2"]
-band = { low = 88560, high = 88560 }
-
-[claims.climb_n5_transitions]
-text = "At N=5 every version in this run finds 286,985 transitions."
-kind = "each"
-experiment = "climb_n5"
-metric = "transitions"
-series = ["Rust", "climb 2"]
-band = { low = 286985, high = 286985 }
-
-[claims.fold_vs_spec]
-text = "Passing each successor to a fold instead of returning an Array: 169 ns a state against 212."
-kind = "ratio"
-change = "successors"
-experiment = "ladder"
-of = "PackedGenericFold"
-to = "PackedGenericSpec"
-band = { low = 0.7, high = 0.9 }
-
 [claims.climb_vs_rust]
-text = "The tuned proved checker runs at 46 ns a state against Rust's 53 in the same interleaved run."
+text = "The unproved tuned Lean checker (word tricks) runs at 46 ns a state against bounds-check-free Rust's 53 in the same interleaved run."
 kind = "ratio"
 change = "lang"
 experiment = "climb"
@@ -624,7 +509,7 @@ to = "Rust tight"
 band = { low = 0.78, high = 0.96 }
 
 [claims.climb_instructions]
-text = "The tuned proved checker's instructions are level with Rust's (685 against 633)."
+text = "The unproved tuned Lean checker's instructions are level with Rust's (685 against 633)."
 kind = "ratio"
 change = "lang"
 experiment = "climb"
@@ -652,65 +537,30 @@ series = ["Rust tight", "climb 2"]
 direction = "rising"
 
 [claims.parallel_seq_vs_u64]
-text = "Level by level, even on one thread the parallel checker takes 176 ns, against 120 for the ladder's fastest version in the same run."
+text = "Level by level, even on one thread the parallel checker takes 176 ns, against 120 for PackedU64 in the same run."
 kind = "order"
 experiment = "parallel"
 series = ["PackedU64", "seq k1"]
 direction = "rising"
 
 [claims.headline_states]
-text = "On the second architecture every version finds 1,827,936 states at N=6."
+text = "On Apple silicon every version finds 1,827,936 states at N=6."
 kind = "each"
 experiment = "headline"
 metric = "states"
-series = ["Rust", "Rust ported, read-ahead", "climb 2"]
+series = ["Rust ported", "Rust ported, read-ahead", "Rust tight", "climb 2"]
 band = { low = 1827936, high = 1827936 }
 
 [claims.headline_transitions]
-text = "On the second architecture every version finds 6,803,688 transitions at N=6."
+text = "On Apple silicon every version finds 6,803,688 transitions at N=6."
 kind = "each"
 experiment = "headline"
 metric = "transitions"
-series = ["Rust", "Rust ported, read-ahead", "climb 2"]
+series = ["Rust ported", "Rust ported, read-ahead", "Rust tight", "climb 2"]
 band = { low = 6803688, high = 6803688 }
 
-[claims.owned_climb_states]
-text = "The sharded version on climb 2's table finds 1,827,936 states at N=6 on one, two and four threads."
-kind = "each"
-experiment = "parallel"
-metric = "states"
-series = ["owned climb k1", "owned climb k2", "owned climb k4"]
-band = { low = 1827936, high = 1827936 }
-
-[claims.owned_climb_vs_rust_k1]
-text = "On one thread the sharded version on climb 2's table takes about 1.2 times Rust's time a state (80 against 64 ns)."
-kind = "ratio"
-change = "lang"
-experiment = "parallel"
-of = "owned climb k1"
-to = "Rust tight k1"
-band = { low = 1.0, high = 1.4 }
-
-[claims.owned_climb_vs_rust_k4]
-text = "On four threads it is level with Rust (36 against 34 ns)."
-kind = "ratio"
-change = "lang"
-experiment = "parallel"
-of = "owned climb k4"
-to = "Rust tight k4"
-band = { low = 0.85, high = 1.3 }
-
-[claims.owned_climb_scaling]
-text = "It scales 2.2 times from one thread to four (Rust 1.9)."
-kind = "ratio"
-change = "threads"
-experiment = "parallel"
-of = "owned climb k1"
-to = "owned climb k4"
-band = { low = 1.9, high = 2.8 }
-
 [claims.headline_tight]
-text = "On Apple Silicon, safe Rust indexed so the compiler drops its bounds checks runs about 15 percent faster than the memo's Rust (36 against 43 ns a state)."
+text = "On Apple silicon, safe Rust indexed so the compiler drops its bounds checks runs about 15 percent faster than the bounds-checked read-ahead Rust (36 against 43 ns a state)."
 kind = "ratio"
 change = "bounds"
 experiment = "headline"
@@ -719,7 +569,7 @@ to = "Rust ported, read-ahead"
 band = { low = 0.78, high = 0.92 }
 
 [claims.headline_climb_vs_tight]
-text = "Against that Rust the tuned proved checker takes about 1.14 times the time on Apple Silicon (41 against 36 ns)."
+text = "Against bounds-check-free Rust, the unproved tuned Lean checker (word tricks) takes about 1.14 times the time on Apple silicon (41 against 36 ns)."
 kind = "ratio"
 change = "lang"
 experiment = "headline"
@@ -745,16 +595,16 @@ series = ["climb plain", "Rust plain batched", "Rust plain read-ahead", "PackedU
 band = { low = 1827936, high = 1827936 }
 
 [claims.plainstep_lean_vs_rust_readahead]
-text = "With the step written field by field on both sides, the tuned proved checker is on par with Rust using the same batching and read-ahead, slightly faster in this run."
+text = "With the step written field by field on both sides, the proved batched Lean checker is on par with Rust using the same batching and read-ahead, slightly faster in this run."
 kind = "ratio"
-compares = "the tuned proved Lean against Rust with the same design, both without word tricks"
+compares = "the proved batched Lean against Rust with the same design, both without word tricks"
 experiment = "plainstep"
 of = "climb plain"
 to = "Rust plain read-ahead"
 band = { low = 0.8, high = 1.0 }
 
 [claims.plainstep_tricks_lean]
-text = "The word tricks cut the tuned Lean checker's time by a fifth to a quarter."
+text = "The word tricks cut the batched Lean checker's time by a fifth to a quarter."
 kind = "ratio"
 change = "step"
 experiment = "plainstep"
@@ -774,7 +624,7 @@ band = { low = 0.72, high = 0.88 }
 [claims.plainstep_unbatched]
 text = "Without batching, the proved checker runs within about a tenth of Rust checking successors one at a time."
 kind = "ratio"
-compares = "the proved Lean against Rust, both unbatched and without word tricks"
+compares = "the unbatched proved Lean against Rust, both unbatched and without word tricks"
 experiment = "plainstep"
 of = "packedproved"
 to = "Rust plain unbatched"

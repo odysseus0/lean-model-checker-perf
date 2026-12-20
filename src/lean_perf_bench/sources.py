@@ -20,12 +20,9 @@ def sources(root: Path, p: Program) -> list[str]:
     """Paths, relative to root, of the files whose code the program times."""
     match p.kind:
         case "cargo":
-            main = "main.rs" if p.target == "filtermc" else f"bin/{p.target}.rs"
-            return [f"{p.dir}/src/{main}"]
+            return [f"{p.dir}/src/bin/{p.target}.rs"]
         case "cc":
             return [p.target]
-        case "ir":
-            return [f"{p.dir}/{p.target}.lean"]
         case "lake":
             module = lake_root(root / p.dir, p.target)
             if module is None:

@@ -1,7 +1,7 @@
 receipt: specialised_direct_call
 claim: The specialised copy calls the successor function directly
-toolchain: Lean (version 4.38.0-nightly-2026-12-15, x86_64-unknown-linux-gnu, commit b39a7016bb6c2435f10d81686009ca94f11d9e0e, Release)
-source: lean/PackedGenericSpec.lean sha256 90b9e9ae9dbaa83bcd544081be448b9605fcedb6d976e5d97ea2e92f65b74c09
+toolchain: Lean (version 4.38.0-nightly-2026-12-15, arm64-apple-darwin24.6.0, commit b39a7016bb6c2435f10d81686009ca94f11d9e0e, Release)
+source: lean/PackedGenericSpec.lean sha256 1f2380eb51bb24beb4a0e4cb84339fa3c882d07f47de79fc7f7882d3eeb716fe
 command: lake build +PackedGenericSpec:c (in lean; Lake release build)
 selected: lp_bench_level___at___\w*spec__\d+, lp_bench_successors, lp_bench___private_Init_Data_Range_Basic_0__Std_Legacy_Range_forIn_x27_loop___at___00successors_spec__0___redArg
 LEAN_EXPORT lean_object* lp_bench___private_Init_Data_Range_Basic_0__Std_Legacy_Range_forIn_x27_loop___at___00successors_spec__0___redArg(uint64_t v_s_278_, uint64_t v_n_279_, lean_object* v_range_280_, lean_object* v_b_281_, lean_object* v_i_282_){

@@ -1,7 +1,18 @@
+import hashlib
+from pathlib import Path
+
 from hypothesis import given
 from hypothesis import strategies as st
 
-from lean_perf_bench.receipts import braces, c_functions, ir_decls, source_lines
+from lean_perf_bench.models import Receipt
+from lean_perf_bench.receipts import (
+    braces,
+    c_functions,
+    check,
+    ir_decls,
+    source_lines,
+    verify_source_hash,
+)
 
 C = """LEAN_EXPORT uint64_t lp_f(uint64_t x){
 _start:
@@ -42,3 +53,34 @@ def test_braces_returns_a_prefix_starting_at_the_line(lines: list[str]) -> None:
     out = braces(["{", *lines], 0)
     assert out == ["{", *lines][: len(out)]
     assert out
+
+
+def test_verify_source_hash_detects_matching_stale_and_mismatched_paths(tmp_path: Path) -> None:
+    src = tmp_path / "lean" / "Foo.lean"
+    src.parent.mkdir(parents=True)
+    src.write_text("def x := 1\n")
+    digest = hashlib.sha256(src.read_bytes()).hexdigest()
+    spec = Receipt(
+        claim="x compiles",
+        section="s",
+        kind="c",
+        dir="lean",
+        module="Foo",
+        select=["lp_x"],
+        check="CHECK: lp_x",
+    )
+    good = tmp_path / "good.txt"
+    good.write_text(f"receipt: r\nsource: lean/Foo.lean sha256 {digest}\n\nlp_x\n")
+    assert verify_source_hash(good.read_text(), tmp_path, spec) is None
+    assert check(good, spec, root=tmp_path).status == "PASS"
+
+    src.write_text("def x := 2\n")
+    stale = verify_source_hash(good.read_text(), tmp_path, spec)
+    assert stale is not None
+    assert "stale receipt" in stale
+    assert check(good, spec, root=tmp_path).status == "FAIL"
+
+    wrong_path = f"receipt: r\nsource: lean/Bar.lean sha256 {digest}\n\nlp_x\n"
+    mismatch = verify_source_hash(wrong_path, tmp_path, spec)
+    assert mismatch is not None
+    assert "source path" in mismatch

@@ -1,7 +1,0 @@
-receipt: unbox_no_effect
-claim: The [unbox] attribute currently has no effect
-toolchain: Lean (version 4.38.0-nightly-2026-12-15, x86_64-unknown-linux-gnu, commit b39a7016bb6c2435f10d81686009ca94f11d9e0e, Release)
-source: src/lean/Lean/Compiler/IR/UnboxResult.lean sha256 980931c69e6cb07aead773b5c5143960ad6cff6cc4765c050e12062954e01a0a
-command: <lean --print-prefix>/src/lean/Lean/Compiler/IR/UnboxResult.lean
-selected: no effect
-This attribute currently has no effect.

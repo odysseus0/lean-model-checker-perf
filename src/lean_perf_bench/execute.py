@@ -18,7 +18,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from collections.abc import Iterator
+from collections.abc import Generator
 from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
@@ -77,7 +77,7 @@ def uses_perf(events: str) -> bool:
 
 
 @contextmanager
-def control(events: str, window: str) -> Iterator[Path | None]:
+def control(events: str, window: str) -> Generator[Path | None]:
     """The directory of perf's two control FIFOs, held open while the run lasts.
 
     perf opens the acknowledgement FIFO for writing at start, which blocks

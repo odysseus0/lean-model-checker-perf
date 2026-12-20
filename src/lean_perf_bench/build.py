@@ -44,7 +44,7 @@ def binary(root: Path, name: str, p: Program) -> Path:
             return d / "target" / "release" / p.target
         case "lake":
             return d / ".lake" / "build" / "bin" / p.target
-        case "ir" | "cc":
+        case "cc":
             return root / "build" / name
 
 
@@ -58,12 +58,6 @@ def build_one(root: Path, name: str, p: Program, done: set[tuple[str, str]]) -> 
                 done.add(("cargo", p.dir))
         case "lake":
             sh(["lake", "build", p.target], d)
-        case "ir":
-            sh(["lake", "build", f"+{p.target}:c", "+Counters:c"], d)
-            c = d / ".lake" / "build" / "ir" / f"{p.target}.c"
-            counters = d / "counters" / ".lake" / "build" / "ir" / "Counters.c"
-            out.parent.mkdir(exist_ok=True)
-            sh(["leanc", f"-O{p.opt}", "-DNDEBUG", "-o", str(out), str(c), str(counters)], d)
         case "cc":
             out.parent.mkdir(exist_ok=True)
             sh([os.environ.get("CC", "cc"), "-O2", "-o", str(out), str(d / p.target)], root)

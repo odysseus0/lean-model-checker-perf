@@ -41,33 +41,34 @@ PASS    plainstep_lean_vs_rust_readahead: climb plain/Rust plain read-ahead ns =
 
 ## 2. List of claims
 
-By section of the post. Each claim names its id in
-[`claims.toml`](claims.toml), which holds its band, and the step in
+By section of the post (and its companion methods page). Each claim names its
+id in [`claims.toml`](claims.toml), which holds its band, and the step in
 section 3 that checks it. Every version must report the same state and
 transition counts (`counts`).
 
 | Section | Claim | Id | Step |
 |---|---|---|---|
-| Waiting on memory | Flattening the table runs more instructions but misses less, so it takes less time | `flatten_instructions`, `ipc_packed_hash` | 1, 2 |
-| Waiting on memory | Packing the state into one word, with its table, cuts the time severalfold | `packing_whole` | 1 |
-| Waiting on memory | The core's instruction window holds between 416 and 464 instructions | `window_edge` | 2 |
+| Waiting on memory | The baseline spends about half its slots stalled on memory; L1 loads take ~1 ns and DRAM loads ~120 ns | `topdown_baseline_memory`, `hierarchy_l1`, `hierarchy_dram` | 2 |
+| Waiting on memory | The core's instruction window holds between 416 and 464 instructions; independent loads overlap (~39 in flight) while pointer chasing does not (~1) | `window_edge`, `mlp_chase`, `mlp_independent` | 2 |
+| Waiting on memory | Packing, flattening, and unboxing into 64-bit reads cut time severalfold; a two-field boxed state slows the search | `packing_whole`, `flatten_instructions`, `ipc_packed_hash`, `boxed_field` | 1, 2 |
+| Waiting on memory | Batching with a read-ahead pass doubles misses in flight and cuts time by about a fifth | `batch_overlap`, `batch_time_lean` | 2, 5 |
 | An update that copies | Losing uniqueness turns an in-place update into a copy | `silent_copy` | 3 |
-| Threads that write what they only read | An owned read of a shared table slows as threads are added; borrowing it does not | `owned_read_threads`, `shared_read_k4` | 4 |
-| Threads that write what they only read | The sharded checker scales with threads | `owned_scaling` | 4 |
-| Changing the data costs one proof | The checkers that run are proved | theorems in section 4 | 6 |
-| Against Rust | Proved Lean is on par with Rust of the same design, with batching and read-ahead | `plainstep_lean_vs_rust_readahead` | 5 |
-| Against Rust | Without batching the two stay close | `plainstep_unbatched` | 5 |
+| A collection built only to be read once | Returning an `Array` of successors allocates on every state; yielding through `ForIn` matches the direct loop | `generic_array`, `specialize_small`, `forin_level`, `forin_instructions` | 1 |
+| Threads that write what they only read | An owned read of a shared table slows as threads are added; borrowing (`@&`) stays flat | `owned_read_threads`, `shared_read_k4`, `shared_read_flat` | 4 |
+| Threads that write what they only read | Passing tables between tasks slows down; thread-local owned shards scale with threads | `task_k4_worse`, `owned_scaling` | 4 |
+| Changing the data costs one proof | The proved checkers (`packedproved`, `climb plain`) are verified end to end and beat the unproved bounds-checked ladder rungs | `proved_fastest`, theorems in section 4 | 1, 6 |
+| Against Rust | Proved batched Lean is on par with safe Rust of the same design, and unbatched stays close | `plainstep_lean_vs_rust_readahead`, `plainstep_unbatched` | 5 |
 | Against Rust | Word-level tricks speed up both sides about alike | `plainstep_tricks_lean`, `plainstep_tricks_rust` | 5 |
-| What Lean could do | Boxing the state slows the search | `boxed_field` | 2 |
-| What Lean could do | Rewriting loops as tail-recursive functions speeds up a checker written independently | `steelman_loops` | 7 |
+| Methods | Eliminating Rust's bounds check is within noise on x86 and ~15% faster on Apple silicon; environment padding is within noise | `tight_x86`, `headline_tight`, `headline_climb_vs_tight`, `env_padding` | 2, 5 |
+| Methods | Rewriting `do`-block loops as tail-recursive functions speeds up an independently written Lean checker | `steelman_loops`, `steelman_instructions` | 7 |
 
 **Not supported here.** Numbers the post cites from other work, such as
 LambdaClass's tokenizer, print SKIP. The `mlp` claims need an AMD Zen CPU
 and print MISSING elsewhere. On macOS, or with `--plain`, only the time
 claims are checked, so the Apple silicon comparison (`headline`) is timing
-only. Absolute nanoseconds are the reference
-machine's; on other hardware the ratios and orders should hold within
-their bands ([other hardware](docs/how-to.md#run-on-other-hardware)).
+only. Absolute nanoseconds are the reference machine's; on other hardware
+the ratios and orders should hold within their bands
+([other hardware](docs/how-to.md#run-on-other-hardware)).
 
 ## 3. Evaluation instructions
 
@@ -76,40 +77,48 @@ experiment writes `results/<machine>/<experiment>-<time>.json`, and
 `report` prints its table in the post's form. Times are on the reference
 machine.
 
-1. `run ladder`: the versions from first-written Lean to packed, and the
-   Rust references. A few minutes.
-2. `run backend mlp hierarchy topdown boxing window`: compiler levels,
-   misses in flight, cache latency, where the cycles go, and the
-   instruction window's size. `mlp` needs an AMD Zen
-   CPU. About ten minutes.
-3. `run silent_copy`: the copy on a lost uniqueness. A minute.
-4. `run atomics parallel shared_read`: threads. Needs 4 cores. A few
-   minutes.
-5. `run plainstep`: Lean and Rust of the same design. About a minute.
+1. `run ladder`: the versions from first-written Lean to packed, generic,
+   and proved, plus the Rust references. A few minutes.
+2. `run mlp hierarchy topdown boxing window env_padding`: misses in flight,
+   cache latency, where the cycles go, two-field boxing, the instruction
+   window's size, and environment padding. `mlp` needs an AMD Zen CPU.
+   About ten minutes.
+3. `run silent_copy`: the copy on lost uniqueness (`PackedProvedShared` vs
+   `PackedProvedInPlace`). A minute.
+4. `run parallel shared_read`: threads (tasks vs owned shards, and owned vs
+   borrowed reads). Needs 4 cores. A few minutes.
+5. `run plainstep batching climb`: proved Lean against safe Rust of the same
+   design, batching in isolation, and the word-level bit-trick / bounds-check
+   variants (`run headline --plain` on Apple silicon). A few minutes.
 6. The proofs are checked by `build`, which fails unless each theorem
    depends only on `propext`, `Classical.choice` and `Quot.sound`.
 7. `run steelman`: a checker another model wrote from the specification
-   alone, and its variants. A few minutes.
+   alone, and its loop-rewritten variant. A few minutes.
 
 `run all` runs everything in about 15 minutes once built. `receipts`
 regenerates the [claims about compiler output](docs/protocol.md#receipts-claims-about-compiler-output),
-which `check` verifies like any number. The results the post cites are
-committed under `results/`, pinned per machine in `claims.toml`.
+which `check` verifies (both FileCheck directives and source SHA-256 hashes)
+like any number. The results the post cites are committed under `results/`,
+pinned per machine in `claims.toml`.
 
-**Reference machine.** `max-memo-pmu`: a cloud KVM guest, AMD EPYC-v4,
-4 vCPU, 12 GB, Linux 6.12, Ubuntu 24.04, with a virtual PMU.
+**Reference machine.** `epyc-zen5-vm`: a cloud KVM guest, AMD EPYC-v4
+(Zen 5 host), 4 vCPU, Linux 6.12, Ubuntu 24.04, with a virtual PMU.
 
 ## 4. Artifact description
 
-- `lean/`: the Lean versions, one file each.
+- `lean/`: the ladder Lean versions, one file each.
+- `lean/common/`: shared proof library (`PackedState`, `PackedLoopProof`,
+  `PetersonModel`) imported by both `lean/proved/` and `lean/climb/`.
 - `lean/proved/` and `lean/climb/`: the proved checkers, Lake packages
   whose `Axioms.lean` checks each theorem's axioms at build.
 - `rust/`: the Rust versions, safe Rust throughout.
-- `steelman/`: the checker written from the specification alone.
+- `steelman/`: the checker written from the specification alone, plus its
+  loop-rewritten variant under `steelman/variants/loops/`.
 - `experiments.toml`, `claims.toml`, `receipts.toml`: what runs, and what
   each run must show.
 - `src/lean_perf_bench/`: the harness; `tests/`: its tests.
-- `results/`: raw results by machine, and the receipts.
+- `results/`: pinned raw results by machine (`epyc-zen5-vm/`, `m4max-mac/`),
+  their derived `numbers.json`, and the compiler receipts (`receipts/`).
 
 The proofs hold for N other than 1, up to 8:
 
@@ -120,7 +129,8 @@ The proofs hold for N other than 1, up to 8:
 | `packedproved_sound` | `lean/proved/PackedProvedSound.lean` | the unbatched program reports exactly the reachable states |
 | `packedplain_sound` | `lean/climb/PackedPlainSound.lean` | the batched program with read-ahead, the headline's Lean, finds exactly the reachable states |
 
-`lean/climb/`'s `packedproved` adds word-level tricks and is not proved.
+`lean/climb/`'s `packedproved` (`climb 2`) adds word-level bit tricks and is
+not proved end to end.
 
 To try your own inputs, every program takes N and the table's size as
 arguments, and [adding a version or a model](docs/how-to.md#add-a-version-or-a-model)

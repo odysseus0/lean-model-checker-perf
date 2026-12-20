@@ -6,24 +6,10 @@ import PetersonRefine
 
 Proves `packedplain_sound`: directly over the executable batched BFS driver `runPackedPlain`
 called by `PackedPlain.main`, connecting its `ByteArray` frontier/batch buffers (`U64Buf`),
-branchless successor expansion (`expandBatch`), read-ahead pass (`prefetchBatch`), and hash-table
-insertion (`insertBatch`) into `TF.PLoop.Tbl` with the plain Peterson filter lock model
-(`petersonSys N`, `mutex`) from `PetersonRefine.lean` via `TF.PLoopProof.Impl.of_equiv` and
-`TF.PLoopProof.batch_inv` / `sound_of_inv`. -/
-
-/-- Transport an `Impl` along extensionally equivalent `step'` and `chk'` (reused from
-`lean/proved/PackedDriverProof.lean`). -/
-def TF.PLoopProof.Impl.of_equiv {σ K : Type} {sys : TF.PLoopProof.Sys σ}
-    {step step' : K → List K} {chk chk' : K → Bool} {good : σ → Prop}
-    (I : TF.PLoopProof.Impl sys step chk good)
-    (hstep : ∀ k k', k' ∈ step' k ↔ k' ∈ step k)
-    (hchk : ∀ k, chk' k = chk k) : TF.PLoopProof.Impl sys step' chk' good where
-  R := I.R
-  step_fwd s k hR hc k' hk' := I.step_fwd s k hR (by rw [← hchk k]; exact hc) k' ((hstep k k').mp hk')
-  step_bwd s k hR hc t ht := by
-    obtain ⟨k', hk', hRt⟩ := I.step_bwd s k hR (by rw [← hchk k]; exact hc) t ht
-    exact ⟨k', (hstep k k').mpr hk', hRt⟩
-  chk_spec s k hR hc := I.chk_spec s k hR (by rw [← hchk k]; exact hc)
+plain field-by-field successor expansion (`expandBatch`), branchless read-ahead pass
+(`prefetchBatch`), and hash-table insertion (`insertBatch`) into `TF.PLoop.Tbl` with the plain
+Peterson filter lock model (`petersonSys N`, `mutex`) from `PetersonModel.lean` via
+`TF.PLoopProof.Impl.of_equiv` and `TF.PLoopProof.batch_inv` / `sound_of_inv`. -/
 
 namespace PackedPlainSound
 
@@ -382,7 +368,7 @@ private theorem plainChk_eq_false_iff_gt (n : UInt64) (s : PackedState) :
   simp
 
 theorem expandBatch_spec
-    (n pcMask : UInt64)
+    (n : UInt64)
     (fBytes : ByteArray) (fLen : USize)
     (hfSz : fLen.toNat * 8 ≤ fBytes.size) (hfCap : fLen.toNat * 8 ≤ 2 ^ 32)
     (bCap bLimit : USize) (hbCap : bCap.toNat * 8 ≤ 2 ^ 32) :
@@ -391,7 +377,7 @@ theorem expandBatch_spec
       (hbSz : bCap.toNat * 8 ≤ bBytes.size) (hbLen : bLen ≤ bCap) (viol : UInt64)
       (jOut : USize) (batchOut : U64Buf) (violOut : UInt64),
       (fLen.toNat - j.toNat) * (n.toNat + 1) + (n.toNat - i.toNat) = m →
-      _root_.expandBatch n pcMask fBytes fLen hfSz hfCap j hj0 s i bBytes bCap bLimit bLen hbSz hbCap hbLen viol
+      _root_.expandBatch n fBytes fLen hfSz hfCap j hj0 s i bBytes bCap bLimit bLen hbSz hbCap hbLen viol
         = .ok jOut batchOut violOut →
       j.toNat < jOut.toNat ∧
       jOut.toNat ≤ fLen.toNat ∧
@@ -681,7 +667,7 @@ private theorem uint64_zero_or_pos (v : UInt64) : v = 0 ∨ v > 0 := by
     omega
 
 theorem levelBatched_spec {σ : Type} {sys : Sys σ} {good : σ → Prop}
-    (n pcMask : UInt64)
+    (n : UInt64)
     (I : Impl sys (plainSuccs n) (plainChk n) good)
     (cap0 : Nat) (hcap0 : 0 < cap0)
     (fBytes : ByteArray) (fLen : USize)
@@ -692,7 +678,7 @@ theorem levelBatched_spec {σ : Type} {sys : Sys σ} {good : σ → Prop}
       (table' : TF.PLoop.Tbl) (next' batch' : U64Buf) (transitions' viol' acc' : UInt64),
       fLen.toNat - j.toNat = rem →
       PlainInv I cap0 hcap0 table (bufSlice fBytes j.toNat fLen.toNat ++ bufSlice next.bytes 0 next.len.toNat) viol →
-      levelBatched n pcMask fBytes fLen hfSz hfCap j bLimit table next batch transitions viol acc
+      levelBatched n fBytes fLen hfSz hfCap j bLimit table next batch transitions viol acc
         = .ok table' next' batch' transitions' viol' acc' →
       PlainInv I cap0 hcap0 table' (bufSlice next'.bytes 0 next'.len.toNat) viol' := by
   letI : VSet {t : TF.PLoop.Tbl // TF.PLoop.Tbl.WF PackedState t} PackedState :=
@@ -709,13 +695,13 @@ theorem levelBatched_spec {σ : Type} {sys : Sys σ} {good : σ → Prop}
       let viol0 : UInt64 := if critCountP n s0 0 0 > 1 then incViol viol else viol
       rcases batch with ⟨bBytes, bCap, bLen0, hbSz, hbCap, hbLen0⟩
       dsimp only at hl
-      cases heo : _root_.expandBatch n pcMask fBytes fLen hfSz hfCap j hj s0 0 bBytes bCap bLimit 0 hbSz hbCap USize.zero_le viol0 with
+      cases heo : _root_.expandBatch n fBytes fLen hfSz hfCap j hj s0 0 bBytes bCap bLimit 0 hbSz hbCap USize.zero_le viol0 with
       | overflow => rw [heo] at hl; cases hl
       | ok j1 batch1 viol1 =>
         rw [heo] at hl
         dsimp only at hl
         obtain ⟨hj1gt, hj1le, hbatchBuf, hv1Zero, hv1Pos⟩ :=
-          expandBatch_spec n pcMask fBytes fLen hfSz hfCap bCap bLimit hbCap
+          expandBatch_spec n fBytes fLen hfSz hfCap bCap bLimit hbCap
             _ j hj s0 0 bBytes 0 hbSz USize.zero_le viol0 j1 batch1 viol1 rfl heo
         have hs0 : s0 = bufElem fBytes j.toNat := bufElem_ugetUInt64LE hfSz hfCap hj
         have hCcons : bufSlice fBytes j.toNat j1.toNat = s0 :: bufSlice fBytes (j.toNat + 1) j1.toNat := by
@@ -798,13 +784,13 @@ theorem levelBatched_spec {σ : Type} {sys : Sys σ} {good : σ → Prop}
       exact hInv
 
 theorem bfs_spec {σ : Type} {sys : Sys σ} {good : σ → Prop}
-    (n pcMask : UInt64) (bLimit : USize)
+    (n : UInt64) (bLimit : USize)
     (I : Impl sys (plainSuccs n) (plainChk n) good)
     (cap0 : Nat) (hcap0 : 0 < cap0) :
     ∀ (fuel : Nat) (front next batch : U64Buf)
       (table : TF.PLoop.Tbl) (count transitions viol acc : UInt64) (res : PlainResult),
       PlainInv I cap0 hcap0 table (bufSlice front.bytes 0 front.len.toNat) viol →
-      _root_.bfs n pcMask bLimit fuel front next batch table count transitions viol acc = some res →
+      _root_.bfs n bLimit fuel front next batch table count transitions viol acc = some res →
       PlainInv I cap0 hcap0 res.table [] res.violations := by
   intro fuel
   induction fuel with
@@ -831,13 +817,13 @@ theorem bfs_spec {σ : Type} {sys : Sys σ} {good : σ → Prop}
         have hz : (0 : USize).toNat = 0 := rfl
         rw [hz, bufSlice_empty next.bytes 0 0 (Nat.le_refl _), List.append_nil]
         exact hInv
-      cases hl : levelBatched n pcMask front.bytes front.len _ _ 0 bLimit
+      cases hl : levelBatched n front.bytes front.len _ _ 0 bLimit
           table { next with len := 0, hlen := USize.zero_le } batch transitions viol acc with
       | err => rw [hl] at hb; cases hb
       | ok table1 next1 batch1 transitions1 viol1 acc1 =>
         rw [hl] at hb
         have hInv1 :=
-          levelBatched_spec n pcMask I cap0 hcap0 front.bytes front.len _ _ bLimit
+          levelBatched_spec n I cap0 hcap0 front.bytes front.len _ _ bLimit
             _ 0 table { next with len := 0, hlen := USize.zero_le } batch transitions viol acc
             table1 next1 batch1 transitions1 viol1 acc1 rfl hInv0 hl
         exact ih next1 { front with len := 0, hlen := USize.zero_le } batch1 table1 _ transitions1 viol1 acc1 res hInv1 hb
@@ -939,7 +925,7 @@ theorem packedplain_sound (N : Nat) (hN : N ≠ 1 ∧ N ≤ 8)
           simp [petersonSys] at hs; subst hs
           exact ⟨⟨0⟩, (hmem0' ⟨0⟩).mpr rfl, petersonR_init N⟩
       have hInvF :=
-        PackedPlainSound.bfs_spec N.toUInt64 (mkPcMask N) _ I (1 <<< capBits) hcap
+        PackedPlainSound.bfs_spec N.toUInt64 _ I (1 <<< capBits) hcap
           fuel f1 (mkBuf 8192) (mkBuf (max 256 (N * 4 + 16))) table0 1 0 0 0 res hInv0 hr
       constructor
       · intro hv0
